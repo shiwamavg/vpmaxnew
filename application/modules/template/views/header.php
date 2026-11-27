@@ -42,7 +42,8 @@ $locality_parent_slugs = [
   <?php
     $currentPath = trim(parse_url($url, PHP_URL_PATH), '/');
     $currentSlug = strtolower($currentPath);
-    if (in_array($currentSlug, $locality_parent_slugs, true) || ($this->uri->segment(1) === "reviews" && $this->uri->segment(2) === "view")) {
+    // City pages without a branch pass $robots = 'noindex, follow' from the controller.
+    if ((!empty($robots) && stripos($robots, 'noindex') !== false) || in_array($currentSlug, $locality_parent_slugs, true) || ($this->uri->segment(1) === "reviews" && $this->uri->segment(2) === "view")) {
   ?>
   <meta name="robots" content="noindex, follow">
   <?php } else { ?>
