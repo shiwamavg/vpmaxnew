@@ -193,13 +193,7 @@ if (strtolower($city) == "indore") {
 
 <p>We move singles, families and businesses across City Centre, Mahalgaon, Thatipur, Govindpuri, Morar, Lashkar, Phool Bagh, Gola Ka Mandir, Vinay Nagar, DD Nagar, Sirol, University Road, Hazira and Kampoo. Nearby towns we serve from Gwalior include <a href='morena-packers-movers-madhya-pradesh'>Morena</a>, <a href='dabra-packers-movers-madhya-pradesh'>Dabra</a>, <a href='datia-packers-movers-madhya-pradesh'>Datia</a>, <a href='bhind-packers-movers-madhya-pradesh'>Bhind</a> and <a href='shivpuri-packers-movers-madhya-pradesh'>Shivpuri</a>.</p>
 
-<h2>Local Moving Challenges in Gwalior</h2>
-
-<p>Commercial traffic around <b>Maharaj Bada</b> and the Lashkar markets, college traffic near Jiwaji University and peak-hour congestion on AG Office Road all affect loading and delivery times. We plan the route and the loading slot around these before moving day.</p>
-
-<h2>Long-Distance Moving from Gwalior</h2>
-
-<p>We also handle long-distance relocations to <a href='indore-packers-movers-madhya-pradesh'>Indore</a>, <a href='bhopal-packers-movers-madhya-pradesh'>Bhopal</a>, <a href='delhi-packers-movers-delhi'>Delhi</a>, <a href='mumbai-packers-movers-maharashtra'>Mumbai</a>, <a href='bengaluru-packers-movers-karnataka'>Bengaluru</a>, <a href='hyderabad-packers-movers-telangana'>Hyderabad</a> and the rest of India. Call <a href='$phonehtml'>$phone</a> for a free moving quote.</p>
+<p>Call <a href='$phonehtml'>$phone</a> for a free survey and a written moving quote.</p>
 ";
 
   $htmlcontent1 = "
@@ -215,6 +209,7 @@ if (strtolower($city) == "indore") {
   $htmlcontent2 = "
 <h2 class='text-primary fs-4 fw-bold'>Local Packers and Movers Experience Across Gwalior</h2>
 <p>Gwalior has two very different kinds of neighbourhoods. The old Lashkar area around Maharaj Bada, Sarafa and Daulatganj has narrow, crowded lanes where a large truck cannot stand, so we load into a smaller vehicle first and shift the goods to the main truck on a wider road. Newer colonies such as City Centre, Thatipur, DD Nagar, Govindpuri and Sirol are easier to reach, and most local moves there finish in one day.</p>
+<p>College traffic near Jiwaji University and peak-hour congestion on AG Office Road also affect loading and delivery times, so we fix the route and the loading slot before moving day.</p>
 <p>During the annual Gwalior trade fair in winter, traffic increases sharply around the fair ground and Race Course Road. If your move falls in that period, we schedule loading early in the morning to avoid delays.</p>
 
 <h2 class='text-primary fs-4 fw-bold'>Nearby Moving Routes We Cover Around Gwalior</h2>
@@ -232,13 +227,13 @@ if (strtolower($city) == "indore") {
 
   $htmlcontent5 = "
 <h2 class='text-primary fs-4 fw-bold'>Long Distance Packers and Movers from Gwalior</h2>
-<h3 class='mb-0 fs-5'>Gwalior to Delhi: approx. 330 km</h3>
+<h3 class='mb-0 fs-5'>Gwalior to <a href='delhi-packers-movers-delhi'>Delhi</a>: approx. 330 km</h3>
 <p>One of our busiest routes, usually delivered within a day.</p>
-<h3 class='mb-0 fs-5'>Gwalior to Bhopal: approx. 420 km</h3>
+<h3 class='mb-0 fs-5'>Gwalior to <a href='bhopal-packers-movers-madhya-pradesh'>Bhopal</a>: approx. 420 km</h3>
 <p>Frequent for government transfers within Madhya Pradesh.</p>
-<h3 class='mb-0 fs-5'>Gwalior to Indore: approx. 500 km</h3>
+<h3 class='mb-0 fs-5'>Gwalior to <a href='indore-packers-movers-madhya-pradesh'>Indore</a>: approx. 500 km</h3>
 <p>For household and commercial relocation, delivered within one to two days.</p>
-<h3 class='mb-0 fs-5'>Gwalior to Mumbai, Hyderabad and Bengaluru</h3>
+<h3 class='mb-0 fs-5'>Gwalior to <a href='mumbai-packers-movers-maharashtra'>Mumbai</a>, <a href='hyderabad-packers-movers-telangana'>Hyderabad</a> and <a href='bengaluru-packers-movers-karnataka'>Bengaluru</a></h3>
 <p>Long routes in closed containers with a signed inventory and optional transit insurance; cars and bikes travel on covered carriers.</p>
 ";
   $htmlcontent6 = "
@@ -1352,7 +1347,7 @@ elseif (strtolower($state) == "delhi") {
 <p><strong>Monsoon moves:</strong> From June to September we add waterproof wrapping and plastic covers, and drive slowly on the Lalghati and Kolar stretches where roads get waterlogged.</p>
 <p><strong>Industrial and office moves:</strong> We shift offices in MP Nagar and Arera Colony, and units in Govindpura and Mandideep industrial areas, usually over a weekend to keep downtime short.</p>
 
-<h4>Areas We Serve in Bhopal</h4>
+<h3>Areas We Serve in Bhopal</h3>
 <p>MP Nagar, Arera Colony, Shahpura, Kolar Road, BHEL, Piplani, Ayodhya Bypass, Lalghati, Habibganj, Misrod, Katara Hills, Hoshangabad Road, TT Nagar, New Market, Old Bhopal, Bairagarh and Karond.</p>
 
 <h2 class='text-primary fs-4 fw-bold'>Long-Distance Moves from Bhopal</h2>
