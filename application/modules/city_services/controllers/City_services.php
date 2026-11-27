@@ -9,7 +9,19 @@ class City_services extends MX_Controller
 
     private function format_city($city_slug) {
         $city = str_replace("_", " ", $city_slug);
-        return urldecode(ucwords(str_replace("-", " ", $city)));
+        $city = urldecode(ucwords(str_replace("-", " ", $city)));
+        // Unknown places (e.g. "home-shifting-in-anything") used to render indexable pages.
+        if (!seo_city_exists($city)) {
+            seo_not_found();
+        }
+        return $city;
+    }
+
+    private function render($data) {
+        // City + service pages reuse one template per service, so they are noindexed
+        // unless SEO_INDEX_TEMPLATE_PAGES is turned on (see seo_helper.php).
+        $data['robots'] = seo_template_robots(false);
+        echo Modules::run('template/layout2', $data);
     }
     
 
@@ -22,7 +34,7 @@ class City_services extends MX_Controller
         $data['description'] = "Get reliable, safe, and professional home shifting services in $city from " . $this->comp['company3'] . ". Smooth door-to-door household relocation at affordable rates.";
         $data['module'] = "city_services";
         $data['view_file'] = "home";
-        echo Modules::run('template/layout2', $data);
+        $this->render($data);
     }
 
     function office_shifting($city_slug)
@@ -34,7 +46,7 @@ class City_services extends MX_Controller
         $data['description'] = "Smooth and secure office shifting services in $city by " . $this->comp['company3'] . ". Minimize downtime with our experienced office relocation experts.";
         $data['module'] = "city_services";
         $data['view_file'] = "office";
-        echo Modules::run('template/layout2', $data);
+        $this->render($data);
     }
 
     function car_transport($city_slug)
@@ -46,7 +58,7 @@ class City_services extends MX_Controller
         $data['description'] = "Secure car carrier and transportation services in $city by " . $this->comp['company3'] . ". On-time and damage-free vehicle delivery across India.";
         $data['module'] = "city_services";
         $data['view_file'] = "car_transport";
-        echo Modules::run('template/layout2', $data);
+        $this->render($data);
     }
 
     function bike_transport($city_slug)
@@ -58,7 +70,7 @@ class City_services extends MX_Controller
         $data['description'] = "Hire trusted two-wheeler and bike shifting services in $city from " . $this->comp['company3'] . ". We ensure scratch-free and timely delivery.";
         $data['module'] = "city_services";
         $data['view_file'] = "bike_transport";
-        echo Modules::run('template/layout2', $data);
+        $this->render($data);
     }
 
     function international_service($city_slug)
@@ -70,7 +82,7 @@ class City_services extends MX_Controller
         $data['description'] = "Get reliable, safe, and professional international relocation services in $city from " . $this->comp['company3'] . ". Smooth overseas moving at affordable rates.";
         $data['module'] = "city_services";
         $data['view_file'] = "international_service";
-        echo Modules::run('template/layout2', $data);
+        $this->render($data);
     }
 
     function iba_approved_packers($city_slug)
@@ -82,6 +94,6 @@ class City_services extends MX_Controller
         $data['description'] = "Hire IBA approved, verified, and certified packers and movers in $city from " . $this->comp['company3'] . " for safe, secure, and hassle-free relocation.";
         $data['module'] = "city_services";
         $data['view_file'] = "iba_approved_packers";
-        echo Modules::run('template/layout2', $data);
+        $this->render($data);
     }
 }
