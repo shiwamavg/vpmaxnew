@@ -6,7 +6,7 @@ $ctlink = strtolower(str_replace(" ", "-", $city));
 if (file_exists("./application/modules/packers_movers/views/data/$st.php")) {
     include "data/$st.php";
 } else {
-    redirect("error?Invalid+Request");
+    seo_not_found();
 }
 ?>
 
