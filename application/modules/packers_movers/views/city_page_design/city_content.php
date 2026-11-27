@@ -181,217 +181,83 @@ if (strtolower($city) == "indore") {
 ";
 } elseif (strtolower($city) == "gwalior") {
   $htmlcontent = "
-<p><strong>VP Max Packers and Movers in Gwalior</strong> charges <em>Rs.7,000-Rs.11,000 for 1BHK local shifting, Rs.9,000-Rs.15,000</em> for 2BHK shifting inside the city, <em>Rs.15,000-Rs.18,000 and   Rs.25,000-Rs.30,000</em> for 3BHK moving and 4 or 5BHK's shifting respectively. For Villa or Bungalow moves across Madhya Pradesh from Gwalior, our costs start at Rs.25,000-Rs.40,000+.</p>
+<p><strong>VP Max Packers and Movers in Gwalior</strong> charges <em>₹7,000-₹11,000 for 1 BHK local shifting, ₹9,000-₹15,000</em> for 2 BHK shifting inside the city, and <em>₹15,000-₹18,000 and ₹25,000-₹30,000</em> for 3 BHK and 4 or 5 BHK moves respectively. Villa or bungalow moves from Gwalior to other parts of Madhya Pradesh start at ₹25,000-₹40,000+. Final charges depend on inventory, distance, floor level and packing material, and are confirmed after a free survey.</p>
 
-<p>With 23 plus years of experience, we are <b>ISO 9001:2015 certified with GSTIN 23JINPP1499G1ZN, UDYAM MP-23-0231128 certificate, and a 4.8-star overall rating</b>, serving you with house, office, car, bike and complete relocation services.</p>
+<p>Our Gwalior office is at <strong>Shop No. 8, City Center, near Jiwaji University, Mahalgaon</strong>. We have been in the moving business since 2003 and are <b>ISO 9001:2015 certified, GST registered (GSTIN 23IJNPP1499G1ZN) and MSME registered (UDYAM-MP-23-0231128)</b>, offering house, office, car, bike and complete relocation services.</p>
 
 <h2>Packing and Moving Services in Gwalior</h2>
 
-<p>We use <b>14 ft, 17 ft, 22 ft</b> closed-body vehicles with premium corrugated cartons, bubble wrap, foam sheets, stretch film, custom wooden crates for packing and moving your fragile belongings in Gwalior. </p>
+<p>We use <b>14 ft, 17 ft and 22 ft</b> closed-body vehicles with corrugated cartons, bubble wrap, foam sheets, stretch film and custom wooden crates for fragile belongings.</p>
 
 <h2>Areas We Serve in Gwalior</h2>
 
-<p>We help singles, families and businesses move around City Centre, Mahalgaon, Thatipur, Govindpuri, Morar, Lashkar, <a href='satna-packers-movers-madhya-pradesh'>Satna</a>, <a href='maihar-packers-movers-madhya-pradesh'>Maihar</a>. And Phool Bagh, Gola Ka Mandir, Vinay Nagar, DD Nagar, Sirol, University Road, Hazira, Kampoo are also our serving points inside and around Gwalior. Then <a href='morena-packers-movers-madhya-pradesh'>Morena</a>, <a href='dabra-packers-movers-madhya-pradesh'>Dabra</a>, <a href='datia-packers-movers-madhya-pradesh'>Datia</a>, <a href='bhind-packers-movers-madhya-pradesh'>Bhind</a>, <a href='shivpuri-packers-movers-madhya-pradesh'>Shivpuri</a> are our nearby packers and movers serving places.</p>
-
-<p>We have dealt with busy commercial movement iņ <b>Maharaj Bada</b>, educational institutions near Jiwaji University and peak-hour traffic congestion on AG Office Road all of which influence loading and delivery timings. We plan according to these challenges and serve you with better schedule. </p>
+<p>We move singles, families and businesses across City Centre, Mahalgaon, Thatipur, Govindpuri, Morar, Lashkar, Phool Bagh, Gola Ka Mandir, Vinay Nagar, DD Nagar, Sirol, University Road, Hazira and Kampoo. Nearby towns we serve from Gwalior include <a href='morena-packers-movers-madhya-pradesh'>Morena</a>, <a href='dabra-packers-movers-madhya-pradesh'>Dabra</a>, <a href='datia-packers-movers-madhya-pradesh'>Datia</a>, <a href='bhind-packers-movers-madhya-pradesh'>Bhind</a> and <a href='shivpuri-packers-movers-madhya-pradesh'>Shivpuri</a>.</p>
 
 <h2>Local Moving Challenges in Gwalior</h2>
 
-<p>We have dealt with busy commercial movement iņ <b>Maharaj Bada</b>, educational institutions near Jiwaji University and peak-hour traffic congestion on AG Office Road all of which influence loading and delivery timings. We plan according to these challenges and serve you with better schedule. </p>
+<p>Commercial traffic around <b>Maharaj Bada</b> and the Lashkar markets, college traffic near Jiwaji University and peak-hour congestion on AG Office Road all affect loading and delivery times. We plan the route and the loading slot around these before moving day.</p>
 
 <h2>Long-Distance Moving from Gwalior</h2>
 
-<p>We help you with long-distance relocations as well, to <a href='indore-packers-movers-madhya-pradesh'>Indore</a>, <a href='mumbai-packers-movers-maharashtra'>Mumbai</a>, <a href='bengaluru-packers-movers-karnataka'>Bengaluru</a>, <a href='hyderabad-packers-movers-telangana'>Hyderabad</a>, and all India locations from Gwalior. Call 9752383460 for a free moving quote to move across Gwalior and Madhya Pradesh.</p>
+<p>We also handle long-distance relocations to <a href='indore-packers-movers-madhya-pradesh'>Indore</a>, <a href='bhopal-packers-movers-madhya-pradesh'>Bhopal</a>, <a href='delhi-packers-movers-delhi'>Delhi</a>, <a href='mumbai-packers-movers-maharashtra'>Mumbai</a>, <a href='bengaluru-packers-movers-karnataka'>Bengaluru</a>, <a href='hyderabad-packers-movers-telangana'>Hyderabad</a> and the rest of India. Call <a href='$phonehtml'>$phone</a> for a free moving quote.</p>
 ";
-/*
+
   $htmlcontent1 = "
-        <h2 class='text-primary'>Why Gwalior Residents Trust Our Moving Services</h2>
-        
-        <h3>VP Max Moving For Individuals</h3>
-        <p>Students, working professionals and tenants relocating across Gwalior receive economical moving solutions with careful packing, organised loading and timely transportation.</p>
-        <h3>Our Standard Moving For Families</h3>
-        <p>Family shifting needs patience and planning. Furniture, kitchenware, electronics, wardrobes, mattresses and delicate glass items all receive multi layer packing using premium-quality materials for extra protection.</p>
-        <h3>Relocation Solutions For Businesses</h3>
-        <p>Office relocation requires accuracy. Computers, workstations, files and commercial equipment are packed department-wise to reduce downtime and help businesses restart operations quickly.</p>
-        <h3>Why Gwalior Families Trust Us:</h3>
-        <ul class='ms-4'>
-          <li>23+ Years of Trust since 2003</li>
-          <li>lBA Approved Certification</li>
-          <li>ISO 9001:2015 Certified</li>
-          <li>Government Authorized Company</li>
-          <li>GST Registered: 23IJNPP1499G1ZN</li>
-          <li>MSME Registered: UDYAM-MP-23-0231128</li>
-          <li>Registered Trademark</li>
-          <li>Domestic and International Relocation</li>
-          <li>Complete Transit Insurance Service</li>
-        </ul>
-          
+        <h2 class='text-primary fs-4 fw-bold'>Who We Move in Gwalior</h2>
+        <h3 class='fs-5'>Defence and government transfers</h3>
+        <p>Gwalior has a large defence presence, with the Morar cantonment and the Air Force station at Maharajpur, along with many state and central government offices. Transfer moves come with a fixed joining date, so we plan packing and loading backwards from that date and provide an itemised GST bill and inventory for the transfer claim.</p>
+        <h3 class='fs-5'>Students and working professionals</h3>
+        <p>Students and staff of Jiwaji University and the colleges along the university and Thatipur side often move small households or hostel rooms. We offer smaller vehicles and part-load options for these moves.</p>
+        <h3 class='fs-5'>Families and businesses</h3>
+        <p>Family moves get multi-layer packing for furniture, kitchenware, electronics and glass items. Shops and offices in City Centre and Lashkar are packed department-wise and usually moved on a Sunday or holiday so business can restart quickly.</p>
     ";
 
   $htmlcontent2 = "
-<h2 class='text-primary'>Local Packers and Movers Experience Across Gwalior</h2>
-<p>Moving within Gwalior requires local knowledge, not simply transport vehicles. Our team regularly handles relocation across <em>City Centre, Mahalgaon, Thatipur, Govindpuri, Morar, Lashkar, Phool Bagh, Gola Ka Mandir, Vinay Nagar, DD Nagar, Sirol, University Road, Hazira, Kampoo</em> and surrounding residential colonies.</p>
-<p>Customers ask if local traffic affects shifting schedules. Yes, it can. Busy commercial movement iņ Maharaj Bada, educational institutions near Jiwaji University and peak hour congestion on AG Office Road all influence loading and delivery timings. </p>
-<p>That's why every move begins with proper route planning instead of guesswork.</p>
-<h3 class='text-primary'>Why Our Packing Standards Make a Difference</h3>
-<p>Every successful move starts with proper protection. We use:</p>
-<ul class='ms-4'>
-<li>Premium corrugated cartons</li>
-<li>Bubble wrap for fragile belongings</li>
-<li>Foam sheets for furniture protection</li>
-<li>Waterproof stretch wrapping</li>
-<li>Heavy-duty packing tape</li>
-<li>Custom wooden crates for delicate valuables</li>
-</ul>
-<p>Good packing doesn't only reduce damage; it also makes unloading and rearranging much easier.</p>
+<h2 class='text-primary fs-4 fw-bold'>Local Packers and Movers Experience Across Gwalior</h2>
+<p>Gwalior has two very different kinds of neighbourhoods. The old Lashkar area around Maharaj Bada, Sarafa and Daulatganj has narrow, crowded lanes where a large truck cannot stand, so we load into a smaller vehicle first and shift the goods to the main truck on a wider road. Newer colonies such as City Centre, Thatipur, DD Nagar, Govindpuri and Sirol are easier to reach, and most local moves there finish in one day.</p>
+<p>During the annual Gwalior trade fair in winter, traffic increases sharply around the fair ground and Race Course Road. If your move falls in that period, we schedule loading early in the morning to avoid delays.</p>
 
-
-
-
-
-<h4>Home Shifting Services in $city</h4>
-<p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
-
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
-<ul class='mb-2 ms-4'>
-  <li>Systematic inspection and planning</li>
-  <li>Safe packing of furniture, kitchen items, electronics</li>
-  <li>Secure loading and unloading</li>
-  <li>Re-arrangement support after delivery</li>
-</ul>
-
-<p>VP Max Packers and Movers handles household shifting across $city with safe packing, timely loading, and careful delivery to your new home.</p>
-
-<h4>Office Shifting Services in $city</h4>
-<p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Our team specialises in:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Packing workstations, computers, servers</li>
-  <li>Handling confidential files carefully</li>
-  <li>Minimal downtime for your operations</li>
-  <li>Timely and organised shifting</li>
-</ul>
-
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
-<section class='py-5 bg-white'>
-  <div class='container'>
-    <div class='row align-items-center'>
-       <div class='col-lg-6'>
-        <h4>Vehicle Transport - Car and Bike Moving</h4>
-        <p>For customers who need car or bike transportation along with household shifting,</p>
-        <p class='fs-6 fw-bold mb-0'>We provide:</p>
-        <ul class='mb-2 ms-4'>
-          <li>Enclosed carriers</li>
-          <li>Tyre locks and wheel braces</li>
-          <li>Anti-scratch packaging</li>
-          <li>GPS-enabled tracking</li>
-        </ul>
-
-        <p>Our transport crew ensures your vehicle reaches its destination without damage.</p>
-      </div>
-      <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/city_page/truck-vp-max.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<h4>International Relocation from $city</h4>
-<p class='fs-6 fw-bold mb-0'>If you are planning an international move, VP Max handles international moves from $city with:</p>
-
-<ul class='mb-3 ms-4'>
-  <li>Export-quality packing</li>
-  <li>Customs documentation support</li>
-  <li>Air and sea cargo arrangements</li>
-  <li>Coordinator assistance till delivery</li>
-</ul>
-
-<h2 class='text-primary'>Nearby Moving Routes We Cover Around Gwalior</h2>
-<h3>Gwalior to Morena</h3>
-<p>Fast residential relocation to Morena with planned loading for smooth same day delivery.</p>
-<h3>Gwalior to Dabra</h3>
-<p>Popular house shifting route for families and government employees to Dabra.</p>
-<h3>Gwalior to Shivpuri</h3>
-<p>Reliable transportation with dedicated vehicle scheduling to Shivpuri.</p>
-<h3>Gwalior to Bhind</h3>
-<p>Secure relocation planned according to highway traffic conditions.</p>
-<h3>Gwalior to Datia</h3>
-<p>Suitable for home shifting, office relocation and vehicle transportation to Datia.</p>
-
-
-
+<h2 class='text-primary fs-4 fw-bold'>Nearby Moving Routes We Cover Around Gwalior</h2>
+<h3 class='fs-5'>Gwalior to Morena</h3>
+<p>A short route on the Agra–Mumbai highway; most moves are delivered the same day.</p>
+<h3 class='fs-5'>Gwalior to Dabra</h3>
+<p>A common route for families and government employees, usually completed in a single trip.</p>
+<h3 class='fs-5'>Gwalior to Shivpuri</h3>
+<p>Dedicated vehicle scheduling with same-day or next-morning delivery.</p>
+<h3 class='fs-5'>Gwalior to Bhind</h3>
+<p>Relocation planned around highway traffic, with goods covered against dust on the way.</p>
+<h3 class='fs-5'>Gwalior to Datia</h3>
+<p>Suitable for home shifting, office relocation and vehicle transport.</p>
 ";
-  $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
 
-<p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
-
-<p class='fw-bold mb-0'>Our packing process uses:</p>
-
-<ul class='ms-4 mb-3'>
-  <li>Multi-layer protection</li>
-  <li>Bubble wrap + foam sheets</li>
-  <li>Waterproof wrapping</li>
-  <li>Heavy-duty cartons</li>
-  <li>Custom wooden crates for fragile items</li>
-</ul>
-
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
-";
-  $htmlcontent4 = "
-<h4 class='fs-4 fw-bold'>Areas Covered Across $city</h4>
-
-<p>VP Max covers all major localities, outskirts, residential colonies, and commercial zones across $city including:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>City centre areas</li>
-  <li>Suburban neighbourhoods</li>
-  <li>Newly developed townships</li>
-  <li>Commercial zones</li>
-  <li>Industrial hubs</li>
-  <li>Gated societies</li>
-  <li>Apartment clusters</li>
-  <li>Old city regions</li>
-</ul>
-
-<p>Our reach is one reason we are listed among top-rated packers and movers in $city.</p>
-
-";
   $htmlcontent5 = "
-<h2 class='text-primary'>Long Distance Packers and Movers Across India</h2>
-<h3 class='mb-0'>Gwalior to Delhi: Approx. 360 km</h3>
-<p>Delhi's busy relocation corridor requires organized packing and timely highway movement.</p>
-<h3 class='mb-0'>Gwalior to Indore: Approx. 500 km</h3>
-<p>Ideal for house and commercial relocation with GPS-enabled transportation.</p>
-<h3 class='mb-0'> Gwalior to Mumbai: Approx. 980 km</h3>
-<p>Premium packing materials and dedicated trucks help protect valuable house goods in long distance Mumbai travel.</p>
-<h3 class='mb-0'>Gwalior to Bengaluru: Approx. 1,700 km</h3>
-<p>Long route relocation supported by experienced drivers and real-time shipment updates.</p>
-<h3 class='mb-0'>Gwalior to Hyderabad: Approx. 950 km</h3>
-<p>Popular relocation route for corporate employees, students and families moving across states.</p>
-
-
-
+<h2 class='text-primary fs-4 fw-bold'>Long Distance Packers and Movers from Gwalior</h2>
+<h3 class='mb-0 fs-5'>Gwalior to Delhi: approx. 330 km</h3>
+<p>One of our busiest routes, usually delivered within a day.</p>
+<h3 class='mb-0 fs-5'>Gwalior to Bhopal: approx. 420 km</h3>
+<p>Frequent for government transfers within Madhya Pradesh.</p>
+<h3 class='mb-0 fs-5'>Gwalior to Indore: approx. 500 km</h3>
+<p>For household and commercial relocation, delivered within one to two days.</p>
+<h3 class='mb-0 fs-5'>Gwalior to Mumbai, Hyderabad and Bengaluru</h3>
+<p>Long routes in closed containers with a signed inventory and optional transit insurance; cars and bikes travel on covered carriers.</p>
 ";
   $htmlcontent6 = "
 <section class='py-4'>
     <div class='container'>
       <div class='col-12 row'>
             <div class='card border-light-subtle shadow-sm p-4 p-md-5 rounded-4'>
-            <h4 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Book Your Moving Date Before It Gets Filled</h4>
-            <p class='text-secondary mb-3 fs-6 lh-lg'>October to February is usually considered the best period for house shifting in Gwalior because weather conditions stay manageable and transport movement becomes smoother across city routes.</p>
-            <p class='text-secondary mb-3 fs-6 lh-lg'>Summer relocation becomes tiring during afternoon loading because high temperatures affect labour speed and transport timing. Monsoon shifting also creates delays in some areas because slippery roads and rain interruptions slow unloading activities.</p>
-            <p class='text-secondary mb-4 fs-6 lh-lg'>Early morning shifting generally works better in Gwalior because daytime congestion increases heavily around commercial zones and busy residential stretches later in the day.</p>
+            <h3 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Best Time to Shift in Gwalior</h3>
+            <p class='text-secondary mb-3 fs-6 lh-lg'>October to February is usually the best time to shift in Gwalior, though winter mornings can be foggy, which slows highway trips towards Delhi and Agra. We build that into the delivery time.</p>
+            <p class='text-secondary mb-3 fs-6 lh-lg'>Gwalior summers are very hot, often crossing 45°C in May and June. In these months we load early in the morning and keep electronics and polished furniture away from the hot truck walls.</p>
             <div class='alert border-danger-subtle d-flex align-items-center gap-3 p-3 mb-0 rounded-3'>
-            <i class='bi bi-telephone-fill text-primary fs-5 flex-shrink-0'></i>  
-            <p class='fw-bold text-dark m-0 fs-6'>Call <a href='$phonehtml' class='text-primary text-decoration-underline'> $phone</a> and speak with our team today, ask for a free pre move survey and receive a clear quote designed as per your moving requirements.</p>
+            <i class='bi bi-telephone-fill text-primary fs-5 flex-shrink-0'></i>
+            <p class='fw-bold text-dark m-0 fs-6'>Call <a href='$phonehtml' class='text-primary text-decoration-underline'>$phone</a> for a free pre-move survey and a clear written quote.</p>
             </div>
         </div>
       </div>
     </div>
   </section>
-";*/
+";
 
 } elseif (strtolower($city) == "raipur") {
   $htmlcontent = "
@@ -1453,191 +1319,63 @@ elseif (strtolower($state) == "delhi") {
 
 } elseif (strtolower($city) == "bhopal") {
   $htmlcontent = "
-   <h2 class='fw-bold mb-3 text-primary'>Our Relocation Support for Bhopal Homes and Businesses</h2>
-      <p><a href='https://en.wikipedia.org/wiki/Bhopal?utm_source=chatgpt.com' target='_blank' rel='noopener noreferrer'>Bhopal </a> is the capital of Madhya Pradesh and the administrative headquarters of Bhopal district. The city is known for its lakes, historic sites and expanding residential and commercial areas.</p>
-        <p>Our Bhopal  local moving estimates start at <em>₹7,000-₹11,000 for a 1 BHK and ₹9,000-₹15,000 for a 2 BHK. A 3 BHK estimate is ₹15,000-₹18,000</em>. Actual charges depend on inventory, distance, packing, labour, floor level and access. We provide a quotation after understanding the move.</p>
-        <p>If you are shifting within MP Nagar, moving towards Arera Colony, relocating near Kolar Road, or planning a nearby move to <em>Sehore, Raisen, Vidisha or Hoshangabad (Narmadapuram)</em>, we plan the move around your inventory and property access. For longer journeys, we can arrange relocation towards <em>Indore, Jabalpur, Nagpur, Delhi, Mumbai, Pune, Bengaluru</em> or across India. Before dispatch, we check the route, parking and delivery arrangements.</p>
-        <p>At <strong>VP Max Packers and Movers</strong>, we provide household and office shifting, local and domestic relocation, car and bike transportation, loading, unloading, warehouse support and international moving assistance. Call <a href='$phonehtml'>$phone</a> for a free estimate.</p>
+   <h2 class='fw-bold mb-3 text-primary'>Packers and Movers in Bhopal for Homes, Offices and Transfers</h2>
+        <p>Bhopal is the capital of Madhya Pradesh, so a large share of moves here are transfers: state government officers, bank staff, BHEL employees, defence personnel and teachers moving in or out of the city on short notice. Our Bhopal office is at <strong>Office No. 542, Rajadhani Paras City, Transport Nagar, Kokta</strong>, close to the bypass, which lets our trucks reach both the new city and the old city without crossing the busiest market roads.</p>
+        <p>Our Bhopal local moving estimates start at <em>₹7,000-₹11,000 for a 1 BHK, ₹9,000-₹15,000 for a 2 BHK and ₹15,000-₹18,000 for a 3 BHK</em>. Actual charges depend on the inventory, distance, packing material, labour, floor level and access to the building. We give a written quotation after a free on-site or video survey.</p>
+        <p>We handle moves within MP Nagar, Arera Colony, Shahpura, Kolar Road, Misrod, Katara Hills, BHEL, Ayodhya Bypass, Lalghati and Old Bhopal, and nearby moves to <em>Sehore, Raisen, Vidisha, Mandideep and Narmadapuram</em>. For long-distance relocation we move goods to <em>Indore, Jabalpur, Nagpur, Delhi, Mumbai, Pune, Bengaluru</em> and the rest of India. Call <a href='$phonehtml'>$phone</a> for a free estimate.</p>
        "
   ;
   $htmlcontent1 = "
         <h2 class='fs-4 fw-bold mt-4'>Why Choose Our Moving Services in Bhopal?</h2>
-       
-       
         <ul class='fs-6 ps-5 mb-3'>
-            <li>23+ years of experience: We have been serving customers since 2003.</li>
-            <li>ISO 9001:2015 certified: Our listed certificate number is QSRQV2610569515A.</li>
-            <li>GST and MSME registered: GSTIN 23IJNPP1499G1ZN; UDYAM-MP-23-0231128.</li>
-            <li>4.9/5 customer rating: Our website reports 4,864+ reviews.</li>
-            <li>4,864+ happy customers: This is the customer count published on our Bhopal page.</li>
-            <li>Trained packing and loading staff: We handle household and commercial goods.</li>
-            <li>GPS-enabled vehicles: Tracking support is available for monitoring.</li>
-            <li>Transit insurance and multi-layer packing: Coverage and packing requirements are confirmed before booking.</li>
-
+            <li>Serving customers since 2003</li>
+            <li>ISO 9001:2015 certified (certificate no. QSRQV2610569515A)</li>
+            <li>GST and MSME registered: GSTIN 23IJNPP1499G1ZN, UDYAM-MP-23-0231128</li>
+            <li>Local Bhopal office in Transport Nagar, Kokta, with our own packing staff</li>
+            <li>GST bill and itemised inventory accepted for government and company transfer claims</li>
+            <li>Transit insurance and multi-layer packing, confirmed in writing before booking</li>
         </ul>
 
-      
-
-        <h2 class='fs-4 fw-bold'>Bhopal Local Experience: Metro Work and Traffic Diversions</h2>
-        <p>Moving dates need attention in Bhopal while several road projects are underway. <b>The IETI Crossing-Piplani Petrol Pump road</b> is scheduled to remain closed from 27 October to 17 November 2026 for Metro construction. Diversions affect travel towards Piplani, Ayodhya Nagar, Minal, Govindpura and nearby residential areas. Narrow alternative roads may add time to truck movement, so we check the route before confirming pickup.</p>
-<p>A Bhopal Traffic Police notice also records a closure of railway bridge 835/1 near Bag Umrao Doolha from 8 October to 6 December 2026. It also describes restrictions for larger vehicles near Bogda Pul during Metro work.</p>
-<p>For a move scheduled between 4 and 9 November, traffic pressure is also expected around Atal Path, Jawahar Chowk, Roshanpura, MP Nagar and nearby market roads due to event arrangements and shopping traffic. Check the latest advisory on moving day.</p>
-        
+        <h2 class='fs-4 fw-bold'>Bhopal Local Experience: Routes, Metro Work and Old City Lanes</h2>
+        <p>Bhopal Metro construction and road widening have changed traffic on several stretches, including the route between Habibganj (Rani Kamlapati), MP Nagar and the BHEL side of the city. Diversions change from month to month, so we check the current Bhopal traffic advisory a day before the move and choose the truck route and loading time accordingly.</p>
+        <p>Old Bhopal around Chowk Bazaar, Ibrahimpura and Peer Gate has narrow lanes where a full-size truck cannot stand. For these homes we load into a smaller vehicle first and transfer the goods to the main truck on a wider road. VIP Road and the Upper Lake side see heavy evening traffic, so we prefer morning slots there.</p>
     ";
 
   $htmlcontent2 = "
 <h3 class='fs-4 fw-bold'>Planning a Move Across Bhopal</h3>
+<p>A move from a society flat in Shahpura or Misrod is very different from shifting out of an older house in the old city. Before packing day we check society permissions, loading-hour rules, lift timings, staircases and the distance from the gate to the truck. In Katara Hills and parts of Kolar Road we confirm truck parking and the width of the approach road. For larger homes we estimate cartons, manpower and vehicle size from the actual inventory, not just the number of bedrooms.</p>
 
-<p>Bhopal relocation requires actual city route understanding, not just manpower and trucks.</p>
-<p>A move from an apartment in Shahpura differs from shifting out of an older house near the city centre. We also confirm society permissions and loading-hour rules beforehand. We check entry rules, lift timings, staircases and the distance from the gate to the loading vehicle. In Misrod and Katara Hills, we confirm truck parking and approach-road width. For homes near Old Bhopal, we discuss suitable vehicle access before packing day. For larger homes, we estimate carton numbers, manpower and vehicle capacity after reviewing the inventory instead of relying on bedroom count.</p>
-<h3>Customer Experiences and Our Moving Approach</h3>
-<p>A review by Puja Kumari describes a home move from Indore to Rohini, Delhi. She says the goods were packed carefully and delivered on time. This interstate review reflects the importance of proper packing, clear updates and a delivery plan, which is relevant to customers moving out of Bhopal.</p>
-<p>Another customer, Shantanu Kumar, reviewed an SUV transport from Mumbai to Dwarka. His feedback mentions quick handling and a smooth process. For vehicle moves from Bhopal, we discuss carrier type, vehicle condition, pickup details and delivery arrangements before confirming the booking.</p>
-<h4>Areas We Serve in Bhopal</h4>
-<p>MP Nagar, Arera Colony, Kolar Road, BHEL, Ayodhya Bypass, Lalghati, Shahpura, Habibganj, Misrod, Katara Hills</p>
 <h3>How We Handle Bhopal Moves</h3>
-        <p><strong>Route Knowledge:</strong> MP Nagar traffic, Kolar narrow lanes, BHEL township entry pass sab pata hai.</p>
-        <p><strong>Apartment Parking:</strong> Shahpura & Misrod societies me truck parking ke liye pehle se RWA se baat karte hain.</p>
-        <p><strong>Monsoon Handling:</strong> June-Sept me waterproof packing + plastic wrap extra. Lalghati ghat section me slow movement.</p>
-        <p><strong>VIP Area Protocol:</strong> Arera Colony & 74 Bungalows me timing restrictions follow karte hain.</p>
+<p><strong>Government and transfer moves:</strong> Officers moving into or out of government quarters in areas like Char Imli, 45 Bungalows, Shivaji Nagar and Tulsi Nagar often have a fixed handover date. We plan packing and loading backwards from that date and give an itemised bill for the transfer claim.</p>
+<p><strong>BHEL township and Govindpura:</strong> Township sectors such as Piplani and Barkheda need gate entry for trucks. We arrange the entry with you before the vehicle arrives.</p>
+<p><strong>Apartment societies:</strong> In Shahpura, Misrod, Kolar Road and Ayodhya Bypass societies we speak to the RWA or maintenance office in advance about truck parking and lift booking.</p>
+<p><strong>Monsoon moves:</strong> From June to September we add waterproof wrapping and plastic covers, and drive slowly on the Lalghati and Kolar stretches where roads get waterlogged.</p>
+<p><strong>Industrial and office moves:</strong> We shift offices in MP Nagar and Arera Colony, and units in Govindpura and Mandideep industrial areas, usually over a weekend to keep downtime short.</p>
 
-<h4>Home Shifting Services in $city</h4>
-<p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
+<h4>Areas We Serve in Bhopal</h4>
+<p>MP Nagar, Arera Colony, Shahpura, Kolar Road, BHEL, Piplani, Ayodhya Bypass, Lalghati, Habibganj, Misrod, Katara Hills, Hoshangabad Road, TT Nagar, New Market, Old Bhopal, Bairagarh and Karond.</p>
 
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
-<ul class='mb-2 ms-4'>
-  <li>Systematic inspection and planning</li>
-  <li>Safe packing of furniture, kitchen items, electronics</li>
-  <li>Secure loading and unloading</li>
-  <li>Re-arrangement support after delivery</li>
-</ul>
-
-<p>VP Max Packers and Movers handles household shifting across $city with safe packing, timely loading, and careful delivery to your new home.</p>
-
-<h4>Office Shifting Services in $city</h4>
-<p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Our team specialises in:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Packing workstations, computers, servers</li>
-  <li>Handling confidential files carefully</li>
-  <li>Minimal downtime for your operations</li>
-  <li>Timely and organised shifting</li>
-</ul>
-
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
-
-
-<section class='py-5 bg-white'>
-  <div class='container'>
-    <div class='row align-items-center'>
-      
-      
-      <div class='col-lg-6'>
-        <h4>Vehicle Transport - Car and Bike Moving</h4>
-        <p>For customers who need car or bike transportation along with household shifting,</p>
-
-        <p class='fs-6 fw-bold mb-0'>We provide:</p>
-        <ul class='mb-2 ms-4'>
-          <li>Enclosed carriers</li>
-          <li>Tyre locks and wheel braces</li>
-          <li>Anti-scratch packaging</li>
-          <li>GPS-enabled tracking</li>
-        </ul>
-
-        <p>Our transport crew ensures your vehicle reaches its destination without damage.</p>
-      </div>
-
-      
-      <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/city_page/truck-vp-max.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<h4>International Relocation from $city</h4>
-<p class='fs-6 fw-bold mb-0'>If you are planning an international move, VP Max handles international moves from $city with:</p>
-
-<ul class='mb-3 ms-4'>
-  <li>Export-quality packing</li>
-  <li>Customs documentation support</li>
-  <li>Air and sea cargo arrangements</li>
-  <li>Coordinator assistance till delivery</li>
-</ul>
-
-<h4>Local Shifting in $city</h4>
-<p class='fs-6 fw-bold mb-0'>Shifting within the same locality or nearby area? we offer Local shifting experts, ideal for:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Apartments</li>
-  <li>Independent houses</li>
-  <li>PGs</li>
-  <li>Shops or micro-offices</li>
-</ul>
-
-<p>We provide local shifting services across $city for apartments, independent homes, and small offices.</p>
-<h4>Domestic Relocation Services in $city</h4>
-<p>Long-distance relocation requires stronger packaging, vehicle stability, and trained manpower.</p>
-<p class='fw-bold mb-0'>We ensure:</p>
-<ul class='ms-4'>
-  <li>Full protection packaging</li>
-  <li>Independent houses</li>
-  <li>Damage-free loading</li>
-  <li>Timely delivery across India</li>
-</ul>
-
-";
-  $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
-
-<p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
-
-<p class='fw-bold mb-0'>Our packing process uses:</p>
-
-<ul class='ms-4 mb-3'>
-  <li>Multi-layer protection</li>
-  <li>Bubble wrap + foam sheets</li>
-  <li>Waterproof wrapping</li>
-  <li>Heavy-duty cartons</li>
-  <li>Custom wooden crates for fragile items</li>
-</ul>
-
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
-";
-  $htmlcontent4 = "
-<h4 class='fs-4 fw-bold'>Areas Covered Across $city</h4>
-
-<p>VP Max serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. We cover all major localities, outskirts, residential colonies, and commercial zones including:</p>
-
-<ul class='ms-4 mb-3'>
-  <li>City centre areas</li>
-  <li>Suburban neighbourhoods</li>
-  <li>Newly developed townships</li>
-  <li>Commercial zones</li>
-  <li>Industrial hubs</li>
-  <li>Gated societies</li>
-  <li>Apartment clusters</li>
-  <li>Old city regions</li>
-</ul>
-
-<p>Our reach is one reason we are listed among top-rated packers and movers in $city.</p>
-";
-  $htmlcontent5 = "
-
+<h2 class='text-primary fs-4 fw-bold'>Long-Distance Moves from Bhopal</h2>
+<h3 class='mb-0 fs-5'>Bhopal to Indore: approx. 195 km</h3>
+<p>Our most frequent route. Most household moves are packed in the morning and delivered the same day.</p>
+<h3 class='mb-0 fs-5'>Bhopal to Jabalpur: approx. 320 km</h3>
+<p>Common for government and railway transfers; usually delivered the next morning.</p>
+<h3 class='mb-0 fs-5'>Bhopal to Nagpur: approx. 350 km</h3>
+<p>Closed containers with a signed inventory; delivery within one to two days.</p>
+<h3 class='mb-0 fs-5'>Bhopal to Delhi and Mumbai: approx. 780 km each</h3>
+<p>Dedicated or shared trucks, with transit insurance on request and car transport on covered carriers.</p>
 ";
   $htmlcontent6 = "
 <section class='py-4'>
     <div class='container'>
       <div class='col-12 row'>
             <div class='card border-light-subtle shadow-sm p-4 p-md-5 rounded-4'>
-            <h5 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Best Time to Shift in Bhopal for Smooth Relocation</h5>
-            <p class='text-secondary mb-3 fs-6 lh-lg'>October to February is usually considered the best period for house shifting in Bhopal because weather conditions stay manageable and transport movement becomes smoother across city routes.</p>
-            <p class='text-secondary mb-3 fs-6 lh-lg'>Summer relocation becomes tiring during afternoon loading because high temperatures affect labour speed and transport timing. Monsoon shifting also creates delays in some areas because slippery roads and rain interruptions slow unloading activities.</p>
-            <p class='text-secondary mb-4 fs-6 lh-lg'>Early morning shifting generally works better in Bhopal because daytime congestion increases heavily around commercial zones and busy residential stretches later in the day.</p>
+            <h3 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Best Time to Shift in Bhopal</h3>
+            <p class='text-secondary mb-3 fs-6 lh-lg'>October to February is the easiest time to shift in Bhopal: the weather is mild and loading goes faster. In April to June, afternoon heat slows down labour and can damage wax-polished furniture and electronics, so we load early in the morning.</p>
+            <p class='text-secondary mb-3 fs-6 lh-lg'>Transfer season, usually around April to July for many government departments, is the busiest period for movers in Bhopal. Book your date at least a week in advance during these months.</p>
             <div class='alert border-danger-subtle d-flex align-items-center gap-3 p-3 mb-0 rounded-3'>
-            <i class='bi bi-telephone-fill text-primary fs-5 flex-shrink-0'></i>  
-            <p class='fw-bold text-dark m-0 fs-6'>Call <a href='$phonehtml' class='text-primary text-decoration-underline'>$phone</a> to book your Bhopal move today, also get a free moving quote as per your requirement.</p>
+            <i class='bi bi-telephone-fill text-primary fs-5 flex-shrink-0'></i>
+            <p class='fw-bold text-dark m-0 fs-6'>Call <a href='$phonehtml' class='text-primary text-decoration-underline'>$phone</a> to book a free survey and get a written moving quote for your Bhopal move.</p>
             </div>
         </div>
       </div>
