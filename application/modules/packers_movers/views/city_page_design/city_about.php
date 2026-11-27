@@ -4,6 +4,7 @@
         
         <div class="col-lg-12 mt-2">
             <?php echo $htmlcontent ?>
+            <?php include __DIR__ . "/branch_local.php"; ?>
         </div>
         <div class="col-lg-12 pt-2 pb-2">
             <img loading="lazy" src="<?= base_url() ?>assets/images/city_page/vp_max_team_and_truck.webp"
