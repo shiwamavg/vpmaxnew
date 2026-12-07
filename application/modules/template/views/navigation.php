@@ -81,8 +81,7 @@
           <a href="#" data-bs-toggle="modal" data-bs-target="#qteModal" class="text-decoration-none text-dark"
             title="Get Free Moving Quote">Get Free Moving Quote</a>
           <span class="divider-line text-secondary">|</span>
-          <a href="<?= $phonehtml ?>" class="text-decoration-none text-dark" title="24/7 Relocation Helpline">24/7
-            Relocation Helpline <?= $phone ?></a>
+          <a href="<?= $phonehtml ?>" class="text-decoration-none text-dark" title="Relocation Helpline">Relocation Helpline <?= $phone ?></a>
           <span class="divider-line text-secondary">|</span>
           <span class="text-danger">* India's Trusted Movers Since <?= $startYear ?> *</span>
         </div>
@@ -141,7 +140,7 @@
             <i class="bi bi-telephone-fill"></i>
           </div>
           <div class="phone-text lh-sm">
-            <span class="d-block phone-helpline-label">24/7 HELPLINE</span>
+            <span class="d-block phone-helpline-label">HELPLINE</span>
             <span class="d-block fw-bolder text-dark phone-number">9630263460</span>
           </div>
         </a>

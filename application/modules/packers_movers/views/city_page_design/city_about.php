@@ -56,7 +56,7 @@ if (in_array($st, $states_28)) {
     include 'city_service.php';
 }
 ?>
-<?php include 'news.php'; ?>
+<?php // press-release link section removed from city pages (paid/syndicated links look like link spam) ?>
 <?php $this->load->view('reviews/review_widget'); ?>
 
 <div class="container">

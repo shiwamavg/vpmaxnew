@@ -3,9 +3,9 @@
     exit('No direct script access allowed');
 
 $states = [
+    ['name' => 'Madhya Pradesh', 'image' => 'madhya-pradesh.webp', 'slug' => 'madhya-pradesh'],
     ['name' => 'Delhi', 'image' => 'delhi.webp', 'slug' => 'delhi'],
     ['name' => 'Bhopal', 'image' => 'bhopal.webp', 'slug' => 'bhopal'],
-    ['name' => 'Madhya Pradesh', 'image' => 'madhya-pradesh.webp', 'slug' => 'madhya-pradesh'],
     ['name' => 'Ghaziabad', 'image' => 'ghaziabad.webp', 'slug' => 'ghaziabad'],
     ['name' => 'Haryana', 'image' => 'haryana.webp', 'slug' => 'haryana'],
     ['name' => 'Chandigarh', 'image' => 'chandigarh.webp', 'slug' => 'chandigarh'],

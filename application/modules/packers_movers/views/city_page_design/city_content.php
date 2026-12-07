@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $stateYear="2003";
 $experience = date('Y') - $stateYear;
 $htmlcontent = '';
@@ -6,6 +6,7 @@ $htmlcontent1 = '';
 $htmlcontent2 = '';
 $htmlcontent3 = '';
 $htmlcontent4 = '';
+include 'city_generic.php'; // builds $pm_intro, $pm_why, $pm_local from real city data
 // bihar 
 if (strtolower($city) == "indore") {
   $htmlcontent = "
@@ -16,7 +17,7 @@ if (strtolower($city) == "indore") {
        "
   ;
   $htmlcontent1 = "
-        <h2 class='fs-4 fw-bold'>Why 1000's of Families Choose VP Max Packers and Movers in Indore</h2>
+        <h2 class='fs-4 fw-bold'>Why Families Choose VP Max Packers and Movers in Indore</h2>
         <p>You want confidence that your belongings will reach safely without unnecessary delays or hidden costs. That's why you, other families and working professionals continue choosing us for moving across Indore.</p>
         <h3>23 Plus Years of Moving Experience Across Indore</h3>
         <p>From 2003, we have completed thousands of residential and commercial moves in Indore, adapting to changing housing societies, expanding residential townships and increasing traffic across the city. </p>
@@ -114,7 +115,7 @@ if (strtolower($city) == "indore") {
 <h3 class='text-primary'>Trusted by Families, Students and Businesses</h3>
 <p>Trust develops over years, not through advertising.</p>
 <p>Today, many enquiries come through your recommendations because you remember timely arrivals, responsive communication and belongings reaching your destination safely. </p>
-<p>With a <b>$ratingValue-star customer rating, 1000's of successful relocations, nationwide transportation support, insurance assistance</b> and dedicated customer service, VP Max continues to remain a preferred choice for customers looking for <strong>reliable packers and movers in Indore</strong>.</p>
+<p>With a <b>$ratingValue-star customer rating, many successful relocations, nationwide transportation support, insurance assistance</b> and dedicated customer service, VP Max continues to remain a preferred choice for customers looking for <strong>reliable packers and movers in Indore</strong>.</p>
 
 <h2 class='text-primary'>What Makes Indore Unique for Moving</h2>
 <p>Super Corridor, Nipania, Rau, Silicon City, Talawali Chanda, Bicholi Mardana are spreading continuously. People are moving into Indore and population is also increasing. </p>
@@ -402,7 +403,7 @@ if (strtolower($city) == "indore") {
        "
   ;
   $htmlcontent1 = "
-        <h2 class='fs-4 fw-bold text-primary'>Why 1000's of Raipuri Folks Pick VP Max Packers and Movers</h2>
+        <h2 class='fs-4 fw-bold text-primary'>Why Raipur Families Pick VP Max Packers and Movers</h2>
         <h3> 23 Plus Years of Moving Experience Across Raipur</h3>
         <p>Relocation problems rarely happen because of transportation alone. Most issues begin during planning. We have solved thousands of house relocations, office moves, vehicle transportation, storage requirements and interstate shifting challenges across India. Every assignment follows a planned schedule instead of rushed execution, making the moving day much easier to manage.</p>
         <h3 class='text-primary'>Local Packing and Moving Experience in Raipur</h3>
@@ -1235,7 +1236,7 @@ elseif (strtolower($state) == "delhi") {
         <li>49,850+ published reviews</li>
         <li>10,000+ happy customers stated on the website</li>
         <li>All India relocation network</li>
-        <li>24/7 relocation helpline: 9630263460</li>
+        <li>Relocation helpline (8 AM - 8 PM): 9630263460</li>
         <li>GPS-enabled transportation</li>
         <li>Official money receipts and documented transactions</li>
         <li>Household, office, vehicle, warehouse and international relocation services</li>
@@ -1827,217 +1828,24 @@ elseif (strtolower($state) == "delhi") {
 ";
 
 } else {
+  // Data-driven content (see city_generic.php): unique per city, built from coordinates,
+  // nearby towns, branch details and approximate route distances.
+  $htmlcontent  = $pm_intro;
+  $htmlcontent1 = $pm_why;
+  $htmlcontent2 = $pm_local;
+  $htmlcontent3 = "";
+  $htmlcontent4 = "";
+  $htmlcontent5 = "";
+  $htmlcontent6 = "";
+}
 
-  $htmlcontent = "
-        <h2 class='fw-bold mb-3 text-primary'>Best Moving Company in $city</h2>
-        <p>Since $stateYear, VP Max is serving the packing and moving industry and has a wide network of transportation and relocation services across India.</p>
-        <p>Through these $experience+ years in moving industry, we specialise in home shifting, office relocation, vehicle transportation, and international moving services.</p>
-        <p>We are one of the most trusted and verified packers and movers in $city, with a strong reputation for safe handling, transparent pricing, and professional service. We provide genuine rates and shifting experience so that you never regret hiring us.</p>
-        <p>In $city, there are many unverified/scam movers and packers who offer cheap rates but fail to deliver on promises. VP Max Packers and Movers is well-established company in $city with professional staff and workers those are the foundation of our quality works. We choose the best approach for each move.</p>
-        <p>Even if you don't hire us, we provide free moving quotes and relocation tips to help you plan your move better and take right decision before getting scammed.</p>
-";
-$htmlcontent1 = "
-        <h2 class='fs-4 fw-bold'>Why Families Choose VP Max Packers and Movers in $city for Safe Packing Support</h2>
-        <p>Our customer base is mostly referral customers, word of mouth recommendations to choose us in $city. We are one of the prime choice among all moving companies in $city. During this $experience+ years of journey, we have built a strong reputation for reliability and customer satisfaction.</p>
-        <p class='fs-5 fw-bold'>VP Max Packers and Movers focuses heavily on organised relocation execution.</p>
-        <ul class='fs-6 ps-5 mb-3'>
-            <li>Since $stateYear, Packing and Moving in $city</li>
-            <li>IBA approved Bills and GST invoicing</li>
-            <li>Skilled loading staff trained for household and office relocation</li>
-            <li>GPS-enabled transport vehicles for shipment monitoring</li>
-            <li>GST billing and verified company documentation</li>
-            <li>Multi-layer packing support for electronics and fragile furniture</li>
-            <li>Dedicated relocation coordinators during active shifting process</li>
-            <li>Timely pickup and unloading planning across $city routes</li>
-            <li>Support for local shifting, interstate transport and commercial relocation</li>
-        </ul>
+// State-level pages (Chhattisgarh, Chandigarh, Delhi) share one hand-written template.
+// Add the city-specific block (nearby towns, routes, FAQs) so each page is different.
+if (in_array(strtolower($state), array('chhattisgarh', 'chandigarh', 'delhi'), true) && strtolower($city) != 'raipur') {
+  $htmlcontent2 .= $pm_local;
+}
 
-        
-        <p>Need urgent relocation assistance in $city? Call <a href='$phonehtml' class='text-primary'>$phone </a> to book your $city move now. Early booking helps secure better truck availability and smoother scheduling.</p>";
-
-/* commented by shiwam
-  $htmlcontent1 = "
-        <h3 class='fs-4 fw-bold'>Why VP Max Packers and Movers Is Trusted Across $city</h3>
-        <p>What matters most in a mover is dependability. Over two decades, VP Max has built its reputation on punctuality, clean packing materials, respectful staff, transparent billing, and careful handling of every item throughout the moving process.</p>
-        <p class='fs-5 fw-bold'>Here's what makes them different:</p>
-        <span class='fs-6 fw-bold'>Professional Expertise for Every Type of Move</span>
-        <p>You're not just hiring a vehicle - you're hiring experienced moving company in $city professionals who can handle home shifting, office relocation, and complex moves with ease.</p>
-        <span class='fs-6 fw-bold'>Honest and straightforward pricing</span>
-        <p>If you're looking for cheap movers in $city or affordable packers and movers in $city, their pricing structure is simple, honest, and based on actual requirements.</p>
-        <span class='fs-6 fw-bold'>Trained Team with Verified Staff</span>
-        <p>Customers often prefer trusted packers and movers near me - that's why we maintain verified staff who are trained in secure movement of delicate and heavy items.</p>
-        <span class='fs-6 fw-bold'>Clean and Well-Maintained Vehicles</span>
-        <p>Our Transportation Fleet is Developmentally Designed for the Purpose of transporting homes safely, guaranteeing a safer-than-normal experience for our customers eliminating risks from vibration, dust, and impact on items.</p>
-        <span class='fs-6 fw-bold'>Door-to-Door Shifting Services</span>
-        <p>Whether it's home relocation services in $city or domestic relocation services in $city, the team handles everything - packing, loading, transportation, unloading, and placement.</p>
-    ";
-
-  $htmlcontent2 = "
-<h3 class='fs-4 fw-bold'>VP Max Packers and Movers Services in $city</h3>
-
-<p>Our company offers all major relocation solutions, making it one of the best packers and movers in $city for both residential and commercial moves.</p>
-
-<span class='fs-5 fw-bold'>Home Shifting Services in $city</span>
-<p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
-
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
-<ul class='mb-2 ms-4'>
-  <li>Systematic inspection and planning</li>
-  <li>Safe packing of furniture, kitchen items, electronics</li>
-  <li>Secure loading and unloading</li>
-  <li>Re-arrangement support after delivery</li>
-</ul>
-
-<p>VP Max Packers and Movers handles household shifting across $city with safe packing, timely loading, and careful delivery to your new home.</p>
-
-<span class='fs-5 fw-bold'>Office Shifting Services in $city</span>
-<p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Our team specialises in:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Packing workstations, computers, servers</li>
-  <li>Handling confidential files carefully</li>
-  <li>Minimal downtime for your operations</li>
-  <li>Timely and organised shifting</li>
-</ul>
-
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
-
-<section class='py-5 bg-white'>
-  <div class='container'>
-    <div class='row align-items-center'>
-      
-      <div class='col-lg-6'>
-        <span class='fs-5 fw-bold'>Vehicle Transport - Car and Bike Moving</span>
-        <p>For customers who need car or bike transportation along with household shifting,</p>
-
-        <p class='fs-6 fw-bold mb-0'>We provide:</p>
-        <ul class='mb-2 ms-4'>
-          <li>Enclosed carriers</li>
-          <li>Tyre locks and wheel braces</li>
-          <li>Anti-scratch packaging</li>
-          <li>GPS-enabled tracking</li>
-        </ul>
-
-        <p>Our transport crew ensures your vehicle reaches its destination without damage.</p>
-      </div>
-
-      
-      <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/city_page/truck-vp-max.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<span class='fs-5 fw-bold'>International Relocation from $city</span>
-<p class='fs-6 fw-bold mb-0'>If you are planning an international move, VP Max handles international moves from $city with:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Export-quality packing</li>
-  <li>Customs documentation support</li>
-  <li>Air and sea cargo arrangements</li>
-  <li>Coordinator assistance till delivery</li>
-</ul>
-
-<span class='fs-5 fw-bold'>Local Shifting in $city</span>
-<p class='fs-6 fw-bold mb-0'>Shifting within the same locality or nearby area? we offer Local shifting experts, ideal for:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Apartments</li>
-  <li>Independent houses</li>
-  <li>PGs</li>
-  <li>Shops or micro-offices</li>
-</ul>
-
-<p>We provide local shifting services across $city for apartments, independent homes, and small offices.</p>
-
-<span class='fs-5 fw-bold'>Domestic Relocation Services in $city</span>
-<p>Long-distance relocation requires stronger packaging, vehicle stability, and trained manpower.</p>
-<p class='fs-6 fw-bold mb-0'>We ensure:</p>
-<ul class='mb-2 ms-4'>
-  <li>Full protection packaging</li>
-  <li>Independent houses</li>
-  <li>Damage-free loading</li>
-  <li>Timely delivery across India</li>
-</ul>
-";
-  $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
-
-<p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
-
-<p class='mb-0 fw-bold'>Our packing process uses:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Multi-layer protection</li>
-  <li>Bubble wrap + foam sheets</li>
-  <li>Waterproof wrapping</li>
-  <li>Heavy-duty cartons</li>
-  <li>Custom wooden crates for fragile items</li>
-</ul>
-
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
-";
-  $htmlcontent4 = "
-<h4 class='fs-4 fw-bold'>Areas Covered Across $city</h4>
-
-<p>VP Max serves all major localities, outskirts, industrial areas, residential colonies, and rural pockets around $city. We cover all major localities, outskirts, residential colonies, and commercial zones including:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>City centre areas</li>
-  <li>Suburban neighbourhoods</li>
-  <li>Newly developed townships</li>
-  <li>Commercial zones</li>
-  <li>Industrial hubs</li>
-  <li>Gated societies</li>
-  <li>Apartment clusters</li>
-  <li>Old city regions</li>
-</ul>
-
-<p>Our reach is one reason we are listed among top-rated packers and movers in $city.</p>
-";
-  $htmlcontent5 = "
-
-";
-  $htmlcontent6 = "
-<section class='py-4'>
-    <div class='container'>
-      <div class='row'>          
-          <div class='card border-light-subtle shadow-sm p-4 p-md-5 rounded-4'>
-            <h5 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Call VP Max Packers and Movers in $city - Move Smart, Move Safe</h5>
-              <p class='text-secondary mb-4 fs-6 lh-lg'>We provide an easy, stress free experience when relocating; whether you're relocating homes, moving to another office location, or sending a vehicle across India.</p>
-              <div class='row align-items-center g-4 mb-4'>
-              <div class='col-12 col-md-7'>
-                <p class='fs-5 fw-bold text-dark mb-0'>They combine:</p>
-                <ul class='ms-4 mb-0 text-secondary fs-6 lh-lg'>
-                  <li class='mb-1'>Polite and trained staff</li>
-                  <li class='mb-1'>Strong packing quality</li>
-                  <li class='mb-1'>Transparent billing</li>
-                  <li class='mb-1'>Professional moving solutions</li>
-                  <li class='mb-0'>Smooth coordination from beginning to end</li>
-                </ul>
-              </div>
-              <div class='col-12 col-md-5'>
-                <div class='p-4 bg-light rounded-3 border border-light-subtle text-center text-md-start'>
-                  <span class='d-block text-uppercase fw-bold small mb-2 tracking-wider' style='color: #0a4ebd;'>Instant Booking</span>
-                  <span class='fw-bold text-dark mb-3'>Talk to Our Expert Now</span>
-                  <a href='$phonehtml' class='btn btn-danger btn-lg w-100 rounded-3 d-inline-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm py-2.5'>
-                    <i class='bi bi-telephone-fill'></i>
-                    Call: $phone
-                  </a>
-                </div>
-              </div>
-            </div>
-            <p class='text-secondary mb-0 fs-6 lh-lg'>Contact VP Max today for a free moving quote and experience the difference professional relocation makes.</p>
-          </div>
-          </div>
-    </div>
-  </section>
-";*/
-$htmlcontent2 = "";
-$htmlcontent3 = "";
-$htmlcontent4 = "";
-$htmlcontent5 = "";
-$htmlcontent6 = "";
+// Hand-written MP pages (Indore, Bhopal, Jabalpur, Gwalior): add the MP hub-link block.
+if (in_array(strtolower($city), array('indore', 'bhopal', 'jabalpur', 'gwalior'), true) && !empty($pm_mp_links)) {
+  $htmlcontent2 .= $pm_mp_links;
 }

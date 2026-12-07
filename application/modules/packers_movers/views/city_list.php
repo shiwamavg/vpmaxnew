@@ -6,7 +6,7 @@ $state = ucwords($state);
 
 <!-- Breadcrumbs Section -->
 <?php $this->load->view('about/dynamic_breadcrumbs', [
-    'bc_h1' =>  ucwords($state)." branches",
+    'bc_h1' =>  (strtolower($state) === 'madhya pradesh') ? "Packers and Movers in Madhya Pradesh" : ucwords($state)." branches",
     'bc_desc' => '',
     'breadcrumbs' => [
         ['name' => 'Our Location', 'url' => site_url('our-location')],
@@ -19,6 +19,18 @@ $state = ucwords($state);
     <div class="container pm-list-feature-section">
         <div class="row">
             <p><?= $description ?></p>
+            <?php if (strtolower($state) === 'madhya pradesh'): ?>
+            <div class="col-12 mb-3">
+                <h2 class="h4 fw-bold text-primary">Our Madhya Pradesh branches</h2>
+                <p>We operate branches across MP. Start with your nearest city: each page has the local branch details, nearby towns and approximate route distances.</p>
+                <p class="mb-2">
+                <?php foreach (array('Indore','Bhopal','Jabalpur','Gwalior','Sagar','Katni','Ujjain','Dewas','Satna','Rewa','Damoh','Shahdol','Tikamgarh','Bina','Narsinghpur','Panna','Sehore','Narmadapuram','Neemuch','Chhatarpur','Khandwa') as $fc): ?>
+                    <a class="btn btn-sm btn-outline-primary rounded-pill me-1 mb-1" href="<?= site_url(strtolower($fc) . '-packers-movers-madhya-pradesh') ?>"><?= $fc ?></a>
+                <?php endforeach; ?>
+                </p>
+                <h2 class="h4 fw-bold mt-4">All Madhya Pradesh cities and towns</h2>
+            </div>
+            <?php endif; ?>
             <?php
             $st = str_replace(" ", "-", $state);
             // These datasets contain localities within a city, not state-level cities.

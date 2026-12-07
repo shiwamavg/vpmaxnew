@@ -38,7 +38,7 @@ $this->load->view('home/city_list');
           </div>
           <div class="footer-feat-text">
             <span class="h6 d-block mb-1 text-white fw-bold">Pan India Services</span>
-            <p>Serving 1000+ cities across India</p>
+            <p>Branches and service across India</p>
           </div>
         </div>
         <div class="footer-feat-box">
@@ -46,8 +46,8 @@ $this->load->view('home/city_list');
             <i class="bi bi-headset"></i>
           </div>
           <div class="footer-feat-text">
-            <span class="h6 d-block mb-1 text-white fw-bold">24/7 Customer Support</span>
-            <p>We are always here to help you</p>
+            <span class="h6 d-block mb-1 text-white fw-bold">Customer Support</span>
+            <p>Mon - Sun, 8:00 AM - 8:00 PM</p>
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@ $this->load->view('home/city_list');
               </div>
               <div class="footer-quote-text">
                 <span>Call for Free Quote</span>
-                <a href="tel:<?= $phonehtml ?>" class="h5 d-block my-1 text-white fw-bold text-decoration-none"><?= $phone ?></a>
+                <a href="tel:<?= preg_replace('/^tel:/', '', $phonehtml) ?>" class="h5 d-block my-1 text-white fw-bold text-decoration-none"><?= $phone ?></a>
                 <small>Mon - Sun | 8:00 AM - 8:00 PM</small>
               </div>
             </div>
@@ -224,8 +224,8 @@ $this->load->view('home/city_list');
           <div class="banner-stat">
             <div class="banner-stat-icon"><i class="bi bi-people"></i></div>
             <div class="banner-stat-text">
-              <p>10K+ Happy</p>
-              <span>Customers</span>
+              <p><?= $ratingValue ?> Star</p>
+              <span>Google Rating</span>
             </div>
           </div>
           <div class="banner-stat">
@@ -290,7 +290,7 @@ $this->load->view('home/city_list');
         <div class="footer-bottom-wrap">
           <div class="footer-copy">
             <i class="bi bi-shield-check"></i>
-            <span>&copy; 2003-<?= date('Y')+2 ?> <?= $company3 ?>.<br>All Rights Reserved.</span>
+            <span>&copy; 2003-<?= date('Y') ?> <?= $company3 ?>.<br>All Rights Reserved.</span>
           </div>
           <div class="footer-policy-links">
             <a href="<?= site_url('privacy-policy') ?>">Privacy Policy</a>

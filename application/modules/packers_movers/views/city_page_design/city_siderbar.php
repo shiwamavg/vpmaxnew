@@ -10,7 +10,7 @@
         <i class="bi bi-headset"></i>
       </div>
       <h4 class="pm-city-cta-title">Need Help Moving in <span><?= $city ?></span>?</h4>
-      <p class="pm-city-cta-desc">Get a free consultation from our shifting experts. Available 24/7.</p>
+      <p class="pm-city-cta-desc">Get a free consultation from our shifting experts. Available daily, 8 AM to 8 PM.</p>
 
       <div class="pm-city-cta-buttons">
         <!-- Primary Phone -->

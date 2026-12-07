@@ -16,7 +16,7 @@
 
           <div class="hero-text-box ms-0">
             <h1 class="hero-title" itemprop="name">
-              ISO Certified IBA Approved <span class="hero-title-highlight">Packers and Movers</span>
+              ISO Certified IBA Approved <span class="hero-title-highlight">Packers and Movers</span> in Madhya Pradesh &amp; Across India
             </h1>
             <p class="hero-lead mt-3" itemprop="description">
               ISO Certified & IBA Authorised Packers and Movers offering safe, affordable, and reliable home, office, and vehicle relocation services.
@@ -90,17 +90,17 @@
       <div class="col-3 d-flex flex-column align-items-center text-center trust-mobile-item">
         <i class="bi bi-clock trust-icon-circle mb-2"></i>
         <strong>Quick Reply</strong>
-        <span>Under 15 mins</span>
+        <span>Fast callback</span>
       </div>
       <div class="col-3 d-flex flex-column align-items-center text-center trust-mobile-item">
         <i class="bi bi-currency-rupee trust-icon-circle mb-2"></i>
         <strong>Best Price</strong>
-        <span>Guaranteed rates</span>
+        <span>Free written quote</span>
       </div>
       <div class="col-3 d-flex flex-column align-items-center text-center trust-mobile-item">
         <i class="bi bi-headset trust-icon-circle mb-2"></i>
-        <strong>24/7 Support</strong>
-        <span>Always here</span>
+        <strong>Daily Support</strong>
+        <span>8 AM - 8 PM</span>
       </div>
     </div>
   </div>

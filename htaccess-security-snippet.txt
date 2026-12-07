@@ -1,0 +1,15 @@
+# Add these rules to the TOP of the live site's existing .htaccess (do not replace the file).
+# They stop sensitive files in the web root from being downloaded.
+
+<FilesMatch "\.(sqlite|sqlite3|db|sql|log|bak|ini|env)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(myadmin\.php|database\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+RedirectMatch 404 ^/(admin|application|system)/
+# If you need myadmin.php yourself, allow your IP instead:
+# <Files "myadmin.php">
+#   Require ip YOUR.IP.ADDRESS
+# </Files>

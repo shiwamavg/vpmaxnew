@@ -25,10 +25,13 @@ class Packers_movers extends MX_Controller
         $this->load->helper('text');
         $state = str_replace("_", " ", $state);
         $state = ucwords(str_replace("-", " ", $state));
+        $is_mp = (strtolower($state) === 'madhya pradesh');
         $data = array(
             "state" => $state,
-            "title" => $this->comp['company3'] . " branches in $state",
-            "description" => "City list of VP Max packers and movers in $state. Check your nearest branch for affordable shifting services.",
+            "title" => $is_mp ? "Packers and Movers in Madhya Pradesh | 280+ MP Cities - VP Max" : $this->comp['company3'] . " branches in $state",
+            "description" => $is_mp
+                ? "VP Max packers and movers in Madhya Pradesh: branches in Indore, Bhopal, Jabalpur, Gwalior, Sagar, Katni and more. Home, office and vehicle shifting across MP. Free quote."
+                : "City list of VP Max packers and movers in $state. Check your nearest branch for affordable shifting services.",
             "keywords" => "$state " . $this->comp['company3'] . " in $state",
             "module" => "packers_movers",
             "view_file" => "city_list",
@@ -307,10 +310,18 @@ class Packers_movers extends MX_Controller
             }
         }
 
+        // Madhya Pradesh fallback: MP is the priority market
+        if (strtolower($state) === 'madhya pradesh') {
+            return array(
+                'title' => "Packers and Movers in $city, MP | VP Max - Free Quote",
+                "desc"  => "VP Max packers and movers in $city, Madhya Pradesh: home and office shifting, car and bike transport, safe packing and written quotes. ISO certified, IBA approved. Call for a free quote."
+            );
+        }
+
         // Fallback for any city not in the list (generic but still E-E-A-T focused)
         return array(
-            'title' => "Packers and Movers in $city | VP Max – Safe Relocation $state",
-            "desc"  => "VP Max Packers and Movers in $city, $state — professional home & office shifting, damage-free packing, transparent pricing and on-time delivery. Call for a free quote!"
+            'title' => "Packers and Movers in $city, $state | VP Max - Free Quote",
+            "desc"  => "VP Max packers and movers in $city, $state: home and office shifting, car and bike transport, safe packing and written quotes. ISO certified, IBA approved. Call for a free quote."
         );
     }
 
@@ -361,6 +372,14 @@ class Packers_movers extends MX_Controller
             return;
         }
 
+        // Real 404 for made-up URLs (unknown city or state) instead of a templated page.
+        $this->load->helper('pm_city_lookup');
+        if (empty($branches) && (!is_file(APPPATH . 'modules/packers_movers/views/data/' . $state_slug . '.php')
+            || !pm_city_exists($city, $state_slug))) {
+            echo Modules::run('home/error');
+            return;
+        }
+
         $seo = $this->get_title($city, $state);
         $statelink = $state_slug;
         $coordinates = $this->get_city_coordinates($state, $city);
@@ -377,6 +396,10 @@ class Packers_movers extends MX_Controller
             "view_file" => "view_service",
         );
         $data = array_merge($data, $coordinates);
+        // States where we have no branch: keep these thin pages out of the index so MP and branch cities get the crawl budget.
+        if (empty($branches) && in_array($state_slug, array('punjab', 'jammu-and-kashmir', 'uttarakhand', 'himachal-pradesh'), true)) {
+            $data['noindex'] = true;
+        }
         if(@$branches){
             // if(@$_GET['deb']){print_r($branches['phone']);}
             $phn=$branches['phone'];

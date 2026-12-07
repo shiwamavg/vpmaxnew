@@ -79,11 +79,11 @@ class Sitemap extends MX_Controller {
         $states = [
             'madhya-pradesh' => 'madhya-pradesh',
             'haryana' => 'haryana',
-            'punjab' => 'punjab',
-            'himachal-pradesh' => 'himachal-pradesh',
+            // 'punjab' => 'punjab',  // no branch there: thin pages, noindexed and out of the sitemap
+            // 'himachal-pradesh' => 'himachal-pradesh',
             'delhi' => 'delhi',
-            'uttarakhand' => 'uttarakhand',
-            'jammu-and-kashmir' => 'jammu-and-kashmir',
+            // 'uttarakhand' => 'uttarakhand',
+            // 'jammu-and-kashmir' => 'jammu-and-kashmir',
         ];
 
         $cities = [];
@@ -175,7 +175,7 @@ class Sitemap extends MX_Controller {
             // 'car-transport-in-',
             // 'bike-transport-in-',
             // 'iba-approved-packers-in-',
-            'international-service-in-',
+            // 'international-service-in-',  // thin templated pages: kept out of sitemap and noindexed
         ];
         
         $urls = [];
@@ -183,6 +183,7 @@ class Sitemap extends MX_Controller {
         // Static pages
         $static_pages = [
             ['', '1.0', 'weekly'],
+            ['madhya-pradesh', '1.0', 'weekly'],
             ['about-us', '0.8', 'monthly'],
             ['household-shifting', '0.8', 'monthly'],
             ['office-shifting', '0.8', 'monthly'],
@@ -240,7 +241,7 @@ class Sitemap extends MX_Controller {
             if (empty($seen_urls[$city_url])) {
                 $urls[] = [
                     'loc' => $city_url,
-                    'priority' => '0.9',
+                    'priority' => (substr($city_url, -strlen('-packers-movers-madhya-pradesh')) === '-packers-movers-madhya-pradesh') ? '0.9' : '0.6',
                     'changefreq' => 'weekly',
                     'lastmod' => date('Y-m-d')
                 ];

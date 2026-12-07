@@ -6,7 +6,8 @@ class Home extends MX_Controller
     function error()
     {
         $this->oldurl_to_newurl();
-        $this->output->set_status_header(410);
+        $this->output->set_status_header(404);
+        $data['noindex'] = true;
         $data['title'] = "Page Not Found | " . $this->comp['company3'];
         $data['description'] = "The requested page was not found at " . $this->comp['company3'] . ".";
         $data['module'] = "home";
@@ -15,8 +16,8 @@ class Home extends MX_Controller
     }
     function index()
     {
-        $data['title'] = "VP Max Packers and Movers - Packing & Moving Company";
-        $data['description'] = "We provide safe, fast & affordable home and office shifting services across India. Call " . $this->comp['phone'] . " for a free quote today!";
+        $data['title'] = "Packers and Movers in Madhya Pradesh & India | VP Max - Free Quote";
+        $data['description'] = "ISO certified & IBA approved packers and movers in Madhya Pradesh and across India. Home, office and vehicle shifting from Indore, Bhopal, Jabalpur, Sagar, Katni & more. Free quote: " . $this->comp['phone'];
 
         $data['module'] = "home";
         $data['view_file'] = "home";
@@ -99,11 +100,11 @@ class Home extends MX_Controller
             'dewas-packers-movers-indore' => 'dewas-packers-movers-madhya-pradesh',
             'ujjain-packers-movers-indore' => 'ujjain-packers-movers-madhya-pradesh',
             'pune-packers-movers-pune' => 'pune-packers-movers-maharashtra',
-            'vijay-nagar-packers-movers-jabalpur' => 'vijay-nagar-packers-movers-indore',
-            'sindhi-colony-packers-movers-ujjain' => 'sindhi-colony-packers-movers-indore',
-            'khurai-packers-movers-sagar' => 'khurai-packers-movers-indore',
-            'ram-nagar-packers-movers-dewas' => 'ram-nagar-packers-movers-indore',
-            'shivaji-nagar-packers-movers-pune' => 'shivaji-nagar-packers-movers-indore',
+            'vijay-nagar-packers-movers-jabalpur' => 'jabalpur-packers-movers-madhya-pradesh',
+            'sindhi-colony-packers-movers-ujjain' => 'ujjain-packers-movers-madhya-pradesh',
+            'khurai-packers-movers-sagar' => 'sagar-packers-movers-madhya-pradesh',
+            'ram-nagar-packers-movers-dewas' => 'dewas-packers-movers-madhya-pradesh',
+            'shivaji-nagar-packers-movers-pune' => 'pune-packers-movers-maharashtra',
             'packers-and-movers-in-damoh.php' => 'damoh-packers-movers-madhya-pradesh',
             'packers-and-movers-in-tikamgarh.php' => 'tikamgarh-packers-movers-madhya-pradesh',
             'packers-and-movers-in-bina.php' => 'bina-packers-movers-madhya-pradesh',
@@ -129,7 +130,7 @@ class Home extends MX_Controller
             'domestic-and-international-shifting.php' => 'domestic-shifting',
             'gallery.php' => 'photo-gallery',
             'avoid-froud-packers-and-movers.php' => 'avoid-fraud-packers-and-movers',
-            'khurai-packers-movers-sagar.php' => 'khurai-packers-movers-indore'
+            'khurai-packers-movers-sagar.php' => 'sagar-packers-movers-madhya-pradesh'
         ];
 
         $segment = $this->uri->segment(1);

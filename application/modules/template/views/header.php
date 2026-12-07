@@ -13,10 +13,21 @@
     $city = "$addressRegion";
   if (!@$state)
     $state = "$companystate";
-  if (!@$img)
-    $img = base_url('') . "assets/images/logo/favicon.webp";
-  $url = "https://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
-  $url = ($url == site_url('home')) ? site_url() : strtolower($url);
+  $default_img = false;
+  if (!@$img) {
+    $img = base_url('') . "assets/images/logo/logo.webp";
+    $default_img = true;
+  }
+  // Clean canonical: pinned host, lowercase path, no query string, no trailing slash.
+  $req_host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'vpmaxpackersandmovers.com';
+  $canon_host = (stripos($req_host, 'vpmaxpackersandmovers.com') !== false) ? 'vpmaxpackersandmovers.com' : $req_host;
+  $req_path = strtolower((string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH));
+  $req_path = '/' . trim($req_path, '/');
+  if ($req_path === '/home' || $req_path === '/index.php') {
+    $req_path = '/';
+  }
+  $url = "https://" . $canon_host . $req_path;
+  $site_root = "https://" . $canon_host . "/";
   ?>
   <meta name="description" content="<?= @$description ?>"/>
   <link rel="canonical" href="<?= @$url ?>"/>
@@ -26,11 +37,11 @@
   <meta property="og:image" content="<?= $img ?>"/>
   <meta property="og:url" content="<?= @$url ?>"/>
   <meta property="og:description" content="<?= @$description ?>"/>
-  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:card" content="<?= $default_img ? 'summary' : 'summary_large_image' ?>"/>
   <meta name="twitter:title" content="<?= @$title ?>"/>
   <meta name="twitter:description" content="<?= @$description ?>"/>
   <meta name="twitter:image" content="<?= $img ?>"/>
-  <meta name="twitter:domain" content="<?= $url ?>"/>
+  <meta name="twitter:domain" content="<?= $canon_host ?>"/>
   <meta name="twitter:site" content="@vpmaxpackers"/>
   <?php
 $locality_parent_slugs = [
@@ -42,7 +53,7 @@ $locality_parent_slugs = [
   <?php
     $currentPath = trim(parse_url($url, PHP_URL_PATH), '/');
     $currentSlug = strtolower($currentPath);
-    if (in_array($currentSlug, $locality_parent_slugs, true) || ($this->uri->segment(1) === "reviews" && $this->uri->segment(2) === "view")) {
+    if (!empty($noindex) || in_array($currentSlug, $locality_parent_slugs, true) || ($this->uri->segment(1) === "reviews" && $this->uri->segment(2) === "view")) {
   ?>
   <meta name="robots" content="noindex, follow">
   <?php } else { ?>
@@ -61,96 +72,50 @@ $locality_parent_slugs = [
   <link rel="apple-touch-icon" href="<?= base_url('assets/images/logo/favicon.webp') ?>">
   <link rel="shortcut icon" href="<?= base_url('assets/images/logo/favicon.webp') ?>">
 
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "<?= $company3 ?>",
-      "url": "<?= $url ?>",
-      "logo": "https://vpmaxpackersandmovers.com/assets/images/logo/logo.webp"
+  <?php
+  $ld_org = array(
+    "@context" => "https://schema.org",
+    "@type" => "Organization",
+    "@id" => $site_root . "#organization",
+    "name" => $company3,
+    "url" => $site_root,
+    "logo" => $site_root . "assets/images/logo/logo.webp",
+  );
+  echo '<script type="application/ld+json">' . json_encode($ld_org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+
+  if (empty($disable_org_schema)) {
+    $ld_local = array(
+      "@context" => "https://schema.org",
+      "@type" => array("LocalBusiness", "MovingCompany"),
+      "name" => $company3,
+      "url" => $url,
+      "image" => array($img),
+      "address" => array(
+        "@type" => "PostalAddress",
+        "streetAddress" => trim(strip_tags((string) $address1)),
+        "addressLocality" => (string) $city,
+        "postalCode" => (string) $postalCode,
+        "addressRegion" => (string) $state,
+        "addressCountry" => "IN",
+      ),
+      "openingHoursSpecification" => array(array(
+        "@type" => "OpeningHoursSpecification",
+        "dayOfWeek" => array("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"),
+        "opens" => "08:00",
+        "closes" => "20:00",
+      )),
+      "areaServed" => array("@type" => "Country", "name" => "India"),
+      "paymentAccepted" => "Cash, UPI, Credit Card, Debit Card, Cheque",
+      "priceRange" => "3500 - 150000",
+      "telephone" => (string) $phone,
+      "email" => (string) $mail,
+    );
+    if (!empty($lat) && !empty($lon)) {
+      $ld_local["geo"] = array("@type" => "GeoCoordinates", "latitude" => (float) $lat, "longitude" => (float) $lon);
     }
-  </script>
-  <?php if (empty($disable_org_schema)): ?>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "MovingCompany"],
-      "name": "<?= $company3 ?>",
-      "url": "<?= $url ?>",
-      "image": ["<?= $img ?>"],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "<?= $address1 ?> ",
-        "addressLocality": "<?= $city?>",
-        "postalCode": "<?= $postalCode ?>",
-        "addressRegion": "<?= $state ?>",
-        "addressCountry": "IN"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "<?= $ratingValue ?>",
-        "ratingCount": "<?= $ratingCount ?>",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": [{
-        "@type": "Review",
-        "datePublished": "<?= $datePublished ?>",
-        "reviewBody": "<?= $reviewBody ?>",
-        "author": {
-          "@type": "Person",
-          "name": "<?= $reviewperson ?>"
-        }
-      }],
-      "paymentAccepted": ["Cash", "UPI", "Master Card", "Visa Card", "Debit Cards", "Cheques", "Credit Card"],
-      "priceRange": "3500 - 150000",
-      "telephone": "<?= $phone ?>",
-      "email": "<?= $mail ?>"
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-  "@context" : "https://schema.org",
-  "@type" : "Product",
-  "sku":"VPMAX4999",
-  "mpn": "VPMAXM4999",
-  "name" : "Packers and Movers Services in <?=$city?>",
-  "image" : "<?=$img?>",
-  "description" : "<?=$description?>",
-  "url" : "https://vpmaxpackersandmovers.com/",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "<?= $ratingValue ?>",
-    "ratingCount": "<?= $ratingCount ?>"
-  },
-  "review": {
-        "@type": "Review",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "<?= $ratingValue ?>",
-          "bestRating": "5"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "<?= $reviewperson ?>"
-        }
-    },
-  "offers": {
-    "@type": "Offer",
-  "price": "4999",
-  "priceRange": "3500 - 150000",
-  "priceCurrency": "INR",
-  "priceValidUntil":"<?=date("Y-m-30")?>",
-  "availability": "https://schema.org/InStock",
-  "url": "https://vpmaxpackersandmovers.com/"
-  },
-  "brand" : {
-    "@type" : "Brand",
-    "name" : "VP Max Packers and Movers",
-    "image" : "<?=$img?>"  }
-}
-  </script>
-  <?php endif; ?>
+    echo '<script type="application/ld+json">' . json_encode($ld_local, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+  }
+  ?>
   <link rel="stylesheet" href="<?= base_url("assets/css/style.css?v=2.4") ?>">
   
   <script src="<?= base_url('assets/js/jquery-3.7.1.min.js') ?>"></script>

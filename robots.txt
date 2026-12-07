@@ -1,4 +1,11 @@
-user-agent: *
-disallow: /error/
+User-agent: *
+Disallow: /error/
+Disallow: /admin/
+Disallow: /myadmin.php
+Disallow: /application/
+Disallow: /system/
+Disallow: /cashfree/
+Disallow: /search
+Allow: /assets/
 
-sitemap: https://vpmaxpackersandmovers.com/sitemap.xml
+Sitemap: https://vpmaxpackersandmovers.com/sitemap.xml

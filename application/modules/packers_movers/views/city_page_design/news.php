@@ -28,7 +28,7 @@ $news_publications = array(
                             <a class="news-publication"
                                 href="<?= htmlspecialchars($publication['url'], ENT_QUOTES, 'UTF-8') ?>"
                                 target="_blank"
-                                rel="noopener noreferrer"
+                                rel="nofollow sponsored noopener noreferrer"
                                 aria-label="Read <?= htmlspecialchars($publication['name'], ENT_QUOTES, 'UTF-8') ?>"
                                 title="Read <?= htmlspecialchars($publication['name'], ENT_QUOTES, 'UTF-8') ?>">
                                 <img src="<?= base_url('assets/images/news/' . $publication['image']) ?>"

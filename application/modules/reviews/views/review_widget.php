@@ -26,7 +26,7 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
             <!-- Platform Directory Badge -->
             <div class="d-inline-flex align-items-center gap-2 mb-3 px-4 py-2 rounded-pill reviews-badge">
                 <i class="bi bi-patch-check-fill text-white reviews-badge-icon"></i>
-                <span class="text-uppercase fw-bold font-outfit small text-white reviews-badge-text">Verified <?= htmlspecialchars($companyName) ?> Reviews</span>
+                <span class="text-uppercase fw-bold font-outfit small text-white reviews-badge-text">Customer Reviews</span>
             </div>
 
             <!-- Title -->
@@ -59,7 +59,6 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
                     $r_time = isset($rev['posted_date']) ? date('M j, Y', strtotime($rev['posted_date'])) : 'Recently';
                     $r_msg = isset($rev['r_desc']) ? htmlspecialchars($rev['r_desc']) : '';
                     $r_rating = isset($rev['stars']) ? (int) $rev['stars'] : 5;
-                    $helpful_count = rand(8, 25); // Simulated helpful count for mockup matching
                     ?>
                     <div class="col-11 col-md-6 col-lg-4 d-flex review-card-wrapper">
                         <div class="card w-100 border-0 shadow-lg rounded-4 p-4 h-100 bg-white position-relative review-card-hover review-card-main">
@@ -99,13 +98,6 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
                             <p class="mb-4 position-relative review-text review-z2">
                                 <?= $r_msg ?>
                             </p>
-
-                            <!-- Helpful Button -->
-                            <div class="mt-auto position-relative review-z2">
-                                <button class="btn btn-sm rounded-pill d-inline-flex align-items-center gap-1 review-btn-helpful" onclick="toggleHelpful(this, <?= $helpful_count ?>)">
-                                    <i class="bi bi-hand-thumbs-up"></i> <span>Helpful (<?= $helpful_count ?>)</span>
-                                </button>
-                            </div>
                         </div>
                     </div>
                 <?php endforeach;
