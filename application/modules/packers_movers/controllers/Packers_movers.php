@@ -28,9 +28,9 @@ class Packers_movers extends MX_Controller
         $is_mp = (strtolower($state) === 'madhya pradesh');
         $data = array(
             "state" => $state,
-            "title" => $is_mp ? "Packers and Movers in Madhya Pradesh | 280+ MP Cities - VP Max" : $this->comp['company3'] . " branches in $state",
+            "title" => $is_mp ? "Packers and Movers in Madhya Pradesh | VP Max - Free Quote" : $this->comp['company3'] . " branches in $state",
             "description" => $is_mp
-                ? "VP Max packers and movers in Madhya Pradesh: branches in Indore, Bhopal, Jabalpur, Gwalior, Sagar, Katni and more. Home, office and vehicle shifting across MP. Free quote."
+                ? "Packers and movers in Madhya Pradesh: branches in Indore, Bhopal, Jabalpur, Gwalior, Sagar and Katni. Home and office shifting across MP. Free quote."
                 : "City list of VP Max packers and movers in $state. Check your nearest branch for affordable shifting services.",
             "keywords" => "$state " . $this->comp['company3'] . " in $state",
             "module" => "packers_movers",

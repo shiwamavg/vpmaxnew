@@ -331,3 +331,7 @@ if ($pm_is_mp) {
     $pm_mp_links = ob_get_clean();
     $pm_local .= $pm_mp_links;
 }
+// Tidy stray spaces before punctuation left by inline template tags.
+foreach (array('pm_intro', 'pm_why', 'pm_local', 'pm_mp_links') as $pm_k) {
+    $$pm_k = preg_replace('/\s+([,.:;?!])(?=\s|<|$)/', '$1', $$pm_k);
+}

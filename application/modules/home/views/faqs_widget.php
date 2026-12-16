@@ -116,7 +116,7 @@ $faqs = [
                             <div>
                                 <span class="d-block mb-0 fw-bold text-white"><?= $experience ?> Years Experience</span>
                                 <span class="small faq-text-desc">Trusted
-                                    by thousands of<br>happy customers</span>
+                                    by families and<br>businesses across MP</span>
                             </div>
                         </div>
                     </div>

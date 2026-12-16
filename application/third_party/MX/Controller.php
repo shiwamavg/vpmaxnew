@@ -52,9 +52,9 @@ class MX_Controller
 
         
         $this->comp['startYear'] = "2003";
-        $this->comp['experience'] = $this->comp['startYear'] . " - " . date('Y');
+        $this->comp['experience'] = (date('Y') - (int)$this->comp['startYear']) . "+";
         $this->comp['happyClients'] = "4,864+";
-        $this->comp['yearsExperience'] = $this->comp['experience'] . "+";
+        $this->comp['yearsExperience'] = $this->comp['experience'];
         $this->comp['secureShifting'] = "100%";
         $this->comp['statesCovered'] = "28+";
 
