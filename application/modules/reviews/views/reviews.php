@@ -1,4 +1,4 @@
-<main class="main">
+<div class="main">
 <link rel="stylesheet" href="<?= base_url('assets/css/reviews_modules.css?v=2') ?>">
 
     <div class="reviews-service-page reviews-feature-content-section reviews-page-shell">
@@ -16,52 +16,13 @@
             $rating_dist = isset($rating_dist) && is_array($rating_dist) ? $rating_dist : array(5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0);
             $stars_filled = (int) round($average_rating);
             ?>
-            <?php if ($total_reviews > 0):
-                $schema_reviews = array();
-                foreach ($visible_reviews as $sr) {
-                    $schema_reviews[] = array(
-                        '@type'         => 'Review',
-                        '@id'           => base_url('reviews/view/' . $sr->r_id) . '#review',
-                        'author'        => array('@type' => 'Person', 'name' => $sr->name),
-                        'datePublished' => date('Y-m-d', strtotime($sr->posted_date)),
-                        'reviewBody'    => (string) $sr->r_desc,
-                        'reviewRating'  => array('@type' => 'Rating', 'ratingValue' => (int) $sr->stars, 'bestRating' => '5', 'worstRating' => '1'),
-                        'itemReviewed'  => array('@type' => 'LocalBusiness', '@id' => site_url('reviews') . '#business')
-                    );
-                }
-                $schema_business = array(
-                    '@type'            => array('LocalBusiness', 'MovingCompany'),
-                    '@id'              => site_url('reviews') . '#business',
-                    'name'             => $company3,
-                    'url'              => site_url(),
-                    'image'            => base_url('assets/images/logo/logo.webp'),
-                    'telephone'        => $phone,
-                    'email'            => $mail,
-                    'address'          => array(
-                        '@type'           => 'PostalAddress',
-                        'streetAddress'   => $address1,
-                        'addressLocality' => $addressRegion,
-                        'postalCode'      => $postalCode,
-                        'addressRegion'   => $companystate,
-                        'addressCountry'  => 'IN'
-                    ),
-                    'aggregateRating'  => array(
-                        '@type'       => 'AggregateRating',
-                        'ratingValue' => number_format($average_rating, 1, '.', ''),
-                        'bestRating'  => '5',
-                        'worstRating' => '1',
-                        'reviewCount' => (int) $total_reviews
-                    ),
-                    'review'           => $schema_reviews
-                );
-                echo '<script type="application/ld+json">' . json_encode(array('@context' => 'https://schema.org', '@graph' => array($schema_business)), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . '</script>';
             endif; ?>
             <section class="reviews-page-hero">
                 <span class="reviews-hero-blob reviews-hero-blob-a"></span>
                 <span class="reviews-hero-blob reviews-hero-blob-b"></span>
                 <div class="reviews-page-hero-copy">
                     <span class="reviews-eyebrow"><i class="bi bi-stars"></i> Real moves. Real stories.</span>
-                    <h1>What our customers<br><em>remember most.</em></h1>
+                    <h1>Customer reviews<?php if ($star_filter): ?> · <?= (int) $star_filter ?> stars<?php endif; ?><?php if (!empty($offset)): ?> · Page <?= 1 + intdiv($offset, 9) ?><?php endif; ?></h1>
                     <p>Honest words from people who trusted VP Max with a new beginning.</p>
                     <div class="reviews-hero-actions">
                         <button class="reviews-write-button" data-bs-toggle="modal" data-bs-target="#reviewModal">
@@ -124,7 +85,7 @@
                     </a>
                     <?php endfor; ?>
                 </div>
-                <span class="reviews-filter-result"><?= count($visible_reviews) ?> of <?= number_format($total_reviews) ?> shown</span>
+                <span class="reviews-filter-result"><?= count($visible_reviews) ?> of <?= number_format($filtered_count) ?> shown</span>
             </div>
 
             <div class="reviews-single-reviewr reviews-page-list pb-4">
@@ -142,12 +103,6 @@
                     $card_index = 0;
                     foreach ($visible_reviews as $r) {
                         $card_index++;
-                        $pdate = explode(" ", $r->posted_date)[0];
-                        $size = max(0, strlen(explode("@", $r->email)[0]) - 4);
-                        $lem = substr($r->email, -12);
-                        $fem = substr($r->email, 0, 4);
-                        $st = str_repeat("*", $size);
-                        $em = $fem . $st . $lem;
                         $name_parts = preg_split('/\s+/', trim($r->name));
                         $initials = '';
                         foreach (array_slice($name_parts, 0, 2) as $np) {
@@ -164,19 +119,9 @@
                                     <div class="reviews-review-rating" aria-label="<?= (int) $r->stars ?> out of 5 stars">
                                         <?php for ($i = 1; $i <= 5; $i++): ?><i class="bi bi-star-fill<?= $i > (int) $r->stars ? ' is-muted' : '' ?>"></i><?php endfor; ?>
                                     </div>
-                                    <span class="reviews-card-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
                                 </div>
-                                <div class="reviews-review-content d-flex flex-column" itemprop="review" itemscope itemtype="https://schema.org/Review">
-                                    <meta itemprop="name" content="<?= htmlspecialchars($r->r_title ?: 'Customer review') ?>" />
-                                    <div itemprop="itemReviewed" itemscope itemtype="https://schema.org/LocalBusiness">
-                                        <meta itemprop="name" content="<?= htmlspecialchars($company3) ?>" />
-                                    </div>
-
-                                    <div itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-                                        <meta itemprop="ratingValue" content="<?= (int) $r->stars ?>" />
-                                        <meta itemprop="bestRating" content="5" />
-                                    </div>
-                                    <p itemprop="reviewBody" class="reviews-card-quote mb-3">“<a href='<?= base_url('reviews/view/' . $r->r_id) ?>' target="_blank"><?= htmlspecialchars($r->r_desc) ?></a>”</p>
+                                <div class="reviews-review-content d-flex flex-column">
+                                    <p class="reviews-card-quote mb-3">“<a href='<?= site_url('reviews/view/' . $r->r_id) ?>' target="_blank"><?= htmlspecialchars($r->r_desc) ?></a>”</p>
 
                                     <?php if (!empty($r->r_img)) {
                                         $images = explode(',', $r->r_img);
@@ -202,17 +147,15 @@
                                     <div class="reviews-review-author mt-auto pt-3 border-top">
                                         <span class="reviews-avatar review-avatar-bg-<?= $avatar_idx ?> reviews-avatar-initial"><?= $initials ?></span>
                                         <div class="reviews-author-main">
-                                            <strong itemprop="author" itemscope itemtype="https://schema.org/Person">
-                                                <span itemprop="name"><?= htmlspecialchars($r->name) ?></span>
+                                            <strong>
+                                                <span><?= htmlspecialchars($r->name) ?></span>
                                             </strong>
-                                            <small class="d-block reviews-email"><?= $em ?></small>
                                             <div class="d-flex align-items-center flex-wrap reviews-meta">
                                                 <?php if (!empty($r->r_title)): ?>
                                                     <span class="me-3"><i class="bi bi-geo-alt-fill me-1"></i><?= htmlspecialchars($r->r_title) ?></span>
                                                 <?php endif; ?>
                                                 <span><i class="bi bi-calendar3 me-1"></i><?= date('M d, Y', strtotime($r->posted_date)) ?></span>
                                             </div>
-                                            <meta itemprop="datePublished" content="<?= $pdate ?>">
                                         </div>
                                     </div>
                                 </div>
@@ -240,7 +183,7 @@
         <button type="button" class="btn-close bg-white rounded-circle p-2 review-modal-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body text-center p-0">
-        <img loading="lazy" id="fullImage" src="" class="img-fluid rounded shadow-lg review-modal-img">
+        <img loading="lazy" id="fullImage" alt="Enlarged customer review photo" class="img-fluid rounded shadow-lg review-modal-img">
       </div>
     </div>
   </div>
@@ -256,4 +199,4 @@ function openImageModal(src) {
 <style>
 .reviews-review-content p a{text-decoration:none;color:#000}
 </style>
-</main>
+</div>

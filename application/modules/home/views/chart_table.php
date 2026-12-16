@@ -1,7 +1,7 @@
 <?php if (!defined('BASEPATH'))
     exit('No direct script access allowed'); ?>
 
-<section class="shifting-rates-section chart-table-section py-4">
+<section id="moving-charges" class="shifting-rates-section chart-table-section py-4">
     <div class="container">
 
         <div class="row mb-4">
@@ -10,8 +10,7 @@
                     Estimates</span>
                 <h3 class="fw-bold mb-3 chart-heading-dark">Packers and Movers Rate Charts
                     <?= isset($city) ? 'in ' . ucfirst($city) : '' ?></h3>
-                <p class="text-muted mx-auto chart-subtitle-text">Plan your move better with our comprehensive and
-                    transparent shifting rate charts. Compare costs based on your home size and distance.</p>
+                <p class="text-muted mx-auto chart-subtitle-text">These ranges are planning estimates. Ask for a written total based on the inventory, road distance, floors, lift access and parking at both addresses. Confirm packing materials, GST and any additional handling charges before booking.</p>
             </div>
         </div>
 

@@ -4,16 +4,16 @@ class Packers_movers extends MX_Controller
 {
     function index()
     {
-        $data['title'] = "All India Service " . $this->comp['company3'];
-        $data['description'] = $this->comp['company3'] . " is best packers and movers service provider.";
+        $data['title'] = "Moving Service Areas Across India | " . $this->comp['company3'];
+        $data['description'] = $this->comp['company3'] . " lists pickup areas by city and state. Find local contact details and check availability for your moving date.";
         $data['module'] = "packers_movers";
         $data['view_file'] = "states";
         echo Modules::run('template/layout2', $data);
     }
     function state()
     {
-        $data['title'] = "All India Service " . $this->comp['company3'];
-        $data['description'] = $this->comp['company3'] . " is best packers and movers service provider.";
+        $data['title'] = "Moving Service Areas Across India | " . $this->comp['company3'];
+        $data['description'] = $this->comp['company3'] . " lists pickup areas by city and state. Find local contact details and check availability for your moving date.";
         $data['module'] = "packers_movers";
         $data['view_file'] = "states";
         echo Modules::run('template/layout2', $data);
@@ -23,15 +23,35 @@ class Packers_movers extends MX_Controller
         $this->load->module('home');
         $this->home->oldurl_to_newurl();
         $this->load->helper('text');
-        $state = str_replace("_", " ", $state);
+        $this->load->helper('pm_city_lookup');
+        $key = pm_slug($state);
+        $aliases = ['gujrat' => 'gujarat', 'maharastra' => 'maharashtra', 'bangalore' => 'bangalore-packers-movers-karnataka'];
+        if (isset($aliases[$key])) {
+            redirect($aliases[$key], 'location', 301);
+            return;
+        }
+        // Only publish directories with a matching public route and data source.
+        $directories = ['bihar', 'delhi', 'west-bengal', 'gujarat', 'punjab', 'maharashtra',
+            'haryana', 'rajasthan', 'uttar-pradesh', 'jharkhand', 'assam', 'karnataka',
+            'tamil-nadu', 'madhya-pradesh', 'telangana', 'nagaland', 'kerala', 'odisha', 'chhattisgarh'];
+        if ((!in_array($key, $directories, true) && !isset(pm_locality_parents()[$key]))
+            || !is_file(APPPATH . 'modules/packers_movers/views/data/' . $key . '.php')) {
+            echo Modules::run('home/error');
+            return;
+        }
+        if ($this->uri->uri_string() !== $key) {
+            redirect($key, 'location', 301);
+            return;
+        }
+        $state = $key;
         $state = ucwords(str_replace("-", " ", $state));
         $is_mp = (strtolower($state) === 'madhya pradesh');
         $data = array(
             "state" => $state,
-            "title" => $is_mp ? "Packers and Movers in Madhya Pradesh | VP Max - Free Quote" : $this->comp['company3'] . " branches in $state",
+            "title" => $is_mp ? "Packers and Movers in Madhya Pradesh | VP Max - Free Quote" : $this->comp['company3'] . " | $state service areas",
             "description" => $is_mp
                 ? "Packers and movers in Madhya Pradesh: branches in Indore, Bhopal, Jabalpur, Gwalior, Sagar and Katni. Home and office shifting across MP. Free quote."
-                : "City list of VP Max packers and movers in $state. Check your nearest branch for affordable shifting services.",
+                : "Find moving services in $state. Choose your pickup area, check contact details and request a quote for home or office shifting.",
             "keywords" => "$state " . $this->comp['company3'] . " in $state",
             "module" => "packers_movers",
             "view_file" => "city_list",
@@ -51,8 +71,8 @@ class Packers_movers extends MX_Controller
                 "desc"  => "VP Max office in Sagar: Shop 2, JL Institute, Tilak Ganj, Sagar MP 470002. Safe home & office shifting, damage-free packing, transparent pricing. Free quote!"
             ),
             "Indore" => array(
-                "title" => "Packers and Movers Indore | VP Max – Verified Office Indore",
-                "desc"  => "Trusted packers and movers in Indore. Office: RH 517, Pink City, Scheme No.78, Indore 452010. Expert home shifting, car transport & corporate relocation. Call now!"
+                "title" => "Packers and Movers in Indore | Shifting Charges & Office | VP Max",
+                "desc"  => "Compare local and intercity shifting charges, plan pickup and contact our Indore office in Scheme No. 78 for a written home, office or vehicle moving quote."
             ),
             "Bhopal" => array(
                 "title" => "Packers and Movers Bhopal | Safe Home & Office Shifting – VP Max",
@@ -352,35 +372,39 @@ class Packers_movers extends MX_Controller
     function city($state = 'Bihar', $city = 'Patna')
     {
         $this->load->helper('text');
-        $branches=$this->get_branches($city);
         $state = str_replace("_", " ", $state);
         $state = ucwords(str_replace("-", " ", $state));
         $city = str_replace("_", " ", $city);
         $city = urldecode(ucwords(str_replace("-", " ", $city)));
         $state_slug = strtolower(str_replace(' ', '-', $state));
         $city_slug = strtolower(str_replace(' ', '-', $city));
-        $locality_parent_slugs = [
-            'bhopal', 'chandigarh', 'dewas', 'ghaziabad', 'gurugram', 'indore',
-            'jabalpur', 'mumbai', 'nagpur', 'pune', 'raipur', 'sagar', 'ujjain', 'wardha'
-        ];
-        $canonical_path = $state_slug . '/' . $city_slug;
-
-        // Redirect legacy locality URLs to the parent-city URL structure.
-        if (in_array($state_slug, $locality_parent_slugs, true)
-            && trim($this->uri->uri_string(), '/') !== $canonical_path) {
-            redirect($canonical_path, 'location', 301);
+        $this->load->helper('pm_city_lookup');
+        if (isset(pm_locality_parents()[$state_slug])) {
+            $this->local_city($state_slug, $city_slug);
             return;
         }
-
-        // Real 404 for made-up URLs (unknown city or state) instead of a templated page.
-        $this->load->helper('pm_city_lookup');
-        if (empty($branches) && (!is_file(APPPATH . 'modules/packers_movers/views/data/' . $state_slug . '.php')
-            || !pm_city_exists($city, $state_slug))) {
+        $alias = pm_city_alias($state_slug, $city_slug);
+        if ($alias) {
+            redirect($alias . '-packers-movers-' . $state_slug, 'location', 301);
+            return;
+        }
+        if (!preg_match('/^[a-z0-9-]+$/D', $state_slug)
+            || !is_file(APPPATH . 'modules/packers_movers/views/data/' . $state_slug . '.php')
+            || !pm_city_exists($city, $state_slug)) {
             echo Modules::run('home/error');
             return;
         }
-
+        $preferred = pm_slug($city) . '-packers-movers-' . $state_slug;
+        if (trim($this->uri->uri_string(), '/') !== $preferred) {
+            redirect($preferred, 'location', 301);
+            return;
+        }
+        $branches = pm_branch($city, $state_slug);
         $seo = $this->get_title($city, $state);
+        if (!$branches) {
+            $seo['title'] = "Packers and Movers in $city, $state | VP Max";
+            $seo['desc'] = "Planning a move to or from $city? Compare shifting costs and check pickup availability for your PIN code in $state before booking.";
+        }
         $statelink = $state_slug;
         $coordinates = $this->get_city_coordinates($state, $city);
         
@@ -388,7 +412,8 @@ class Packers_movers extends MX_Controller
             "city" => $city,
             "state" => $state,
             "related_branch"=>$branches,
-            'img' => base_url('assets') . "/images/state/$statelink.webp",
+            'img' => is_file(FCPATH . "assets/images/state/$statelink.webp")
+                ? base_url("assets/images/state/$statelink.webp") : base_url('assets/images/about/vp_max_truck.webp'),
             "title" => $seo['title'],
             "description" => $seo['desc'],
             "keywords" => "packers and movers $city, home shifting, office relocation, safe packing, moving services",
@@ -397,12 +422,11 @@ class Packers_movers extends MX_Controller
         );
         $data = array_merge($data, $coordinates);
         // States where we have no branch: keep these thin pages out of the index so MP and branch cities get the crawl budget.
-        if (empty($branches) && in_array($state_slug, array('punjab', 'jammu-and-kashmir', 'uttarakhand', 'himachal-pradesh'), true)) {
+        if (pm_city_noindex($state_slug, $city)) {
             $data['noindex'] = true;
         }
         if(@$branches){
-            // if(@$_GET['deb']){print_r($branches['phone']);}
-            $phn=$branches['phone'];
+            $phn = substr(preg_replace('/\D/', '', $branches['phone']), -10);
             $data['phone'] = $phn;
             $data['phonehtml'] = "tel:+91$phn";
             $data['phone1'] = "+91$phn";
@@ -418,36 +442,40 @@ class Packers_movers extends MX_Controller
     {
         $this->load->helper('text');
 
-        $parent_city = $this->format_location_name($parent_city);
-        $locality = $this->format_location_name($locality);
-        $parent_slug = strtolower(str_replace(' ', '-', $parent_city));
-        $locality_slug = strtolower(str_replace(' ', '-', $locality));
-        $primary_states = array(
-            'bhopal' => 'madhya-pradesh',
-            'chandigarh' => 'chandigarh',
-            'dewas' => 'madhya-pradesh',
-            'ghaziabad' => 'uttar-pradesh',
-            'gurugram' => 'haryana',
-            'indore' => 'madhya-pradesh',
-            'jabalpur' => 'madhya-pradesh',
-            'mumbai' => 'maharashtra',
-            'nagpur' => 'maharashtra',
-            'pune' => 'maharashtra',
-            'raipur' => 'chhattisgarh',
-            'sagar' => 'madhya-pradesh',
-            'ujjain' => 'madhya-pradesh',
-            'wardha' => 'maharashtra'
-        );
-        $areas = $this->get_local_city_areas($parent_slug);
-
-        if (empty($areas) || !$this->locality_exists($areas, $locality)) {
-            show_404();
+        $this->load->helper('pm_city_lookup');
+        $parent_slug = pm_slug($parent_city);
+        $locality_slug = pm_slug($locality);
+        $primary_states = pm_locality_parents();
+        if (!$locality_slug || !isset($primary_states[$parent_slug])) {
+            echo Modules::run('home/error');
             return;
         }
-
-        $branch = $this->get_branches($parent_city);
-        $title = "Packers Movers in $locality, $parent_city";
-        $description = "Reliable packers and movers in $locality, $parent_city for home shifting, office relocation, car transport, and local moves. VP Max Packers and Movers $parent_city";
+        $parent_city = ucwords(str_replace('-', ' ', $parent_slug));
+        $areas = $this->get_local_city_areas($parent_slug);
+        $selected = null;
+        foreach ($areas as $area) {
+            if (pm_slug($area['nm']) === $locality_slug) {
+                $selected = $area;
+                break;
+            }
+        }
+        if (!$selected) {
+            echo Modules::run('home/error');
+            return;
+        }
+        $preferred = $parent_slug . '/' . $locality_slug;
+        if ($this->uri->uri_string() !== $preferred) {
+            redirect($preferred, 'location', 301);
+            return;
+        }
+        $locality = $selected['nm'];
+        $place = $locality_slug === $parent_slug ? $parent_city : "$locality, $parent_city";
+        $branch = pm_branch($parent_city, $primary_states[$parent_slug] ?? '');
+        $primary_url = $parent_slug === 'chandigarh'
+            ? site_url('chandigarh/chandigarh')
+            : site_url($parent_slug . '-packers-movers-' . $primary_states[$parent_slug]);
+        $title = "Packers and Movers in $place | VP Max";
+        $description = "Plan a move in $place. Check nearby pickup areas, building access and loading requirements, then request a quote for your route.";
         $data = array(
             'city' => $parent_city,
             'locality' => $locality,
@@ -456,10 +484,10 @@ class Packers_movers extends MX_Controller
             'state' => isset($primary_states[$parent_slug])
                 ? ucwords(str_replace('-', ' ', $primary_states[$parent_slug]))
                 : '',
-            'primary_city_url' => isset($primary_states[$parent_slug])
-                ? site_url($parent_slug . '-packers-movers-' . $primary_states[$parent_slug])
-                : site_url($parent_slug),
+            'primary_city_url' => $primary_url,
             'areas' => $areas,
+            'selected_area' => $selected,
+            'place' => $place,
             'related_branch' => $branch,
             'title' => $title,
             'description' => $description,
@@ -470,16 +498,11 @@ class Packers_movers extends MX_Controller
 
         if ($branch) {
             $data['phone'] = $branch['phone'];
-            $data['phonehtml'] = 'tel:+91' . preg_replace('/[^0-9+]/', '', $branch['phone']);
+            $data['phonehtml'] = 'tel:+91' . substr(preg_replace('/\D/', '', $branch['phone']), -10);
             $data['address1'] = $branch['address'];
         }
 
         echo Modules::run('template/layout2', $data);
-    }
-
-    private function format_location_name($value)
-    {
-        return urldecode(ucwords(str_replace('-', ' ', str_replace('_', ' ', trim($value)))));
     }
 
     private function get_local_city_areas($parent_slug)
@@ -493,83 +516,4 @@ class Packers_movers extends MX_Controller
         include $data_file;
         return is_array($cities) ? $cities : array();
     }
-
-    private function locality_exists($areas, $locality)
-    {
-        foreach ($areas as $area) {
-            if (!empty($area['nm']) && strcasecmp($area['nm'], $locality) === 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-    function get_branches($city){
-        $branches = [
-                ['city' => 'Ghaziabad', 'contact_person' => 'Mr Pankaj Sir', 'address' => 'Office No. 088, Gaur City 1 Rd, Gaur City 1, Sector 4, Ghaziabad, Uttar Pradesh 201009', 'phone' => '9870104515'],
-                ['city' => 'Pune', 'contact_person' => 'Pawan Choudhary', 'address' => 'House No.35,Niranjan Madhav Rd, Shaniwar Peth, Pune, Maharashtra 411030', 'phone' => '9671113460'],
-                ['city' => 'Ahmedabad', 'contact_person' => 'Mr Balwan Choudhary', 'address' => '6, sarvoday estate Narol, Ahmedabad - 382405', 'phone' => '09109083460'],
-                ['city' => 'Gurgaon', 'contact_person' => 'Mr. Kuldeep Verma', 'address' => 'Shop No 3, Phase, 2, Carterpuri Rd, Block B, Sheetla Colony, Ashok Vihar Phase 2, Gurugram, 122001', 'phone' => '9034951515'],
-                ['city' => 'Secunderabad', 'contact_person' => 'Mr Dusa Ram', 'address' => 'Plot No. 30 Kistamma Enclav Old Alwal Secunderabad', 'phone' => '9630263460'],
-                ['city' => 'Surat', 'contact_person' => 'KD Singh', 'address' => 'Plot No.49, Sai Nagar, Dindoli, Surat - 395009 (Gujarat)', 'phone' => '9729809807'],
-                ['city' => 'Raipur', 'contact_person' => 'Mr Soni Ji', 'address' => 'Avanti Vihar Sector-2, Raipur-492001', 'phone' => '9630263460'],
-                ['city' => 'Indore', 'contact_person' => 'Pramod Kumar', 'address' => 'RH 517, Pink City Scheme No.78 Phase No.1 Indore 452010 (MP)', 'phone' => '9669453460'],
-                ['city' => 'Katni', 'contact_person' => 'Mr. PK Ranoliya', 'address' => 'Shop No 2, near SBI ATM, Jharra Tikuriya, Katni, Madhya Pradesh 483501', 'phone' => '09630483460'],
-                ['city' => 'Bhopal', 'contact_person' => 'Mr.PK', 'address' => 'Office No.542, Rajadhani Paras City Transport Nagar, Kokta Bhopal', 'phone' => '9630153460'],
-                ['city' => 'Guwahati', 'contact_person' => '', 'address' => 'Barush Road, Near Surya Tower, Ulubari, Guwahati, Assam-781007', 'phone' => '9630263460'],
-                ['city' => 'Vadodara', 'contact_person' => 'Mr. Arvind Sharma', 'address' => 'Sb 1 Rachna Avenues Opp Axis Bank Near Sundam Nagar Gotri, Vadodara, Gujarat-390021', 'phone' => '09993603460'],
-                ['city' => 'Nagpur', 'contact_person' => 'Pawan Choudhary', 'address' => 'House No. 901, Plot No.44 Amravati Road Nagpur 440023', 'phone' => '+919671113460'],
-                ['city' => 'Jaipur', 'contact_person' => 'Mr. Sarwan Ji', 'address' => 'Shop No-8 Yadav Bhawan Bhoora Patal Nagar Chitrakoot Behaend SBBBJ Jaipur', 'phone' => '9630263460'],
-                ['city' => 'Chennai', 'contact_person' => '', 'address' => 'Basement Next to Alsa Mail, 150 Montieth Road, Egmore, Chennai, Tamilnadu-600008', 'phone' => '09109063460'],
-                ['city' => 'Chandigarh', 'contact_person' => 'Mr.Amit Kumar', 'address' => 'Plot No. -15, Sector-26,Transport Nagar, Chandigarh -160101', 'phone' => '9289959515'],
-                ['city' => 'Jabalpur', 'contact_person' => 'Mr. Mohit Garg', 'address' => '1355, Kanchan Vihar, Vijay Nagar, Jabalpur, Raksha, Madhya Pradesh 482002', 'phone' => '09993603460'],
-                ['city' => 'Bangalore', 'contact_person' => 'Mr.Sandeep Kumar', 'address' => 'Sy.No.65/1, Heggadadevanapura Village, Dasanapura Hobli, Bangalore North Taluk - 562162', 'phone' => '9379005001'],
-                ['city' => 'Noida', 'contact_person' => 'Mr Ravi Kumar', 'address' => 'E-168, Near Sharma Transport, Sector-7, Noida, Uttar Pradesh- 201301', 'phone' => '9993983460'],
-                ['city' => 'Lucknow', 'contact_person' => 'Manoj Saini', 'address' => 'Shop No. 36, Indira Nagar, Lucknow, Uttar Pradesh-226016', 'phone' => '09630483460'],
-                ['city' => 'Bahadurgarh', 'contact_person' => 'Mr. Kuldeep', 'address' => '422,Shiv Chowk, Kailash Colony. Near Shiv Mandir, Bahadurgarh, 125407', 'phone' => '9109063460'],
-                ['city' => 'Bengaluru', 'contact_person' => 'Mr Balwan Choudhary', 'address' => '670, 100 Feet Rd, Defence Colony, Indiranagar, Bengaluru, Karnataka 560038', 'phone' => '09630483460'],
-                ['city' => 'Hyderabad', 'contact_person' => '', 'address' => 'Road No.13, nearby masjid e Rehmat, Zahara Nagar, Banjara Hills, Hyderabad, Telangana 500034', 'phone' => '09109063460'],
-                ['city' => 'Chhatarpur', 'contact_person' => 'Jyoti', 'address' => 'Shop No 44, D-87, near Chattarpur Enclave, Chhatarpur Enclave Phase 2, Chattarpur Enclave, Chhatarpur, New Delhi, Delhi 110074', 'phone' => '09034951515'],
-                ['city' => 'Damoh', 'contact_person' => '', 'address' => 'Shop No 22, Rd, near SBI Bank, Naka, Killai, Jabalpur, Madhya Pradesh 470661', 'phone' => '09630483460'],
-                ['city' => 'Gwalior', 'contact_person' => 'Mr. Monesh Sharma', 'address' => 'Shop No. 8 City Center, Jiwaji University, Mahalgaon, Gwalior, Madhya Pradesh 474002', 'phone' => '09752383460'],
-                ['city' => 'Delhi', 'contact_person' => 'KD Singh', 'address' => 'Shop.3 Old Mini Market Janpath Road New Delhi Code 110001', 'phone' => '9310951515'],
-                ['city' => 'Tikamgarh', 'contact_person' => 'Pk Singh', 'address' => 'Shop No. 11, State Bank, Kile Ka Maidan, near Anand Lodge, Tikamgarh, Madhya Pradesh 472001', 'phone' => '09993983460'],
-                ['city' => 'Satna', 'contact_person' => 'Pramod Kumar', 'address' => 'Office No. 022, Rajendra Nagar Rd, Rajendra Nagar, Satna, Madhya Pradesh 485001', 'phone' => '09752383460'],
-                ['city' => 'Bina', 'contact_person' => 'PK Singh', 'address' => 'Shop No. 5 Malkhedi Railway Station Rd, Chitrakoot, Bina, Madhya Pradesh 470113', 'phone' => '9109083460'],
-                ['city' => 'Sagar', 'contact_person' => 'Pramod Kumar', 'address' => 'Ground Floor, Shop 2, JL Institute Of Study Center, Tilak Ganj, Ward 14, Sagar, Madhya Pradesh 470002', 'phone' => '9630263460'],
-                ['city' => 'Narsinghpur', 'contact_person' => 'PK Singh', 'address' => 'Shop No. 5, Bariya Chouraha Main Road Rani Pipariya, Narsinghpur, Madhya Pradesh 487110', 'phone' => '09109083460'],
-                ['city' => 'Rewa', 'contact_person' => 'JP Sir', 'address' => 'Shop No. 41, Ground Floor Vidya Nagar Colony, Rewa, Madhya Pradesh 486001', 'phone' => '09752383460'],
-                // ['city' => 'Satna', 'contact_person' => '', 'address' => 'Office No. 022, Rajendra Nagar Rd, Rajendra Nagar, Satna, Madhya Pradesh 485001', 'phone' => '9752383460'],
-                ['city' => 'Panna', 'contact_person' => '', 'address' => 'Shop No. 341, Ground Floore Agra Mohalla, Panna, Madhya Pradesh 488001', 'phone' => '09993603460'],
-                ['city' => 'Sehore', 'contact_person' => '', 'address' => 'Office No. 011, Englishpura Main Rd, near Kotwali Chouraha, Sindhi Colony, Sehore, Madhya Pradesh 466001', 'phone' => '9993983460'],
-                ['city' => 'Dharuhera', 'contact_person' => '', 'address' => 'Shop No. 73, Sector 6, Dharuhera, Haryana 123106', 'phone' => '09870104515'],
-                ['city' => 'Narmadapuram', 'contact_person' => '', 'address' => 'Office No. 2, Main, Babai Rd, Kalika Nagar, Narmadapuram, Madhya Pradesh 461001', 'phone' => '9109083460'],
-                ['city' => 'Rohtak', 'contact_person' => '', 'address' => 'Shop No. 93 Sonipat Rd, Model Town, Rohtak, Haryana 124001', 'phone' => '09034999515'],
-                ['city' => 'Shahpura', 'contact_person' => '', 'address' => 'Shop No.29, Sector 15 Part 2, Sector 15, Shahpura, Gurugram, Haryana 303103', 'phone' => '09034999515'],
-                ['city' => 'Palwal', 'contact_person' => '', 'address' => 'Office No. 06, Committee Chowk Dharamshala, Minar Gate Area, Palwal, Haryana 121102', 'phone' => '9109063460'],
-                ['city' => 'Jhajjar', 'contact_person' => '', 'address' => 'Shop No. 441, Ground Floore Bhatti Gate, Jhajjar, Jhajjarrural, Haryana 124103', 'phone' => '09870104515'],
-                ['city' => 'Sohna', 'contact_person' => '', 'address' => 'Office No. 112 Ground Floor, Maharaja Agardsain Rd, Rajoria Nagar, Sohna, Sohna Rural, Haryana 122103', 'phone' => '9870104515'],
-                ['city' => 'Rohini', 'contact_person' => '', 'address' => 'H1/39, H-1 Sector 16, Sector 16H, Rohini, Delhi, 110089', 'phone' => '9034999515'],
-                ['city' => 'Hisar', 'contact_person' => '', 'address' => 'Shop No. 31, K41, Kaimri- Mangali Rd, Sector 15, PLA, Hisar, Haryana 125001', 'phone' => '09034999515'],
-                ['city' => 'Patna', 'contact_person' => 'Nitin Kuma', 'address' => 'Shop. No.39, Singh Market, Cantt Road, near DRM OFFICE, Garikhana, Khagaul, Patna, Bihar 801503', 'phone' => '09109083460'],
-                ['city' => 'Mumbai', 'contact_person' => 'Pawan Choudhary', 'address' => 'Shop No. A-5, Meherzin Society, 109, Wodehouse Rd, Mumbai, Maharashtra 400005', 'phone' => '+919671113460'],
-                ['city' => 'Kolkata', 'contact_person' => '', 'address' => 'Shop No. 783, Paddapukur, Ashutosh Mukherjee Rd, Jadubabur Bazar, Bhowanipore, Kolkata, West Bengal 700020', 'phone' => '09034921515'],
-                ['city' => 'Shahdol', 'contact_person' => '', 'address' => 'Office No. 033, Swami Vivekanand Complex, near Chaudhary Agency, Itwari Mohalla, Umaria, Shahdol, Madhya Pradesh 484001', 'phone' => '9993603460'],
-                ['city' => 'Neemuch', 'contact_person' => '', 'address' => 'Shop No. 13, Ward No. 28, Sanjavni Colony, Dr. Radhakrishnan Nagar, Vikas Nagar, Neemuch, Madhya Pradesh 458441', 'phone' => '9109083460'],
-                ['city' => 'Dewas', 'contact_person' => '', 'address' => 'Office No. 099 Ward, 25, Pathan Kuan, Sector 1, Gomti Nagar, Dewas, Madhya Pradesh 455001', 'phone' => '9685873460'],
-                ['city' => 'Chhatarpur', 'contact_person' => '', 'address' => 'Shop No-44, D-87, Chhatarpur Enclave Phase 2, Chattarpur Enclave, Chhatarpur, New Delhi, Delhi 110074', 'phone' => '09034951515'],
-                ['city' => 'Manesar', 'contact_person' => '', 'address' => 'Shop No 52, opposite Bal Bharti School, Sector 1, Manesar, Gurugram, Haryana 122052', 'phone' => '9870104515'],
-                ['city' => 'Bhubaneswar', 'contact_person' => '', 'address' => 'Shop No. 441, Prasanti Vihar Rd, Prasanti Vihar, Patia, Bhubaneswar, Odisha 751024', 'phone' => '09993603460'],
-                ['city' => 'Sagar', 'contact_person' => 'Pramod Kumar', 'address' => 'Ground Floor, Shop 2, JL Institute Of Study Center, Tilak Ganj, Ward 14, Sagar, Madhya Pradesh 470002', 'phone' => '9630263460'],
-                ['city' => 'Ujjain', 'contact_person' => 'SK Singh', 'address' => 'Office No. 066, Dewas Rd, Rishi Nagar, Ujjain, Madhya Pradesh 456010', 'phone' => '9685873460'],
-                ['city' => 'Gurugram', 'contact_person' => 'KD Singh', 'address' => 'Plot No. 5, Gali Number 1, near CRPF Camp Chowk, Shiv Vihar, Sector 12, Gurugram, Haryana 122001', 'phone' => '9870104515'],
-                ['city' => 'khandwa', 'contact_person' => '', 'address' => 'Office No. 11, Nehru Stadium, Civil Line, Khandwa, Madhya Pradesh 450001', 'phone' => '9630483460'],
-                ];
-            foreach ($branches as $branch) {
-                if (strcasecmp($branch['city'], $city) === 0) {
-                    return $branch;
-                }
-            }
-
-            return null;
-    } 
 }

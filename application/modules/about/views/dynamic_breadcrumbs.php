@@ -1,57 +1,26 @@
 <?php if (!defined('BASEPATH'))
     exit('No direct script access allowed');
-/*
-*** SHIWAM ***
-NOt Required breadcrumb schema for all pages..only city pages will have breadcrumb schema
-*********
-// Build Schema for Breadcrumbs
-$schema_items = [];
-$schema_items[] = [
-    '@type' => 'ListItem',
-    'position' => 1,
-    'name' => 'Home',
-    'item' => site_url()
-];
-
-$position = 2;
-if (isset($breadcrumbs) && is_array($breadcrumbs) && !empty($breadcrumbs)) {
-    foreach ($breadcrumbs as $crumb) {
-        $name = isset($crumb['name']) ? $crumb['name'] : (isset($crumb['title']) ? $crumb['title'] : '');
-        $url = (isset($crumb['url']) && !empty($crumb['url']) && $crumb['url'] !== 'javascript:void(0)') ? $crumb['url'] : null;
-
-        $item = [
-            '@type' => 'ListItem',
-            'position' => $position,
-            'name' => $name
-        ];
-        if ($url) {
-            // Need absolute URL for schema if it's relative, but site_url() or base_url() is often used in $crumb['url']
-            // If it's just a fragment, we assume it's correctly formatted by the controller/view.
-            $item['item'] = $url;
-        }
-        $schema_items[] = $item;
-        $position++;
+$trail = !empty($breadcrumbs) && is_array($breadcrumbs) ? $breadcrumbs : [['name' => $bc_current ?? '']];
+array_unshift($trail, ['name' => 'Home', 'url' => site_url()]);
+$items = [];
+foreach ($trail as $crumb) {
+    $label = trim(html_entity_decode(strip_tags($crumb['name'] ?? $crumb['title'] ?? ''), ENT_QUOTES, 'UTF-8'));
+    if ($label === '') continue;
+    $item = ['@type' => 'ListItem', 'position' => count($items) + 1, 'name' => $label];
+    if (!empty($crumb['url']) && preg_match('~^https?://~i', $crumb['url'])) {
+        $item['item'] = $crumb['url'];
     }
-} else if (isset($bc_current) && !empty($bc_current)) {
-    $schema_items[] = [
-        '@type' => 'ListItem',
-        'position' => $position,
-        'name' => $bc_current,
-        'item' => site_url(uri_string())  // Current page URL
-    ];
+    $items[] = $item;
 }
-
-$schema_json = [
-    '@context' => 'https://schema.org',
-    '@type' => 'BreadcrumbList',
-    'itemListElement' => $schema_items
-];
-?>
-
-<script type="application/ld+json">
-<?= json_encode($schema_json, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
-</script>
-<?php */ ?>
+$valid = count($items) >= 2;
+foreach (array_slice($items, 0, -1) as $item) {
+    if (!isset($item['item'])) $valid = false;
+}
+if ($valid): ?>
+<script type="application/ld+json"><?= json_encode([
+    '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+<?php endif; ?>
 <section class="dynamic-bc-section">
     <div class="container">
         <nav class="dyn-bc-nav" aria-label="breadcrumb">

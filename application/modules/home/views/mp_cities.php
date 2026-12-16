@@ -14,7 +14,7 @@ $mp_cards = array(
     array('Dewas', 'Home and office moves in Dewas.'),
 );
 ?>
-<section class="py-5 bg-light">
+<section class="mp-office-directory py-5 bg-light">
     <div class="container">
         <h2 class="fw-bold text-primary mb-2">Packers and Movers in Madhya Pradesh</h2>
         <p class="mb-4">Madhya Pradesh is one of our main service areas. We have branches across MP, so a move between MP cities, or from MP to any other state, is planned and handled by a team that knows the routes. Pick your city for the local branch details, nearby towns and approximate route distances.</p>

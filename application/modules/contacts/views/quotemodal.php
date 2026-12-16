@@ -233,7 +233,7 @@
 </div>
 
 <script type="text/javascript">
-  $(function () {
+  document.addEventListener('DOMContentLoaded', function () {
     $('#qtemodalform').submit(function (e) {
       e.preventDefault();
       var $btn = $('#submitbtnmodal');
@@ -383,6 +383,8 @@
   }
 
   // INIT BOTH WITH MODAL SPECIFIC PREFIXES
-  initModalAutocomplete('qm_mf');
-  initModalAutocomplete('qm_mt');
+  document.addEventListener('DOMContentLoaded', function () {
+    initModalAutocomplete('qm_mf');
+    initModalAutocomplete('qm_mt');
+  });
 </script>

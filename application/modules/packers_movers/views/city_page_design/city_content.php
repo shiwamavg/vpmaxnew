@@ -7,184 +7,30 @@ $htmlcontent2 = '';
 $htmlcontent3 = '';
 $htmlcontent4 = '';
 include 'city_generic.php'; // builds $pm_intro, $pm_why, $pm_local from real city data
-// bihar 
-if (strtolower($city) == "indore") {
-  $htmlcontent = "
-   <h2 class='fw-bold mb-3 text-primary'> $company3 in $city</h2>
-        <p><strong>Packers and Movers in Indore</strong> who understand city's traffic, apartment rules and shifting challenges instead of just transporting here. See, <strong><a href='" . site_url(strtolower(str_replace(' ', '-', $city) . "-packers-movers-" . (strpos($state, ' ') !== false ? str_replace(' ', '-', $state) : $state))) . "' class='text-dnager text-primary text-decoration-underline'>$city</a></strong> has expanded widely. Areas such as <em>Vijay Nagar, Nipania, Mahalaxmi Nagar, Rau, Bengali Square, Super Corridor</em> and you name it, all needs well planning and teamwork for moves across.</p>
-        <p>We at VP Max have been helping Indorians shift safely <b>since 2003</b> with their house moves, office shifts, their vehicle transportation and also with interstate moving across India.</p>
-        <p>This page guides you through their services, local expertise, packing standards, benefits, and the unique strengths that help us stand out among <strong>$city best moving companies</strong>.</p>
-       "
-  ;
-  $htmlcontent1 = "
-        <h2 class='fs-4 fw-bold'>Why Families Choose VP Max Packers and Movers in Indore</h2>
-        <p>You want confidence that your belongings will reach safely without unnecessary delays or hidden costs. That's why you, other families and working professionals continue choosing us for moving across Indore.</p>
-        <h3>23 Plus Years of Moving Experience Across Indore</h3>
-        <p>From 2003, we have completed thousands of residential and commercial moves in Indore, adapting to changing housing societies, expanding residential townships and increasing traffic across the city. </p>
-<p>Customers appreciate our confidence that comes with recognized industry credentials. We are supported by: </p>
-<ul class='ms-4 mb-3'>
-<li>ISO 9001:2015 Certified processes</li>
-<li>IBA approval</li>
-<li>Government Authorisation</li>
-<li>MSME registration</li>
-<li>GST compliance</li>
-<li>Registered trademark</li>
-</ul>   
-    ";
-
-  $htmlcontent2 = "
-<h3 class='text-primary'>Local Packing and Moving Experience in Indore</h3>
-<p>Every area of Indore presents different moving conditions.</p>
-<p>Apartment societies in<span class='fw-bold'> Vijay Nagar and Scheme No. 140 </span>require advance gate approvals and fixed loading hours. </p>
-<p>Residential communities near Super Corridor and Nipania have basement parking limitations. </p>
-<p>Older neighbourhoods in <em>Rajwada, Palasia and MG Road</em> come with narrower access roads that require careful vehicle planning.</p>
-<p>Our moving specialists plan for these conditions before moving day. Lift availability, parking access, security permissions, inventory size and vehicle positioning are all planned in advance.</p>
-<h3 class='text-primary'>Professional Packing, Safe Handling and On Time Delivery</h3>
-<p>Packing is where the safety of every move begins.</p>
-<p>At VP Max, furniture is dismantled carefully wherever required. </p>
-<p>Fragile items receive extra protection with bubble wrap, foam sheets, stretch film, corrugated cartons and edge protectors. </p>
-<p>Electronic appliances, office equipment, artwork, kitchenware and glass items are packed according to handling requirements.</p>
-<p>Careful loading, suitable vehicle selection and disciplined work help reduce unnecessary movement during transportation, giving you peace of mind throughout your shift.</p>
-
-<h4>Traffic, Society Rules and Local Moving Challenges in Indore</h4>
-<p>A successful relocation depends as much on planning as transportation.</p>
-<p>Gated communities in <span class='fw-bold'>Vijay Nagar, Scheme No. 140, Scheme No. 78, Nipania and Super Corridor</span> needs advance security approval before moving vehicles can enter. </p>
-<p>Several apartment complexes have fixed lift booking slots, designated loading bays and restrictions on heavy vehicles in busy hours.</p>
-<p>And in commercial areas in <em>AB Road and Ring Road</em>, traffic congestion can increase travel time if loading schedules aren't planned carefully.</p>
-<p>Summer shifting also need additional attention because heat can affect wooden furniture, electronic equipment and delicate household items.  And In monsoon season, moisture-resistant packing becomes equally important for appliances, mattresses and valuable documents.</p>
-<p>These practical details decide how smoothly moving day progresses.</p>
-
-<h4>Home Shifting Services in $city</h4>
-<p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
-
-<p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
-<ul class='mb-2 ms-4'>
-  <li>Systematic inspection and planning</li>
-  <li>Safe packing of furniture, kitchen items, electronics</li>
-  <li>Secure loading and unloading</li>
-  <li>Re-arrangement support after delivery</li>
-</ul>
-
-<p>VP Max Packers and Movers handles household shifting across $city with safe packing, timely loading, and careful delivery to your new home.</p>
-
-<h4>Office Shifting Services in $city</h4>
-<p class='fs-6 fw-bold mb-0'>Corporate relocation demands precision. Our team specialises in:</p>
-
-<ul class='mb-2 ms-4'>
-  <li>Packing workstations, computers, servers</li>
-  <li>Handling confidential files carefully</li>
-  <li>Minimal downtime for your operations</li>
-  <li>Timely and organised shifting</li>
-</ul>
-
-<p>This is why businesses prefer VP Max, residential and commercial movers for relocating within or outside $city.</p>
-<section class='py-5 bg-white'>
-  <div class='container'>
-    <div class='row align-items-center'>
-       <div class='col-lg-6'>
-        <h4>Vehicle Transport - Car and Bike Moving</h4>
-        <p>For customers who need car or bike transportation along with household shifting,</p>
-        <p class='fs-6 fw-bold mb-0'>We provide:</p>
-        <ul class='mb-2 ms-4'>
-          <li>Enclosed carriers</li>
-          <li>Tyre locks and wheel braces</li>
-          <li>Anti-scratch packaging</li>
-          <li>GPS-enabled tracking</li>
-        </ul>
-
-        <p>Our transport crew ensures your vehicle reaches its destination without damage.</p>
-      </div>
-      <div class='col-lg-6 text-center mt-4 mt-lg-0'>
-        <img src='" . base_url('assets/images/city_page/truck-vp-max.webp') . "' alt='Car and Bike Transport Service in $city' loading='lazy' class='img-fluid rounded shadow'>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<h4>International Relocation from $city</h4>
-<p class='fs-6 fw-bold mb-0'>If you are planning an international move, VP Max handles international moves from $city with:</p>
-
-<ul class='mb-3 ms-4'>
-  <li>Export-quality packing</li>
-  <li>Customs documentation support</li>
-  <li>Air and sea cargo arrangements</li>
-  <li>Coordinator assistance till delivery</li>
-</ul>
-
-<h3 class='text-primary'>Trusted by Families, Students and Businesses</h3>
-<p>Trust develops over years, not through advertising.</p>
-<p>Today, many enquiries come through your recommendations because you remember timely arrivals, responsive communication and belongings reaching your destination safely. </p>
-<p>With a <b>$ratingValue-star customer rating, many successful relocations, nationwide transportation support, insurance assistance</b> and dedicated customer service, VP Max continues to remain a preferred choice for customers looking for <strong>reliable packers and movers in Indore</strong>.</p>
-
-<h2 class='text-primary'>What Makes Indore Unique for Moving</h2>
-<p>Super Corridor, Nipania, Rau, Silicon City, Talawali Chanda, Bicholi Mardana are spreading continuously. People are moving into Indore and population is also increasing. </p>
-<p>Older neighbourhoods such as <b>Rajwada, MG Road, Palasia and South Tukoganj</b> come with dense traffic and limited loading access. That combination means every relocation needs local planning instead of a standard approach.</p>
-<p>We've noticed that customers searching for the <strong>Best Packers and Movers in Indore</strong> often ask one question first: 'Will the moving team understand my society rules?' That's a fair concern because building regulations can influence the entire moving schedule.</p>
-
-
-";
-  $htmlcontent3 = "
-<h4 class='fs-4 fw-bold'>Packing Standards That Set VP Max Apart</h4>
-
-<p>One reason we are often called the best moving company for home shifting in $city is the quality of their packing materials.</p>
-
-<p class='fw-bold mb-0'>Our packing process uses:</p>
-
-<ul class='ms-4 mb-3'>
-  <li>Multi-layer protection</li>
-  <li>Bubble wrap + foam sheets</li>
-  <li>Waterproof wrapping</li>
-  <li>Heavy-duty cartons</li>
-  <li>Custom wooden crates for fragile items</li>
-</ul>
-
-<p>This professional approach makes customers trust VP Max Packers and Movers home shifting for everything from kitchen glass to premium furniture.</p>
-";
-  $htmlcontent4 = "
-<h4 class='fs-4 fw-bold'>Areas We Regularly Cover Across Indore</h4>
-
-<p>Our relocation network covers almost every residential and commercial part of Indore along with nearby developing suburbs. </p>
-<p>Daily home and office shifting tasks are scheduled across <em>Vijay Nagar, Bengali Square, Rau, Mahalaxmi Nagar, Nipania, Super Corridor, Scheme No. 54, Scheme No. 78, Scheme No. 140, Silicon City, Kanadia Road, Sudama Nagar, Bhanwarkuan, Palasia, New Palasia, Rajendra Nagar, MR 10 and Talawali Chanda.</em></p>
-<p>We also manage shifting to Dewas, Pithampur, Mhow, Ujjain, Dhar, Sanwer and nearby industrial zones situated within roughly 20-70 kilometres of Indore. These routes are common for manufacturing businesses, students and professionals moving because of new employment opportunities.</p>
-<p>Our team recently helped a family shift from Vijay Nagar to a newly completed apartment near Super Corridor. Their concern wasn't the distance. It was completing their move before society timings closed on evening. We conducted an early morning survey, reserve lift timings in advance and planned vehicle access before traffic began and finished their move comfortably within schedule. Small preparations like these usually prevent biggest moving day problems.</p>
-
-";
-  $htmlcontent5 = "
-<h4 class='fs-4 fw-bold'>Moving from Indore to Across India</h4>
-<h3>Move To Bhopal from Indore</h3>
-
-<p>Bhopal route covers 195 kilometres and remains one of our most frequently booked relocation corridors. House goods, car and bike transportation are booked daily and delivered with careful teamwork.
-</p>
-
-<h3>Transport to Bangalore from Indore</h3>
-<p>Many corporate professionals shift Bangalore because of opportunities across <em>Whitefield, Electronic City, Sarjapur Road and Manyata Tech Park</em>. Covering 1,400 kilometres, these shifts are organised with route planning, secure packing, and continuous shipment updates by us.</p>
-<h3>Moving to Delhi NCR from Indore</h3>
-<p>Shifting in <b>Delhi, Gurgaon, Noida, Ghaziabad and Faridabad</b> continue throughout the year because of corporate transfers and educational opportunities. Covering 850 kilometres, these moves demand careful scheduling, secure transportation and experienced handling to keep deliveries on track despite long distance travel.</p>
-";
-  $htmlcontent6 = "
-<section class='py-4'>
-    <div class='container'>
-      <div class='col-12 row'>
-            <div class='card border-light-subtle shadow-sm p-4 p-md-5 rounded-4'>
-            <h4 class='fs-4 fw-bold mt-0 mb-4 border-start border-4 border-danger ps-3 text-dark'>Book Your Moving Date Before It Gets Filled</h4>
-            <p class='text-secondary mb-3 fs-6 lh-lg'>October to February is usually considered the best period for house shifting in Indore because weather conditions stay manageable and transport movement becomes smoother across city routes.</p>
-            <p class='text-secondary mb-3 fs-6 lh-lg'>Summer relocation becomes tiring during afternoon loading because high temperatures affect labour speed and transport timing. Monsoon shifting also creates delays in some areas because slippery roads and rain interruptions slow unloading activities.</p>
-            <p class='text-secondary mb-4 fs-6 lh-lg'>Early morning shifting generally works better in Indore because daytime congestion increases heavily around commercial zones and busy residential stretches later in the day.</p>
-            <div class='alert border-danger-subtle d-flex align-items-center gap-3 p-3 mb-0 rounded-3'>
-            <i class='bi bi-telephone-fill text-primary fs-5 flex-shrink-0'></i>  
-            <p class='fw-bold text-dark m-0 fs-6'>Call <a href='$phonehtml' class='text-primary text-decoration-underline'>$phone</a> and speak with our team today, ask for a free pre move survey and receive a clear quote designed as per your moving requirements.</p>
-            </div>
-        </div>
-      </div>
-    </div>
-  </section>
-";
-} elseif (strtolower($city) == "gwalior") {
+if ($st === 'madhya-pradesh' && $ctlink === 'indore') {
+    $htmlcontent = $pm_intro;
+    ob_start();
+    ?>
+    <h2 class="h4 fw-bold">Planning a pickup in Indore</h2>
+    <p>Moving from a flat in Vijay Nagar to a house in Rau? Check the loading window at both addresses before you choose a start time. If the lift is too small for a wardrobe, tell us whether it can be dismantled and how many flights of stairs the crew will need to use.</p>
+    <ul>
+        <li><a href="<?= site_url('indore/vijay-nagar') ?>">Vijay Nagar</a> and <a href="<?= site_url('indore/nipania') ?>">Nipania</a> residents can ask the building manager about lift bookings, gate passes and space for the truck.</li>
+        <li>For narrow approaches near Rajwada or Palasia, measure the distance from the entrance to the nearest loading point. Ask whether a smaller pickup vehicle would change the quote.</li>
+        <li>For a new building on the <a href="<?= site_url('indore/super-corridor') ?>">Super Corridor</a>, share the tower, gate and a map pin as well as the postal address.</li>
+    </ul>
+    <h2 class="h4 fw-bold mt-4">What should the estimate cover?</h2>
+    <p>For a local <a href="<?= site_url('household-shifting') ?>">house move</a>, compare packing, labour, transport, dismantling and reassembly separately. Check whether the total includes GST, waiting time and any extra trip. For an <a href="<?= site_url('office-shifting') ?>">office move</a>, list desks, screens and equipment by room so that each carton can go straight to its new workstation.</p>
+    <h3 class="h5 fw-bold">Moving out of Indore</h3>
+    <p>For a move to <a href="<?= site_url('bhopal-packers-movers-madhya-pradesh') ?>">Bhopal</a> or <a href="<?= site_url('ujjain-packers-movers-madhya-pradesh') ?>">Ujjain</a>, ask whether collection and delivery can fit into your building access hours on the same day. For Delhi or Mumbai, compare a dedicated truck with a shared load and ask for the delivery window in writing.</p>
+    <p>Sending a <a href="<?= site_url('car-transportation-service') ?>">car</a> or <a href="<?= site_url('bike-transportation-service') ?>">motorcycle</a> separately? Confirm the handover point and record its condition before loading.</p>
+    <?php
+    $htmlcontent1 = ob_get_clean();
+    $htmlcontent2 = '';
+} elseif ($st === 'madhya-pradesh' && $ctlink === 'gwalior') {
   $htmlcontent = "
 <p><strong>VP Max Packers and Movers in Gwalior</strong> charges <em>Rs.7,000-Rs.11,000 for 1BHK local shifting, Rs.9,000-Rs.15,000</em> for 2BHK shifting inside the city, <em>Rs.15,000-Rs.18,000 and   Rs.25,000-Rs.30,000</em> for 3BHK moving and 4 or 5BHK's shifting respectively. For Villa or Bungalow moves across Madhya Pradesh from Gwalior, our costs start at Rs.25,000-Rs.40,000+.</p>
 
-<p>With 23 plus years of experience, we are <b>ISO 9001:2015 certified with GSTIN 23JINPP1499G1ZN, UDYAM MP-23-0231128 certificate, and a 4.8-star overall rating</b>, serving you with house, office, car, bike and complete relocation services.</p>
+<p>With 23 plus years of experience, we are <b>ISO 9001:2015 certified with GSTIN 23JINPP1499G1ZN, UDYAM MP-23-0231128 certificate</b>, serving you with house, office, car, bike and complete relocation services.</p>
 
 <h2>Packing and Moving Services in Gwalior</h2>
 
@@ -361,15 +207,15 @@ if (strtolower($city) == "indore") {
 ";
   $htmlcontent5 = "
 <h2 class='text-primary'>Long Distance Packers and Movers Across India</h2>
-<h3 class='mb-0'>Gwalior to Delhi: Approx. 360 km</h3>
+<h3 class='mb-0'>Gwalior to Delhi</h3>
 <p>Delhi's busy relocation corridor requires organized packing and timely highway movement.</p>
-<h3 class='mb-0'>Gwalior to Indore: Approx. 500 km</h3>
+<h3 class='mb-0'>Gwalior to Indore</h3>
 <p>Ideal for house and commercial relocation with GPS-enabled transportation.</p>
-<h3 class='mb-0'> Gwalior to Mumbai: Approx. 980 km</h3>
+<h3 class='mb-0'> Gwalior to Mumbai</h3>
 <p>Premium packing materials and dedicated trucks help protect valuable house goods in long distance Mumbai travel.</p>
-<h3 class='mb-0'>Gwalior to Bengaluru: Approx. 1,700 km</h3>
+<h3 class='mb-0'>Gwalior to Bengaluru</h3>
 <p>Long route relocation supported by experienced drivers and real-time shipment updates.</p>
-<h3 class='mb-0'>Gwalior to Hyderabad: Approx. 950 km</h3>
+<h3 class='mb-0'>Gwalior to Hyderabad</h3>
 <p>Popular relocation route for corporate employees, students and families moving across states.</p>
 
 
@@ -394,7 +240,7 @@ if (strtolower($city) == "indore") {
   </section>
 ";*/
 
-} elseif (strtolower($city) == "raipur") {
+} elseif ($st === 'chhattisgarh' && $ctlink === 'raipur') {
   $htmlcontent = "
    <h2 class='fw-bold mb-3 text-primary'>Packers and Movers in Raipur</h2>
         <p><strong>VP Max packers and movers in Raipur</strong> charge <em>Rs.5,500-Rs.30,500</em> for local shifting and <em>Rs.14,000-Rs.90,000+</em> for long distance moves. VP Max offers 14-32 ft moving trucks with quality plywood crating, bubble wrap, foam sheets, stretch film and premium corrugated cartons.</p>
@@ -556,7 +402,7 @@ if (strtolower($city) == "indore") {
 
 <p>Our daily relocations involve neighbourhoods such as <em>Shankar Nagar, Civil Lines, Devendra Nagar, Avanti Vihar, Mowa, Pandri, Telibandha, Saddu, Kabir Nagar, Khamardih, Tatibandh, Changorabhatha and Naya Raipur</em>. </p>
 <p>And intercity routes we cover and connect with <b>Bhilai, Durg, Bilaspur, Korba, Rajnandgaon</b> and other parts of Chhattisgarh and India.</p>
-<p>For local moves, travel distances remain within a 35-45 km service radiusa and interstate transportation extends across major cities throughout India.</p>
+<p>Share both PIN codes when requesting a local or interstate quote so the team can check the route and pickup schedule.</p>
 
 ";
   $htmlcontent5 = "
@@ -588,7 +434,7 @@ if (strtolower($city) == "indore") {
     </div>
   </section>
 ";
-} elseif (strtolower($city) == "bhopal") {
+} elseif ($st === 'madhya-pradesh' && $ctlink === 'bhopal') {
   $htmlcontent = "
    <h2 class='fw-bold mb-3 text-primary'>Our Relocation Support for Bhopal Homes and Businesses</h2>
       <p><a href='https://en.wikipedia.org/wiki/Bhopal?utm_source=chatgpt.com' target='_blank' rel='noopener noreferrer'>Bhopal </a> is the capital of Madhya Pradesh and the administrative headquarters of Bhopal district. The city is known for its lakes, historic sites and expanding residential and commercial areas.</p>
@@ -605,8 +451,6 @@ if (strtolower($city) == "indore") {
             <li>23+ years of experience: We have been serving customers since 2003.</li>
             <li>ISO 9001:2015 certified: Our listed certificate number is QSRQV2610569515A.</li>
             <li>GST and MSME registered: GSTIN 23IJNPP1499G1ZN; UDYAM-MP-23-0231128.</li>
-            <li>4.9/5 customer rating: Our website reports 4,864+ reviews.</li>
-            <li>4,864+ happy customers: This is the customer count published on our Bhopal page.</li>
             <li>Trained packing and loading staff: We handle household and commercial goods.</li>
             <li>GPS-enabled vehicles: Tracking support is available for monitoring.</li>
             <li>Transit insurance and multi-layer packing: Coverage and packing requirements are confirmed before booking.</li>
@@ -627,10 +471,7 @@ if (strtolower($city) == "indore") {
 
 <p>Bhopal relocation requires actual city route understanding, not just manpower and trucks.</p>
 <p>A move from an apartment in Shahpura differs from shifting out of an older house near the city centre. We also confirm society permissions and loading-hour rules beforehand. We check entry rules, lift timings, staircases and the distance from the gate to the loading vehicle. In Misrod and Katara Hills, we confirm truck parking and approach-road width. For homes near Old Bhopal, we discuss suitable vehicle access before packing day. For larger homes, we estimate carton numbers, manpower and vehicle capacity after reviewing the inventory instead of relying on bedroom count.</p>
-<h3>Customer Experiences and Our Moving Approach</h3>
-<p>A review by Puja Kumari describes a home move from Indore to Rohini, Delhi. She says the goods were packed carefully and delivered on time. This interstate review reflects the importance of proper packing, clear updates and a delivery plan, which is relevant to customers moving out of Bhopal.</p>
-<p>Another customer, Shantanu Kumar, reviewed an SUV transport from Mumbai to Dwarka. His feedback mentions quick handling and a smooth process. For vehicle moves from Bhopal, we discuss carrier type, vehicle condition, pickup details and delivery arrangements before confirming the booking.</p>
-<h4>Areas We Serve in Bhopal</h4>
+<h3>Areas we serve in Bhopal</h3>
 <p>MP Nagar, Arera Colony, Kolar Road, BHEL, Ayodhya Bypass, Lalghati, Shahpura, Habibganj, Misrod, Katara Hills</p>
 <h3>How We Handle Bhopal Moves</h3>
         <p><strong>Route Knowledge:</strong> MP Nagar traffic, Kolar narrow lanes, BHEL township entry pass sab pata hai.</p>
@@ -782,7 +623,7 @@ if (strtolower($city) == "indore") {
   </section>
 ";
 
-} elseif (strtolower($city) == "jabalpur") {
+} elseif ($st === 'madhya-pradesh' && $ctlink === 'jabalpur') {
   $htmlcontent = "
    <h2 class='fw-bold mb-3 text-primary'>Relocating your homes, offices and vehicles in Jabalpur</h2>
       <p><a href='https://en.wikipedia.org/wiki/Jabalpur' target='_blank' rel='noopener noreferrer'>Jabalpur </a> is a major city located in the state of Madhya Pradesh and serves as the administrative headquarters of the Jabalpur district. Some famous landmarks in Jabalpur are the Marble Rocks in Bhedaghat.</p>
@@ -798,7 +639,6 @@ if (strtolower($city) == "indore") {
             <li><span class='fw-bold'>23+ Years' Experience</span> - We have been providing relocation services since 2003.</li>
 <li><span class='fw-bold'>Certified ISO 9001:2015</span> - Certificate Number QSRQV2610569515A.</li>
 <li><span class='fw-bold'>Registered Company</span> - We are registered with GST (GSTIN: 23IJNPP1499G1ZN), and MSME (UDYAM-MP-23-0231128).</li>
-<li><span class='fw-bold'>4.9/5 Customer Rating</span> - On our website we have a customer rating of 4.9/5 based on 4,864+ reviews.</li>
 <li><span class='fw-bold'>GPS Tracking</span> - Ensure your goods are being tracked.</li>
 <li><span class='fw-bold'>Packing & Insurance</span> - We offer multiple layers of packing and insurance whilst your goods are in transit. You can confirm what is covered.</li>
 
@@ -814,13 +654,7 @@ if (strtolower($city) == "indore") {
     ";
 
   $htmlcontent2 = "
-<h3>Our Customer Reviews</h3>
-<p>Our relocation services have some great customer reviews.</p>
-<p><span class='fw-bold'>Puja Kumari</span> has reviewed our residential relocation service. She moved from Indore to Rohini, Delhi and commented on how carefully her items were packed and delivered on time. If you are looking to move a large distance from Jabalpur, you will want to ensure your items are well packed and delivered efficiently.</p>
-<p><span class='fw-bold'>Shantanu Kumar</span> has given us a review for our SUV transportation. He commented on how quickly his items were handled and everything went smoothly. When moving your car in Jabalpur, you should make sure you know the condition of the vehicle when collected, what carrier will be used and when it will be delivered.</p>
-<p><span class='fw-bold'>Ruchi Saha</span> reviewed our car transportation service. She mentioned that she was provided with information on how her items would be received and updates on their delivery. </p>
-
-<h4>Home Shifting Services in $city</h4>
+<h3>Home shifting services in $city</h3>
 <p>Moving homes naturally brings emotion, urgency, and the need for careful handling.</p>
 
 <p class='fs-6 fw-bold mb-0'>VP Max provides:</p>
@@ -964,8 +798,7 @@ if (strtolower($city) == "indore") {
 ";
 
 } else {
-  // Data-driven content (see city_generic.php): unique per city, built from coordinates,
-  // nearby towns, branch details and approximate route distances.
+  // Use the service area guide for cities without a dedicated article.
   $htmlcontent  = $pm_intro;
   $htmlcontent1 = $pm_why;
   $htmlcontent2 = $pm_local;

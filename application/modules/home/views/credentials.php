@@ -9,13 +9,6 @@ $credentials = [
         'highlight' => true
     ],
     [
-        'title' => "$ratingValue Star Ratings",
-        'desc' => "We have been rated $ratingValue stars by our valuable clients ($ratingCount+) in multiple platforms like Google, Facebook etc.",
-        'image' => '5star.png',
-        'icon' => 'bi-star',
-        'highlight' => false
-    ],
-    [
         'title' => 'Registered Trademark',
         'desc' => 'Our Logo is registered under the Trade Marks Act 1999.',
         'image' => 'trademark.png',

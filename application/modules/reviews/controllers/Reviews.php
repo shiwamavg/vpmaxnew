@@ -17,6 +17,12 @@ class Reviews extends MX_Controller
         
         $star_filter = $this->input->get('star');
         
+        $raw_offset = $this->input->get('per_page');
+        if (($star_filter !== null && (!is_string($star_filter) || !preg_match('/^[1-5]$/D', $star_filter)))
+            || ($raw_offset !== null && (!is_string($raw_offset) || !preg_match('/^(0|[1-9][0-9]{0,8})$/D', $raw_offset)))) {
+            echo Modules::run('home/error');
+            return;
+        }
         // Count total active reviews for pagination
         $this->db->where('status', 1);
         if ($star_filter) {
@@ -53,7 +59,11 @@ class Reviews extends MX_Controller
         
         $this->pagination->initialize($config);
         
-        $offset = $this->input->get('per_page') ? (int) $this->input->get('per_page') : 0;
+        $offset = (int) $raw_offset;
+        if ($offset % $config['per_page'] || ($offset && $offset >= $total_rows)) {
+            echo Modules::run('home/error');
+            return;
+        }
 
         // Fetch data
         $this->db->order_by('r_id', 'desc');
@@ -64,28 +74,29 @@ class Reviews extends MX_Controller
         
         $query = $this->db->get('reviews', $config['per_page'], $offset);
 
-        // Build overall rating distribution & average across all active reviews
-        $rating_dist = array(5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0);
-        $rating_sum = 0;
-        if ($total_rows > 0) {
-            $this->db->where('status', 1);
-            foreach ($this->db->get('reviews')->result() as $rr) {
-                $s = (int) $rr->stars;
-                if (isset($rating_dist[$s])) $rating_dist[$s]++;
-                $rating_sum += $s;
-            }
-        }
-        $average_rating = $total_rows > 0 ? round($rating_sum / $total_rows, 1) : 0;
-
+        $this->load->model('reviews/Reviewmdl');
+        $summary = $this->Reviewmdl->published_summary();
         $data['reviews'] = $query;
-        $data['total_reviews'] = $total_rows;
+        $data['filtered_count'] = $total_rows;
+        $data['total_reviews'] = $summary['count'];
+        $rating_dist = $summary['distribution'];
+        $average_rating = $summary['average'];
         $data['star_filter'] = $star_filter;
         $data['rating_dist'] = $rating_dist;
         $data['average_rating'] = $average_rating;
         $data['disable_org_schema'] = TRUE;
         $data['pagination'] = $this->pagination->create_links();
         $data['title'] = "Customer Reviews & Ratings | " . $this->comp['company3'];
-        $data['description'] = "Read verified reviews and ratings from real customers of " . $this->comp['company3'] . ". Honest feedback on home shifting, office relocation, and packing services across India.";
+        $data['description'] = "Read published customer reviews and ratings for " . $this->comp['company3'] . ". Honest feedback on home shifting, office relocation, and packing services across India.";
+        $data['noindex'] = (bool) $star_filter;
+        $data['offset'] = $offset;
+        $data['review_offset'] = $star_filter ? 0 : $offset;
+        if ($offset || $star_filter) {
+            $page = 1 + intdiv($offset, $config['per_page']);
+            $label = $star_filter ? $star_filter . '-star reviews' : 'Customer reviews';
+            $data['title'] = "$label | Page $page | " . $this->comp['company3'];
+            $data['description'] = "$label for VP Max Packers and Movers, page $page. Read customer feedback on packing, pickup and delivery.";
+        }
         $data['module'] = "reviews";
         $data['view_file'] ="reviews";
         echo Modules::run('template/layout2', $data);
@@ -228,28 +239,24 @@ class Reviews extends MX_Controller
             redirect('reviews');
         }
     }
-    function view($id)
+    function view($id = '')
     {
-        if (@$id) {
+        if (preg_match('/^[1-9][0-9]*$/D', (string) $id) && $this->uri->total_segments() === 3) {
 
             $data['reviews'] = $this->view_reviews($id);
             if ($data['reviews']->num_rows() > 0) {
                 $rev = $data['reviews']->result();
-                $newview = $rev[0]->views + 7;
-                $this->db->where('r_id', $id)->update("reviews", array("views" => $newview));
-
-
                 $data['title'] = ucfirst($rev[0]->r_title) . " | Customer Review – " . $this->comp['company3'];
-                $data['description'] = word_limiter(strip_tags($rev[0]->r_desc), 30) . " – Verified customer review of " . $this->comp['company3'] . " packers and movers.";
+                $data['description'] = word_limiter(strip_tags($rev[0]->r_desc), 30) . " – Customer review of " . $this->comp['company3'] . " packers and movers.";
                 $data['keywords'] = $this->comp['company3'] . " reviews, packers and movers reviews, customer feedback " . $this->comp['company3'];
                 $data['module'] = "reviews";
                 $data['view_file'] = "single_review";
                 $data['disable_org_schema'] = TRUE;
                 echo Modules::run('template/layout2', $data);
-            } else {
-                echo "Invalid Link";
+                return;
             }
         }
+        echo Modules::run('home/error');
     }
 // For getting review data for frontend 
     function view_reviews($id = '')

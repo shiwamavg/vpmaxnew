@@ -5,7 +5,7 @@ $services = [
     [
         'title' => 'Household Shifting',
         'image' => 'household-shifting-services.webp',
-        'desc' => 'Professional, secure, and hassle-free household shifting. We pack and move your precious home belongings with zero damage guarantee.',
+        'desc' => 'Room-by-room packing, furniture dismantling and transport for local and intercity home moves.',
         'link' => 'household-shifting',
         'icon' => 'bi-house-heart'
     ],

@@ -1,4 +1,4 @@
-<main class="main bg-light py-5">
+<div class="main bg-light py-5">
   <section class="error-section d-flex align-items-center justify-content-center error-min-h-60">
     <div class="container text-center">
       <div class="row justify-content-center">
@@ -28,4 +28,4 @@
       </div>
     </div>
   </section>
-</main>
+</div>

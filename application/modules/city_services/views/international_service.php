@@ -52,46 +52,7 @@
                         </div>
                     </div>
                     <!-- Google Rating Box -->
-                    <div class="google-rating-box d-inline-flex align-items-center rounded-3 p-3 mt-4 gap-4">
-                        <div class="d-flex align-items-center gap-3 pe-4 border-end border-secondary border-opacity-50">
-                            <div
-                                class="google-icon-wrapper bg-white rounded-circle d-flex align-items-center justify-content-center overflow-hidden">
-                                <img loading="lazy" src="<?= base_url() ?>assets/images/about/google.webp" alt="Google"
-                                    style="width: 20px; height: 20px; object-fit: contain;">
-                            </div>
-                            <div>
-                                <div class="text-warning fs-6 mb-1 d-flex gap-1 google-stars">
-                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                                        class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                                        class="bi bi-star-fill"></i>
-                                </div>
-                                <div class="text-white fw-bold lh-1 google-rating-val"><?= $ratingValue ?>/5 Rating
-                                </div>
-                                <div class="text-white-50 mt-1 google-rating-text text-white">Based on <a
-                                        href="<?= site_url('reviews') ?>"><?= $ratingCount ?>+</a> Reviews
-                                </div>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="d-flex position-relative">
-                                <img loading="lazy" src="<?= base_url() ?>assets/images/reviews/arshad.webp"
-                                    class="rounded-circle border border-dark border-2 position-relative google-avatar google-avatar-1"
-                                    alt="Google Avatar" loading="lazy">
-                                <img loading="lazy" src="<?= base_url() ?>assets/images/reviews/2.webp"
-                                    class="rounded-circle border border-dark border-2 position-relative google-avatar google-avatar-2"
-                                    alt="Google Avatar" loading="lazy">
-                                <img loading="lazy" src="<?= base_url() ?>assets/images/reviews/1.webp"
-                                    class="rounded-circle border border-dark border-2 position-relative google-avatar google-avatar-3"
-                                    alt="Google Avatar" loading="lazy">
-                            </div>
-                            <div>
-                                <div class="text-white fw-bold lh-1 google-count-val">
-                                    <?= $ratingCount ?>+
-                                </div>
-                                <div class="text-white mt-1 google-count-text text-white">Happy Customers</div>
-                            </div>
-                        </div>
-                    </div>
+                    <?php $this->load->view('reviews/rating_link') ?>
 
                 </div>
             </div>

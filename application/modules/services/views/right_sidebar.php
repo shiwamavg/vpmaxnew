@@ -14,6 +14,11 @@ $sidebar_services = [
 ];
 ?>
 <div class="sticky-top" style="top: 120px; z-index: 1;">
+    <aside class="card shadow-sm border-0 bg-light p-3 mt-4">
+        <h2 class="h5 fw-bold">Planning a move in Madhya Pradesh?</h2>
+        <a class="fw-bold text-decoration-underline" href="<?= site_url('indore-packers-movers-madhya-pradesh') ?>">Indore office and shifting charges</a>
+        <a class="mt-2" href="<?= site_url('madhya-pradesh') ?>">Find another service area</a>
+    </aside>
     <!-- Related Services Widget -->
     <div class="card shadow-sm border-0 mt-4">
         <div class="card-header bg-primary text-white">

@@ -65,7 +65,7 @@
           </nav>
           <a href="<?= site_url('reviews') ?>"
             class="review-badge d-flex align-items-center gap-2 bg-white px-2 px-xl-3 py-1 rounded text-decoration-none text-dark">
-            <i class="bi bi-star-fill text-warning"></i> <span class="fw-bold">4.9 Reviews</span>
+            <i class="bi bi-star-fill text-warning"></i> <span class="fw-bold">Reviews</span>
           </a>
         </div>
       </div>
@@ -104,36 +104,25 @@
     ]
   ];
 
-  $org_schema = [
-    "@context" => "https://schema.org",
-    "@type" => "Organization",
-    "name" => $company3 ,
-    "url" => site_url(),
-    "logo" => base_url() . "assets/images/logo/logo.webp",
-    "contactPoint" => [
-      "@type" => "ContactPoint",
-      "telephone" => $phone,
-      "contactType" => "customer service"
-    ]
-  ];
   ?>
   <script type="application/ld+json">
   <?= json_encode($nav_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) ?>
   </script>
-  <script type="application/ld+json">
-  <?= json_encode($org_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) ?>
-  </script>
+
 
   
   <header class="main-header" id="mainHeader">
     <div class="container d-flex align-items-center justify-content-between">
       <a href="<?= site_url() ?>" class="brand-wrap">
-        <img loading="eager" src="<?= base_url() ?>assets/images/logo/logo.webp"
-          alt="<?= $company3 ?>" class="brand-logo" fetchpriority="high" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="<?= base_url('assets/images/logo/brand.avif') ?>">
+          <img width="540" height="120" loading="eager" src="<?= base_url() ?>assets/images/logo/brand.webp"
+          alt="<?= $company3 ?>" class="brand-logo" decoding="async">
+        </picture>
       </a>
 
       <div class="d-flex align-items-center gap-3 gap-md-4">
-        <a href="tel:+919630263460"
+        <a href="<?= $phonehtml ?>"
           class="header-phone d-none d-lg-flex align-items-center gap-2 text-decoration-none me-2">
           <div
             class="icon-ring-wrapper text-white bg-primary rounded-circle d-flex align-items-center justify-content-center">
@@ -141,7 +130,7 @@
           </div>
           <div class="phone-text lh-sm">
             <span class="d-block phone-helpline-label">HELPLINE</span>
-            <span class="d-block fw-bolder text-dark phone-number">9630263460</span>
+            <span class="d-block fw-bolder text-dark phone-number"><?= html_escape($phone) ?></span>
           </div>
         </a>
         <button class="hamburger d-flex" id="openMenu" aria-label="Open navigation menu">
@@ -171,7 +160,7 @@
         
         <div class="col-lg mega-col text-center border-end d-none d-lg-block">
           <div>
-            <img loading="lazy" src="<?= base_url() ?>assets/images/logo/logo.webp"
+            <img loading="lazy" src="<?= base_url() ?>assets/images/logo/brand.webp"
               alt="<?= $company3 ?>" class="mega-brand-img">
 
             <div class="mb-4">

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title><?= $title ?></title>
+  <title><?= html_escape($title) ?></title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <?php
   $this->load->helper('url');
@@ -18,57 +18,49 @@
     $img = base_url('') . "assets/images/logo/logo.webp";
     $default_img = true;
   }
-  // Clean canonical: pinned host, lowercase path, no query string, no trailing slash.
-  $req_host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'vpmaxpackersandmovers.com';
-  $canon_host = (stripos($req_host, 'vpmaxpackersandmovers.com') !== false) ? 'vpmaxpackersandmovers.com' : $req_host;
-  $req_path = strtolower((string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH));
-  $req_path = '/' . trim($req_path, '/');
+  // Derive the public path from the routed URI, without a local install prefix or query.
+  $req_path = '/' . strtolower(trim($this->uri->uri_string(), '/'));
   if ($req_path === '/home' || $req_path === '/index.php') {
     $req_path = '/';
   }
-  $url = "https://" . $canon_host . $req_path;
-  $site_root = "https://" . $canon_host . "/";
+  $canon_host = 'vpmaxpackersandmovers.com';
+  $site_root = 'https://' . $canon_host . '/';
+  $url = $site_root . ltrim($req_path, '/');
+  if ($req_path === '/reviews' && !empty($review_offset)) {
+    $url .= '?per_page=' . (int) $review_offset;
+  }
   ?>
-  <meta name="description" content="<?= @$description ?>"/>
-  <link rel="canonical" href="<?= @$url ?>"/>
-  <meta property="og:title" content="<?= @$title ?>">
-  <meta property="og:type" content="website">
+  <meta name="description" content="<?= html_escape($description) ?>"/>
+  <link rel="canonical" href="<?= html_escape($url) ?>"/>
+  <meta property="og:title" content="<?= html_escape($title) ?>">
+  <meta property="og:type" content="<?= !empty($article_url) ? 'article' : 'website' ?>">
   <meta property="og:site_name" content="<?= $company3 ?>"/>
   <meta property="og:image" content="<?= $img ?>"/>
-  <meta property="og:url" content="<?= @$url ?>"/>
-  <meta property="og:description" content="<?= @$description ?>"/>
+  <meta property="og:url" content="<?= html_escape($url) ?>"/>
+  <meta property="og:description" content="<?= html_escape($description) ?>"/>
   <meta name="twitter:card" content="<?= $default_img ? 'summary' : 'summary_large_image' ?>"/>
-  <meta name="twitter:title" content="<?= @$title ?>"/>
-  <meta name="twitter:description" content="<?= @$description ?>"/>
+  <meta name="twitter:title" content="<?= html_escape($title) ?>"/>
+  <meta name="twitter:description" content="<?= html_escape($description) ?>"/>
   <meta name="twitter:image" content="<?= $img ?>"/>
   <meta name="twitter:domain" content="<?= $canon_host ?>"/>
   <meta name="twitter:site" content="@vpmaxpackers"/>
   <?php
-$locality_parent_slugs = [
-                'bhopal', 'chandigarh', 'dewas', 'ghaziabad', 'gurugram', 'indore',
-                'jabalpur', 'mumbai', 'nagpur', 'pune', 'raipur', 'sagar', 'ujjain', 'wardha'
-            ];
-            ?>
-
-  <?php
-    $currentPath = trim(parse_url($url, PHP_URL_PATH), '/');
-    $currentSlug = strtolower($currentPath);
-    if (!empty($noindex) || in_array($currentSlug, $locality_parent_slugs, true) || ($this->uri->segment(1) === "reviews" && $this->uri->segment(2) === "view")) {
+    $this->load->helper('pm_city_lookup');
+    $currentSlug = trim($req_path, '/');
+    if (!empty($noindex) || isset(pm_locality_parents()[$currentSlug]) || ($this->uri->segment(1) === "reviews" && $this->uri->segment(2) === "view")) {
   ?>
   <meta name="robots" content="noindex, follow">
   <?php } else { ?>
   <meta name="robots" content="index, follow"/>
   <?php } ?>
-  <meta property="al:web:url" content="<?= $url ?>">
+  <meta property="al:web:url" content="<?= html_escape($url) ?>">
+  <link rel="manifest" href="<?= base_url('manifest.webmanifest') ?>">
+  <meta name="apple-mobile-web-app-title" content="VP Max">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script defer src="<?= base_url('assets/js/install.js') ?>"></script>
   <meta name="theme-color" content="<?= $themeColor ?>">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="<?= $themeColor ?>">
-  <?php $stateCodes = ['Andhra Pradesh' => 'AP', 'Arunachal Pradesh' => 'AR', 'Assam' => 'AS', 'Bihar' => 'BR', 'Chhattisgarh' => 'CG', 'Goa' => 'GA', 'Gujarat' => 'GJ', 'Haryana' => 'HR', 'Himachal Pradesh' => 'HP', 'Jharkhand' => 'JH', 'Karnataka' => 'KA', 'Kerala' => 'KL', 'Madhya Pradesh' => 'MP', 'Maharashtra' => 'MH', 'Manipur' => 'MN', 'Meghalaya' => 'ML', 'Mizoram' => 'MZ', 'Nagaland' => 'NL', 'Odisha' => 'OR', 'Punjab' => 'PB', 'Rajasthan' => 'RJ', 'Sikkim' => 'SK', 'Tamil Nadu' => 'TN', 'Telangana' => 'TG', 'Tripura' => 'TR', 'Uttar Pradesh' => 'UP', 'Uttarakhand' => 'UK', 'West Bengal' => 'WB', 'Delhi' => 'DL', 'Jammu and Kashmir' => 'JK', 'Ladakh' => 'LA', 'Puducherry' => 'PY', 'Chandigarh' => 'CH', 'Andaman and Nicobar Islands' => 'AN', 'Lakshadweep' => 'LD', 'Dadra and Nagar Haveli and Daman and Diu' => 'DN',];
-  $stateName = "$state";
-  $stateShortCode = $stateCodes[$stateName] ?? $companystate;
-  ?>
-  <meta name="geo.region" content="IN-<?= $stateShortCode ?>">
-  <meta name="geo.placename" content="<?= @$city ?>">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="<?= base_url('assets/images/logo/favicon.webp') ?>">
   <link rel="shortcut icon" href="<?= base_url('assets/images/logo/favicon.webp') ?>">
 
@@ -83,42 +75,71 @@ $locality_parent_slugs = [
   );
   echo '<script type="application/ld+json">' . json_encode($ld_org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 
-  if (empty($disable_org_schema)) {
-    $ld_local = array(
-      "@context" => "https://schema.org",
-      "@type" => array("LocalBusiness", "MovingCompany"),
-      "name" => $company3,
-      "url" => $url,
-      "image" => array($img),
-      "address" => array(
-        "@type" => "PostalAddress",
-        "streetAddress" => trim(strip_tags((string) $address1)),
-        "addressLocality" => (string) $city,
-        "postalCode" => (string) $postalCode,
-        "addressRegion" => (string) $state,
-        "addressCountry" => "IN",
-      ),
-      "openingHoursSpecification" => array(array(
-        "@type" => "OpeningHoursSpecification",
-        "dayOfWeek" => array("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"),
-        "opens" => "08:00",
-        "closes" => "20:00",
-      )),
-      "areaServed" => array("@type" => "Country", "name" => "India"),
-      "paymentAccepted" => "Cash, UPI, Credit Card, Debit Card, Cheque",
-      "priceRange" => "3500 - 150000",
-      "telephone" => (string) $phone,
-      "email" => (string) $mail,
-    );
-    if (!empty($lat) && !empty($lon)) {
-      $ld_local["geo"] = array("@type" => "GeoCoordinates", "latitude" => (float) $lat, "longitude" => (float) $lon);
+  // A coverage area is not a street address. Publish an office only on its own page.
+  $is_city_page = ($module ?? '') === 'packers_movers' && ($view_file ?? '') === 'view_service';
+  $is_home = ($module ?? '') === 'home' && ($view_file ?? '') === 'home';
+  if (empty($disable_org_schema) && ($is_home || $is_city_page)) {
+    $place = ['@type' => 'City', 'name' => $city . ', ' . $state];
+    $entity = [
+      '@context' => 'https://schema.org',
+      '@type' => 'Service',
+      'name' => 'Packing and moving in ' . $city,
+      'provider' => ['@id' => $ld_org['@id']],
+      'areaServed' => $place,
+      'url' => $url,
+    ];
+    if ($is_home || !empty($related_branch)) {
+      $street = $is_home ? $address1 : $related_branch['address'];
+      $postal = [
+        '@type' => 'PostalAddress',
+        'streetAddress' => trim(strip_tags($street)),
+        'addressLocality' => $is_home ? $addressRegion : $city,
+        'addressRegion' => $is_home ? $companystate : $state,
+        'addressCountry' => 'IN',
+      ];
+      if ($is_home) {
+        $postal['postalCode'] = $postalCode;
+      } elseif (preg_match('/\b[1-9][0-9]{5}\b/', $street, $pin)) {
+        $postal['postalCode'] = $pin[0];
+      }
+      $entity = [
+        '@context' => 'https://schema.org',
+        '@type' => 'MovingCompany',
+        '@id' => $url . '#office',
+        'parentOrganization' => ['@id' => $ld_org['@id']],
+        'name' => $company3,
+        'url' => $url,
+        'image' => $img,
+        'address' => $postal,
+        'areaServed' => $is_home ? ['@type' => 'Country', 'name' => 'India'] : $place,
+        'telephone' => '+91' . substr(preg_replace('/\D/', '', $phone), -10),
+        'email' => $mail,
+      ];
     }
-    echo '<script type="application/ld+json">' . json_encode($ld_local, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+    echo '<script type="application/ld+json">' . json_encode($entity, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>' . "\n";
   }
   ?>
-  <link rel="stylesheet" href="<?= base_url("assets/css/style.css?v=2.4") ?>">
-  
-  <script src="<?= base_url('assets/js/jquery-3.7.1.min.js') ?>"></script>
+  <?php $has_hero = $is_home || $is_city_page; ?>
+  <?php if ($has_hero): ?>
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 991px)" href="<?= base_url('assets/images/slider/hero-mobile.avif') ?>">
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 992px)" href="<?= base_url('assets/images/slider/hero-desktop.avif') ?>">
+  <?php endif; ?>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="<?= base_url('assets/fonts/outfit-latin.woff2') ?>">
+
+  <?php
+  $inline_hero = $has_hero && is_readable(FCPATH . 'assets/css/hero-critical.css');
+  if ($inline_hero) {
+    $critical = file_get_contents(FCPATH . 'assets/css/hero-critical.css');
+    echo '<style>' . str_replace('../', base_url('assets/'), $critical) . '</style>';
+  }
+  $sheet_url = base_url('assets/css/vp-site.min.css?v=3.4');
+  if ($inline_hero): ?>
+    <link rel="stylesheet" href="<?= $sheet_url ?>" media="(min-width: 992px)" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="<?= $sheet_url ?>"></noscript>
+  <?php else: ?>
+    <link rel="stylesheet" href="<?= $sheet_url ?>">
+  <?php endif; ?>
+  <script <?= $has_hero ? 'defer' : '' ?> src="<?= base_url('assets/js/jquery-3.7.1.min.js') ?>"></script>
   <style>
 .text-danger {color: rgb(176 5 21) !important;}
 .phone-helpline-label,.text-dark {color:#000}

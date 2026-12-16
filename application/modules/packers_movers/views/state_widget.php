@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="<?= base_url("assets/css/packers_movers_modules.css") ?>">
 <?php if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 

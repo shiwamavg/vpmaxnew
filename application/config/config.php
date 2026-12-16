@@ -22,7 +22,14 @@
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = 'http://127.0.0.1/vpmax/';
+// Use the canonical public origin for links, even when serving an old www URL.
+$vp_public = in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), ['vpmaxpackersandmovers.com', 'www.vpmaxpackersandmovers.com'], true);
+$vp_loopback = preg_match('/^(?:127\.0\.0\.1|localhost)(?::[0-9]+)?$/D', $_SERVER['HTTP_HOST'] ?? '');
+$config['base_url'] = $vp_public ? 'https://vpmaxpackersandmovers.com/' : 'http://127.0.0.1/vpmax/';
+if ($vp_loopback) {
+    $scheme = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://';
+    $config['base_url'] = $scheme . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -34,7 +41,7 @@ $config['base_url'] = 'http://127.0.0.1/vpmax/';
 | variable so that it is blank.
 |
 */
-$config['index_page'] = 'index.php';
+$config['index_page'] = ($vp_public || PHP_SAPI === 'cli-server') ? '' : 'index.php';
 
 /*
 |--------------------------------------------------------------------------

@@ -143,7 +143,7 @@
                                         href="<?= $phonehtml ?>"><?= $phone ?></a>
                                     <br><br>
                                     or leave your
-                                    <a class="contact-tracking-underline" href="<?= site_url('contacts') ?>">contact
+                                    <a class="contact-tracking-underline" href="<?= site_url('contact-us') ?>">contact
                                         number / email
                                         id</a> and our representative will contact you.
                                 </p>

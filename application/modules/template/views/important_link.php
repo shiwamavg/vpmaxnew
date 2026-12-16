@@ -31,7 +31,7 @@
                 </a>
             </li>
             <li>
-                <a href="<?= site_url('testimonials') ?>" class="important-link-item">
+                <a href="<?= site_url('reviews') ?>" class="important-link-item">
                     <i class="bi bi-file-earmark-text me-2"></i> Testimonials
                 </a>
             </li>

@@ -80,6 +80,13 @@ $this->load->view('home/city_list');
               </div>
             </div>
 
+            <button type="button" class="btn btn-light fw-bold my-3" hidden id="install-vpmax">
+              <i class="bi bi-phone" aria-hidden="true"></i> Install VP Max
+            </button>
+            <details id="ios-install-help" class="my-3 text-white" hidden>
+              <summary>Add VP Max to your Home Screen</summary>
+              <p>Open this site in Safari, tap Share, choose Add to Home Screen, then tap Add.</p>
+            </details>
             <div class="footer-social-wrap">
               <span>Follow Us</span>
               <div class="footer-social-links">
@@ -224,8 +231,8 @@ $this->load->view('home/city_list');
           <div class="banner-stat">
             <div class="banner-stat-icon"><i class="bi bi-people"></i></div>
             <div class="banner-stat-text">
-              <p><?= $ratingValue ?> Star</p>
-              <span>Google Rating</span>
+              <p><a class="text-reset" href="<?= site_url('reviews') ?>">Read reviews</a></p>
+              <span>Customer feedback</span>
             </div>
           </div>
           <div class="banner-stat">
@@ -308,21 +315,21 @@ $this->load->view('home/city_list');
 </footer>
 
 <?php if ($this->uri->segment(1) !== 'tracking' && $this->uri->segment(1) !== 'track-consignment'): ?>
-  <a href="<?= site_url('tracking') ?>" class="floating-track-btn d-none d-lg-block" aria-label="Track Consignment/Shipment">Track
+  <a href="<?= site_url('tracking') ?>" class="floating-track-btn d-none d-lg-block" aria-label="Track Shipment">Track
     Shipment</a>
 <?php endif; ?>
 
 <div class="floating-actions">
-  <a href="<?= $phonehtml ?>" class="float-btn float-call" title="Call Now" aria-label="Call <?= $company3 ?> now">
+  <a href="<?= $phonehtml ?>" class="float-btn float-call" title="Call Now" aria-label="Call Now on <?= $phone ?>">
     <div class="icon-wrap"><i class="bi bi-telephone-fill"></i></div>
     <span>Call Now</span>
   </a>
-  <a href="https://wa.me/<?= $whatsapp ?>?text=<?= urlencode('Hello, I want to know about Packers and Movers services.') ?>"
+  <a href="https://wa.me/<?= preg_replace('/\D/', '', $whatsapp) ?>?text=<?= urlencode('Hello, I want to know about Packers and Movers services.') ?>"
    class="float-btn float-whatsapp"
    title="WhatsApp Us"
    target="_blank"
    rel="noopener noreferrer"
-   aria-label="WhatsApp <?= $company3 ?>">
+   aria-label="WhatsApp <?= $whatsapp ?>">
     <div class="icon-wrap"><i class="bi bi-whatsapp"></i></div>
     <span><?= $whatsapp ?></span>
 </a>
@@ -338,14 +345,14 @@ $this->load->view('home/city_list');
    data-bs-toggle="modal"
    data-bs-target="#qteModal"
    title="Get a Quote"
-   aria-label="Get a free quote from <?= $company3 ?>">
+   aria-label="Get a Quote from <?= $company3 ?>">
   <i class="bi bi-file-earmark-text-fill"></i>
   <span>Get a Quote</span>
 </a>
 <?php $this->load->view('contacts/quotemodal'); ?>
 <?php $this->load->view('contacts/review_modal'); ?>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= base_url('assets/js/custom.js') ?>"></script>
+<script defer src="<?= base_url('assets/js/bootstrap.bundle.min.js') ?>"></script>
+<script defer src="<?= base_url('assets/js/custom.js') ?>"></script>
 
 <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -367,37 +374,23 @@ $this->load->view('home/city_list');
     </div>
   </div>
 </div>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17596273791">
-  </script>
-  <script>
-    window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments) } gtag("js", new Date), gtag("config", "AW-17596273791"); function gtag_report_conversion(n) { return gtag("event", "conversion", { send_to: "AW-17596273791/cTQrCIS-tNQbEP-ox8ZB", value: 1, currency: "INR", event_callback: function () { void 0 !== n && (window.location = n) } }), !1 }
-  </script>
-  <script> 
-    function gtag_report_conversion(url) {
-      var callback = function () {
-        if (typeof (url) != 'undefined') {
-          window.location = url;
-        }
-      };
-      gtag('event', 'conversion', {
-        'send_to': 'AW-17596273791/cTQrCIS-tNQbEP-ox8ZB',
-        'value': 1.0,
-        'currency': 'INR',
-        'event_callback': callback
-      });
-      return false;
-    }
-  </script>
-
-<?php if(site_url() === 'https://vpmaxpackersandmovers.com/'): ?>
-  <!-- Google Analytics tag (gtag.js) -->
+<?php if (base_url() === 'https://vpmaxpackersandmovers.com/'): ?>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYR7T18GBZ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-PYR7T18GBZ');
+    function gtag_report_conversion(url) {
+      // Send a conversion only after a successful enquiry. No advertising page-view tag.
+      gtag('config', 'AW-17596273791', {send_page_view: false});
+      gtag('event', 'conversion', {
+        send_to: 'AW-17596273791/cTQrCIS-tNQbEP-ox8ZB',
+        value: 1.0, currency: 'INR',
+        event_callback: function () { if (url) window.location.assign(url); }
+      });
+      return false;
+    }
   </script>
   <script type="text/javascript">
       (function(c,l,a,r,i,t,y){

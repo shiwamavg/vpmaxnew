@@ -2,32 +2,14 @@
 
 class Blog extends MX_Controller {
 
-    function __construct(){
-        parent::__construct();
-    }
-
-    private function slugify($text) {
-        $text = strtolower($text);
-        $text = preg_replace('~[^a-z0-9\s-]~', '', $text);
-        $text = preg_replace('~[\s-]+~', '-', $text);
-        return trim($text, '-');
-    }
-
     private function loadBlogs() {
-        // Blogs are saved by admin panel into the `blog` table (oldest first; callers reverse)
         $this->load->database();
-        $rows = $this->db->order_by('b_id', 'asc')->get('blog')->result_array();
-        foreach ($rows as &$row) {
-            $row['id'] = $row['b_id'];
-            // Admin stores date as dd/mm/yyyy, which strtotime() would misread
-            $d = DateTime::createFromFormat('d/m/Y', $row['date'] ?? '');
-            $row['created_at'] = $d ? $d->format('Y-m-d') : ($row['timestamp'] ?? date('Y-m-d H:i:s'));
-        }
-        return $rows;
+        $this->load->helper('pm_blog');
+        return pm_blog_posts($this->db);
     }
 
     function index() {
-        redirect('blog/view');
+        redirect('blog', 'location', 301);
     }
 
     function view(){
@@ -39,6 +21,21 @@ class Blog extends MX_Controller {
         $per_page = 6;
         $offset = (int) $this->uri->segment(3);
 
+        $path = $this->uri->uri_string();
+        if ($path !== 'blog' && !preg_match('#^blog/view(?:/[0-9]+)?$#D', $path)) {
+            echo Modules::run('home/error');
+            return;
+        }
+        if ($offset % $per_page || ($offset && $offset >= $total_rows)) {
+            echo Modules::run('home/error');
+            return;
+        }
+        $preferred = $offset ? 'blog/view/' . $offset : 'blog';
+        if ($path !== $preferred) {
+            redirect($preferred, 'location', 301);
+            return;
+        }
+        $config['first_url'] = site_url('blog');
         $config['base_url'] = site_url('blog/view');
         $config['total_rows'] = $total_rows;
         $config['per_page'] = $per_page;
@@ -67,10 +64,10 @@ class Blog extends MX_Controller {
 
         $data['blogs'] = array_slice($all_blogs, $offset, $per_page);
         $data['total'] = $total_rows;
-        $data['recent_posts'] = array_slice($all_blogs, 0, 5);
-
-        $data['title'] = "Packers and Movers Blog | Moving Tips, Guides & News | " . $this->comp['company3'];
-        $data['description'] = "Explore expert moving tips, relocation guides, packing advice, and industry news from " . $this->comp['company3'] . ". Plan your next move smarter with our helpful articles.";
+        $data['page'] = 1 + intdiv($offset, $per_page);
+        $suffix = $offset ? ' | Page ' . $data['page'] : '';
+        $data['title'] = "Moving Checklist and Packing Guides | VP Max" . $suffix;
+        $data['description'] = "Prepare for moving day with a practical checklist for comparing estimates, choosing packing materials and checking delivery." . $suffix;
         $data['module'] = "blog";
         $data['view_file'] = "blog"; 
 
@@ -78,45 +75,43 @@ class Blog extends MX_Controller {
     }
 
     function read($slug = '') {
-        // die("DEBUG: Slug received: " . $slug);
-        $this->load->helper('text');
-
-        $all_blogs = $this->loadBlogs();
-        $selected_blog = null;
-        
-        foreach ($all_blogs as $b) {
-            $custom_slug = $b['slug'] ?? '';
-            $auto_slug = $this->slugify($b['title']);
-            
-            // Handle CI's translate_uri_dashes by replacing _ back to - in incoming slug
-            $search_slug = str_replace('_', '-', $slug);
-
-            if (
-                (!empty($custom_slug) && strtolower($custom_slug) == strtolower($search_slug)) || 
-                (strtolower($auto_slug) == strtolower($search_slug)) ||
-                ($b['id'] == $search_slug)
-            ) {
-                $selected_blog = (object) $b;
+        $posts = $this->loadBlogs();
+        $key = pm_blog_slug($slug);
+        $post = null;
+        // Exact public slugs take priority over old title and numeric links.
+        foreach ($posts as $row) {
+            if ($row['slug'] === $key) {
+                $post = $row;
                 break;
             }
+            $legacy = preg_replace('/[^a-z0-9\s-]/', '', strtolower($row['title']));
+            if (!$post && $key !== '' && ($key === (string) $row['id'] || pm_blog_slug($legacy) === $key
+                || pm_blog_slug($row['title']) === $key)) {
+                $post = $row;
+            }
         }
-
-        if ($selected_blog) {
-            $data['query'] = [$selected_blog];
-            $data['recent_posts'] = array_slice(array_reverse($all_blogs), 0, 5);
-            
-            $data['title'] = ucfirst($selected_blog->title);
-            $data['description'] = word_limiter(strip_tags($selected_blog->description), 200);
-            
-            $image_file = $selected_blog->image;
-            $data['img'] = ($image_file && file_exists(FCPATH . 'assets/uploads/blog/' . $image_file)) ? base_url('assets/uploads/blog/'.$image_file) : base_url('assets/images/about/packers_movers.webp');
-            
-            $data['module'] = "blog";
-            $data['view_file'] = "view"; 
-
-            echo Modules::run('template/layout2', $data);
-        } else {
-            show_404();
+        if (!$post) {
+            echo Modules::run('home/error');
+            return;
         }
+        $preferred = 'blog/' . $post['slug'];
+        if ($this->uri->uri_string() !== $preferred) {
+            redirect($preferred, 'location', 301);
+            return;
+        }
+        $others = array_filter($posts, function ($row) use ($post) {
+            return $row['id'] !== $post['id'];
+        });
+        $data = [
+            'article' => $post,
+            'article_url' => 'https://vpmaxpackersandmovers.com/' . $preferred,
+            'recent_posts' => array_slice(array_reverse($others), 0, 5),
+            'title' => trim($post['meta_title'] ?? '') ?: $post['title'] . ' | VP Max',
+            'description' => pm_blog_text($post['meta_desc'] ?? '') ?: $post['excerpt'],
+            'img' => $post['image_url'],
+            'module' => 'blog',
+            'view_file' => 'view',
+        ];
+        echo Modules::run('template/layout2', $data);
     }
 }

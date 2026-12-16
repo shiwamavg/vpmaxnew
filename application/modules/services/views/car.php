@@ -82,7 +82,7 @@
 
                     <p>Instead of offering unrealistically low prices, we are for transparent quotations with no hidden fees. That's the reason why customers searching for the <strong>Best Car Transportation Services</strong> always choose professional movers in comparison with unknown transport providers.</p>
 
-                    <p class="fs-5 mt-3 fw-bold text-success">Want to know the price? Just call <a href="tel:<?= $this->comp['mobile'] ?>" class="text-decoration-none"><?= $this->comp['mobile'] ?></a> for a free estimate.</p>
+                    <p class="fs-5 mt-3 fw-bold text-success">Want to know the price? Just call <a href="<?= $phonehtml ?>" class="text-decoration-none"><?= $phone ?></a> for a free estimate.</p>
                 </div>
                 
                 <hr class="my-5">
@@ -166,7 +166,7 @@
                             </h2>
                             <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Just call <a href="tel:<?= $this->comp['mobile'] ?>" class="text-decoration-none"><?= $this->comp['mobile'] ?></a> or ask for free quotation via <?= $this->comp['company3'] ?>. Our team will arrange everything for you including the inspection, pricing, and pickup from your location.
+                                    Just call <a href="<?= $phonehtml ?>" class="text-decoration-none"><?= $phone ?></a> or ask for free quotation via <?= $this->comp['company3'] ?>. Our team will arrange everything for you including the inspection, pricing, and pickup from your location.
                                 </div>
                             </div>
                         </div>

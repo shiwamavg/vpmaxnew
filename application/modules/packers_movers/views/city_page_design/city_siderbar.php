@@ -97,7 +97,7 @@
       <li>
         <div class="pm-city-trust-icon-wrap pm-city-trust-green"><i class="bi bi-people-fill"></i></div>
         <div>
-          <strong><?= $happyClients ?> Happy Clients</strong>
+          <strong>Customer reviews</strong>
           <small>Families and businesses trust us</small>
         </div>
       </li>
@@ -137,13 +137,9 @@
       foreach ($cities as $ct):
         if ($ct['nm'] == $city) continue;
         if ($count >= 10) break;
-        $link      = urlencode(strtolower(str_replace(" ", "-", $ct['nm'])));
+        $link      = pm_slug($ct['nm']);
         $statename = urlencode(strtolower(str_replace(" ", "-", $st)));
-        $locality_parent_slugs = [
-          'bhopal', 'chandigarh', 'dewas', 'ghaziabad', 'gurugram', 'indore',
-          'jabalpur', 'mumbai', 'nagpur', 'pune', 'raipur', 'sagar', 'ujjain', 'wardha'
-        ];
-        $city_url = in_array($statename, $locality_parent_slugs, true)
+        $city_url = isset(pm_locality_parents()[$statename])
           ? "$statename/$link"
           : "$link-packers-movers-$statename";
       ?>

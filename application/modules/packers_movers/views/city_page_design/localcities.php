@@ -28,7 +28,7 @@ if (file_exists($data_file)) {
             <div class="col-12">
                 <div class="d-flex align-items-center bg-white border rounded px-3 py-2 shadow-sm" style="max-width: 600px;">
                     <i class="bi bi-search text-muted fs-5"></i>
-                    <input type="text" id="localCitySearch" class="form-control border-0 shadow-none ms-2 px-0" placeholder="Search local area in <?= $city ?>..." style="background: transparent;">
+                    <input type="text" id="localCitySearch" aria-label="Search pickup areas" class="form-control border-0 shadow-none ms-2 px-0" placeholder="Search local area in <?= $city ?>..." style="background: transparent;">
                 </div>
             </div>
         </div>
@@ -40,13 +40,9 @@ if (file_exists($data_file)) {
             foreach ($cities as $ct) {
                 if ($count >= 50) break;
                 
-                $link = urlencode(strtolower(str_replace(" ", "-", $ct['nm'])));
+                $link = pm_slug($ct['nm']);
                 $parent_slug = strtolower(str_replace(" ", "-", $cty));
-                $locality_parent_slugs = [
-                    'bhopal', 'chandigarh', 'dewas', 'ghaziabad', 'gurugram', 'indore',
-                    'jabalpur', 'mumbai', 'nagpur', 'pune', 'raipur', 'sagar', 'ujjain', 'wardha'
-                ];
-                $new_link = in_array($parent_slug, $locality_parent_slugs, true)
+                $new_link = isset(pm_locality_parents()[$parent_slug])
                     ? $parent_slug . '/' . $link
                     : $link . "-packers-movers-" . $parent_slug;
             ?>

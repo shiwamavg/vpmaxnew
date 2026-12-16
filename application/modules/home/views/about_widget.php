@@ -11,7 +11,7 @@
                 <div class="about-premium-image-wrapper">
                     <!-- Image -->
                     <div class="image-primary position-relative z-index-2">
-                        <img loading="lazy" src="<?= base_url('assets/images/about/our-team.webp') ?>"
+                        <img loading="lazy" src="<?= base_url('assets/images/about/our-team-small.webp') ?>" width="720" height="500"
                             alt="Best Packers and Movers <?= isset($city) ? 'in ' . ucfirst($city) : '' ?> - <?= htmlspecialchars($company3) ?>"
                             class="img-fluid shadow-lg w-100 main-img" loading="lazy">
                     </div>

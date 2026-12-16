@@ -28,7 +28,7 @@ $locations = [
 <?php
 // Madhya Pradesh first: sitewide links to the canonical MP city pages.
 $mp_branch_cities = array('Indore', 'Bhopal', 'Jabalpur', 'Gwalior', 'Sagar', 'Katni', 'Ujjain', 'Dewas', 'Satna', 'Rewa',
-    'Damoh', 'Shahdol', 'Tikamgarh', 'Bina', 'Narsinghpur', 'Panna', 'Sehore', 'Narmadapuram', 'Neemuch', 'Chhatarpur', 'Khandwa');
+    'Damoh', 'Shahdol', 'Tikamgarh', 'Bina', 'Narsinghpur', 'Panna', 'Sehore', 'Narmadapuram', 'Neemuch', 'Khandwa');
 ?>
 <section class="search-location-section pt-5 pb-0">
     <div class="container">
@@ -61,17 +61,10 @@ $mp_branch_cities = array('Indore', 'Bhopal', 'Jabalpur', 'Gwalior', 'Sagar', 'K
         </div>
 
         <div class="row g-3">
-            <?php
-            // City hubs use their root URL; their localities use /{city}/{locality}.
-            $locality_parent_slugs = [
-                // 'bhopal', 'chandigarh', 'dewas', 'ghaziabad', 'gurugram', 'indore',
-                // 'jabalpur', 'mumbai', 'nagpur', 'pune', 'raipur', 'sagar', 'ujjain', 'wardha'
-            ];
-            ?>
             <?php foreach ($locations as $location):
                 $citySlug = strtolower(str_replace(' ', '-', $location['city']));
-                $link = in_array($citySlug, $locality_parent_slugs, true)
-                    ? $citySlug
+                $link = $location['state'] === 'chandigarh'
+                    ? 'chandigarh/' . $citySlug
                     : $citySlug . "-packers-movers-" . $location['state'];
                 ?>
                 <div class="col-6 col-sm-6 col-md-4 col-lg-4 col-xl-3">

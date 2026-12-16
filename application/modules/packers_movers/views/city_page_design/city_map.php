@@ -193,7 +193,7 @@ if (!$city_found) {
             <?php } else { ?>
                 <iframe src="https://maps.google.com/maps?q=<?= $lat ?>,<?= $lon ?>&z=15&output=embed" width="100%"
                     height="400" allowfullscreen="" loading="lazy" frameborder="0"
-                    title="Map of <?= htmlspecialchars($company) ?>" aria-label="Map of <?= htmlspecialchars($city) ?>"
+                    title="Map of <?= htmlspecialchars($city . ", " . $state) ?>" aria-label="Map of <?= htmlspecialchars($city) ?>"
                     class="rounded shadow-sm w-100"></iframe>
             <?php } ?>
         </div>
@@ -258,7 +258,7 @@ if (!$city_found) {
                                 class="btn btn-primary flex-grow-1 py-2 fw-bold shadow-sm rounded-pill d-flex justify-content-center align-items-center small">
                                 <i class="bi bi-telephone-fill me-2"></i> Call Now
                             </a>
-                            <a href="https://wa.me/<?= $related_branch['phone'] ?>"
+                            <a href="https://wa.me/91<?= substr(preg_replace('/\D/', '', $related_branch['phone']), -10) ?>"
                                 class="btn btn-success flex-grow-1 py-2 fw-bold shadow-sm rounded-pill d-flex justify-content-center align-items-center small pm-btn-whatsapp-solid"
                                 target="_blank">
                                 <i class="bi bi-whatsapp me-2"></i> WhatsApp
@@ -292,7 +292,7 @@ if (!$city_found) {
                             class="btn btn-primary flex-grow-1 py-2 fw-bold shadow-sm rounded-pill d-flex justify-content-center align-items-center small">
                             <i class="bi bi-telephone-fill me-2"></i> Call Now
                         </a>
-                        <a href="https://wa.me/<?= $phone ?>"
+                        <a href="https://wa.me/91<?= substr(preg_replace('/\D/', '', $phone), -10) ?>"
                             class="btn btn-success flex-grow-1 py-2 fw-bold shadow-sm rounded-pill d-flex justify-content-center align-items-center small pm-btn-whatsapp-solid"
                             target="_blank">
                             <i class="bi bi-whatsapp me-2"></i> WhatsApp

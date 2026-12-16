@@ -30,13 +30,13 @@ class About extends MX_Controller
 
     function testimonials()
     {
-        redirect('reviews');
+        redirect('reviews', 'location', 301);
     }
 
     function reviews()
     {
         // Redirect to main reviews module
-        redirect('reviews');
+        redirect('reviews', 'location', 301);
     }
 
     function privacy()

@@ -1,19 +1,18 @@
 <?php if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 
-// Fallback dynamic variables if not set in controllers or MX_Controller
-$companyName = isset($company3) ? $company3 : 'MyCompany';
-
 $CI =& get_instance();
 $CI->load->database();
 $CI->load->model('reviews/Reviewmdl');
-$recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
+$review_city = ($view_file ?? '') === 'view_service' ? $city : '';
+$recent_reviews = $CI->Reviewmdl->recent_published(5, $review_city);
+if (!$recent_reviews) {
+    return;
+}
 ?>
 
-<link rel="stylesheet" href="<?= base_url('assets/css/reviews_modules.css') ?>">
-
 <section class="reviews-section py-4 position-relative overflow-hidden">
-    
+
     <!-- Background Decor -->
     <div class="review-bg-dots"></div>
     <div class="review-bg-shape-1"></div>
@@ -31,9 +30,9 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
 
             <!-- Title -->
             <h2 class="mb-2 font-outfit fw-bolder text-white reviews-title">
-                Trusted by <span class="reviews-title-highlight">Thousands</span>
+                Recent reviews<?= $review_city ? ' from ' . html_escape($review_city) : ' of VP Max' ?>
             </h2>
-            
+
             <!-- Star Divider -->
             <div class="d-flex align-items-center justify-content-center gap-3 mb-3">
                 <div class="reviews-star-line"></div>
@@ -41,9 +40,7 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
                 <div class="reviews-star-line"></div>
             </div>
 
-            <p class="mx-auto reviews-subtitle">
-                Read genuine reviews from people who have experienced our seamless moving and packing services. We let our customers do the talking.
-            </p>
+
         </div>
 
         <!-- Reviews Grid (Horizontal Scrollable) -->
@@ -62,7 +59,7 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
                     ?>
                     <div class="col-11 col-md-6 col-lg-4 d-flex review-card-wrapper">
                         <div class="card w-100 border-0 shadow-lg rounded-4 p-4 h-100 bg-white position-relative review-card-hover review-card-main">
-                            
+
                             <!-- Quote Decor -->
                             <i class="bi bi-quote position-absolute review-quote-icon"></i>
 
@@ -74,26 +71,23 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
                                 <div>
                                     <span class="h5 mb-0 fw-bold d-flex align-items-center gap-1 review-username">
                                         <span><?= $r_name ?></span> 
-                                        <i class="bi bi-patch-check-fill review-username-icon"></i>
                                     </span>
                                     <div class="text-muted mt-1 review-location">
                                         <i class="bi bi-geo-alt-fill review-location-icon"></i> <?= $r_city ?> &bull; <?= $r_time ?>
                                     </div>
                                 </div>
                             </div>
-                            
-                            <!-- Rating & Verified Badge -->
+
+                            <!-- Published star rating -->
                             <div class="d-flex align-items-center justify-content-between mb-3 position-relative review-z2">
                                 <div class="text-warning review-stars">
                                     <?php for ($i = 1; $i <= 5; $i++): ?>
                                         <i class="bi bi-star<?= $i <= $r_rating ? '-fill' : '' ?>"></i>
                                     <?php endfor; ?>
                                 </div>
-                                <div class="badge rounded-pill d-flex align-items-center gap-1 review-verified-badge">
-                                    <i class="bi bi-check-circle"></i> Verified Customer
-                                </div>
+
                             </div>
-                            
+
                             <!-- Review Text -->
                             <p class="mb-4 position-relative review-text review-z2">
                                 <?= $r_msg ?>
@@ -122,65 +116,3 @@ $recent_reviews = $CI->Reviewmdl->get_recent_top_reviews(5);
 
     </div>
 </section>
-
-<script>
-function toggleHelpful(btn, baseCount) {
-    const icon = btn.querySelector('i');
-    const textSpan = btn.querySelector('span');
-    
-    if (btn.classList.contains('active-helpful')) {
-        // Remove helpful
-        btn.classList.remove('active-helpful');
-        btn.classList.remove('btn-primary', 'text-white');
-        icon.classList.replace('bi-hand-thumbs-up-fill', 'bi-hand-thumbs-up');
-        textSpan.innerHTML = 'Helpful (' + baseCount + ')';
-    } else {
-        // Add helpful
-        btn.classList.add('active-helpful');
-        btn.classList.add('btn-primary', 'text-white');
-        icon.classList.replace('bi-hand-thumbs-up', 'bi-hand-thumbs-up-fill');
-        textSpan.innerHTML = 'Helpful (' + (baseCount + 1) + ')';
-    }
-}
-</script>
-<?php /* commented by shiwam
-<!-- SEO Schema for LocalBusiness and Reviews -->
-
-if (!empty($recent_reviews)) {
-    $schema_reviews = [];
-    foreach ($recent_reviews as $rev) {
-        $schema_reviews[] = [
-            "@type" => "Review",
-            "author" => [
-                "@type" => "Person",
-                "name" => isset($rev['name']) ? $rev['name'] : 'Customer'
-            ],
-            "datePublished" => isset($rev['posted_date']) ? date('Y-m-d', strtotime($rev['posted_date'])) : date('Y-m-d'),
-            "reviewBody" => isset($rev['r_desc']) ? strip_tags($rev['r_desc']) : '',
-            "reviewRating" => [
-                "@type" => "Rating",
-                "bestRating" => "5",
-                "ratingValue" => isset($rev['stars']) ? (string)$rev['stars'] : "5"
-            ]
-        ];
-    }
-    
-    $schema = [
-        "@context" => "https://schema.org/",
-        "@type" => "LocalBusiness",
-        "name" => $companyName,
-        "aggregateRating" => [
-            "@type" => "AggregateRating",
-            "ratingValue" => $ratingValue,
-            "reviewCount" => $ratingCount,
-            "bestRating" => "5"
-        ],
-        "review" => $schema_reviews
-    ];
-    
-    echo '<script type="application/ld+json">' . "\n";
-    echo json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
-    echo '</script>';
-}
-    */
-?>

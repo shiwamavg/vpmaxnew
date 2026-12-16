@@ -24,21 +24,39 @@ class Reviewmdl extends CI_Model
         // return $this->db->insert('reviews', $data);
     }
     
-    // GET RECENT 5 STAR REVIEWS
-    public function get_recent_top_reviews($limit = 5)
+    public function published_summary()
     {
+        $distribution = array_fill_keys([5, 4, 3, 2, 1], 0);
         if ($this->db->table_exists('reviews')) {
-            $this->db->where('stars', 5);
-            $this->db->where('status', 1);
-            $this->db->order_by('r_id', 'DESC');
-            $this->db->limit($limit);
-            $query = $this->db->get('reviews');
-            if ($query && $query->num_rows() > 0) {
-                return $query->result_array();
+            $rows = $this->db->select('stars, COUNT(*) AS votes', false)
+                ->where('status', 1)->where_in('stars', array_keys($distribution))
+                ->group_by('stars')->get('reviews')->result_array();
+            foreach ($rows as $row) {
+                $distribution[(int) $row['stars']] = (int) $row['votes'];
             }
         }
-        
-        return [];
+        $count = array_sum($distribution);
+        $sum = 0;
+        foreach ($distribution as $stars => $votes) {
+            $sum += $stars * $votes;
+        }
+        return ['count' => $count, 'average' => $count ? round($sum / $count, 1) : null, 'distribution' => $distribution];
     }
-    
+
+    public function recent_published($limit, $city = '')
+    {
+        if (!$this->db->table_exists('reviews')) {
+            return [];
+        }
+        $sql = 'SELECT r_id, r_title, r_desc, name, stars, posted_date FROM reviews
+                WHERE status = 1 AND stars BETWEEN 1 AND 5';
+        $bindings = [];
+        if ($city !== '') {
+            // Match a city or a neighbourhood followed by a comma and the city.
+            $sql .= " AND (LOWER(TRIM(r_title)) = ? OR LOWER(TRIM(r_title)) LIKE ?)";
+            $bindings = [strtolower($city), '%, ' . strtolower($city)];
+        }
+        $sql .= ' ORDER BY posted_date DESC, r_id DESC LIMIT ' . (int) $limit;
+        return $this->db->query($sql, $bindings)->result_array();
+    }
 }

@@ -124,8 +124,8 @@
                         without additional hidden fees.</p>
 
                     <p class="fs-5 mt-3 fw-bold text-success">Want to calculate your price? Contact us today at <a
-                            href="tel:<?= $this->comp['mobile'] ?>"
-                            class="text-decoration-none"><?= $this->comp['mobile'] ?></a> to receive personalized
+                            href="<?= $phonehtml ?>"
+                            class="text-decoration-none"><?= $phone ?></a> to receive personalized
                         quotations.</p>
 
                     <h3>Why Customers Choose Us</h3>

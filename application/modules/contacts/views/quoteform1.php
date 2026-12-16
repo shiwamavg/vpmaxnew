@@ -183,7 +183,7 @@
 </div>
 
 <script type="text/javascript">
-  $(function () {
+  document.addEventListener('DOMContentLoaded', function () {
     $('#qteformservice').submit(function (e) {
       e.preventDefault();
       var $btn = $('#submitbtnservice');
@@ -335,6 +335,8 @@
   }
 
   // INIT BOTH
-  initAutocomplete('mf');
-  initAutocomplete('mt');
+  document.addEventListener('DOMContentLoaded', function () {
+    initAutocomplete('mf');
+    initAutocomplete('mt');
+  });
 </script>

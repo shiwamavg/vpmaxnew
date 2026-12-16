@@ -38,14 +38,11 @@ if (!function_exists('pm_known_city_slugs')) {
                 }
             }
         }
-        // Branch cities are always valid, even if a data file lacks them.
-        foreach (array('ghaziabad', 'pune', 'ahmedabad', 'gurgaon', 'gurugram', 'secunderabad', 'surat', 'raipur', 'indore', 'katni',
-            'bhopal', 'guwahati', 'vadodara', 'nagpur', 'jaipur', 'chennai', 'chandigarh', 'jabalpur', 'bangalore', 'bengaluru',
-            'noida', 'lucknow', 'bahadurgarh', 'hyderabad', 'chhatarpur', 'damoh', 'gwalior', 'delhi', 'tikamgarh', 'satna', 'bina',
-            'sagar', 'narsinghpur', 'rewa', 'panna', 'sehore', 'dharuhera', 'narmadapuram', 'rohtak', 'shahpura', 'palwal',
-            'jhajjar', 'sohna', 'rohini', 'hisar', 'patna', 'mumbai', 'kolkata', 'shahdol', 'neemuch', 'dewas', 'manesar',
-            'bhubaneswar', 'ujjain', 'khandwa', 'rewari') as $b) {
-            $slugs[$b] = true;
+        // Never accept another state's office as proof that this location exists.
+        foreach (pm_branches() as $branch) {
+            if (!$state_slug || $branch['state'] === $state_slug) {
+                $slugs[pm_slug($branch['city'])] = true;
+            }
         }
         return $cache[$key] = $slugs;
     }
@@ -62,4 +59,59 @@ if (!function_exists('pm_city_exists')) {
         $slugs = pm_known_city_slugs($state_slug);
         return isset($slugs[$slug]);
     }
+}
+
+function pm_branches()
+{
+    static $branches;
+    if ($branches === null) {
+        $branches = require APPPATH . 'config/pm_branches.php';
+    }
+    return $branches;
+}
+
+function pm_branch($city, $state)
+{
+    static $by_state;
+    if ($by_state === null) {
+        $by_state = [];
+        foreach (pm_branches() as $branch) {
+            $by_state[$branch['state']][pm_slug($branch['city'])] = $branch;
+        }
+    }
+    return $by_state[pm_slug($state)][pm_slug($city)] ?? null;
+}
+
+function pm_city_alias($state, $city)
+{
+    $aliases = [
+        'madhya-pradesh' => ['saugor' => 'sagar', 'narsimhapur' => 'narsinghpur'],
+    ];
+    return $aliases[$state][$city] ?? null;
+}
+
+function pm_city_noindex($state, $city)
+{
+    return in_array($state, ['punjab', 'jammu-and-kashmir', 'uttarakhand', 'himachal-pradesh'], true)
+        && !pm_branch($city, $state);
+}
+
+function pm_locality_parents()
+{
+    return array(
+        'bhopal' => 'madhya-pradesh',
+        'chandigarh' => 'chandigarh',
+        'dewas' => 'madhya-pradesh',
+        'ghaziabad' => 'uttar-pradesh',
+        'gurugram' => 'haryana',
+        'indore' => 'madhya-pradesh',
+        'jabalpur' => 'madhya-pradesh',
+        'mumbai' => 'maharashtra',
+        'nagpur' => 'maharashtra',
+        'pune' => 'maharashtra',
+        'raipur' => 'chhattisgarh',
+        'sagar' => 'madhya-pradesh',
+        'ujjain' => 'madhya-pradesh',
+        'wardha' => 'maharashtra'
+    );
 }

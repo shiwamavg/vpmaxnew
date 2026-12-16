@@ -6,7 +6,7 @@ $state = ucwords($state);
 
 <!-- Breadcrumbs Section -->
 <?php $this->load->view('about/dynamic_breadcrumbs', [
-    'bc_h1' =>  (strtolower($state) === 'madhya pradesh') ? "Packers and Movers in Madhya Pradesh" : ucwords($state)." branches",
+    'bc_h1' =>  (strtolower($state) === 'madhya pradesh') ? "Packers and Movers in Madhya Pradesh" : ucwords($state)." service areas",
     'bc_desc' => '',
     'breadcrumbs' => [
         ['name' => 'Our Location', 'url' => site_url('our-location')],
@@ -22,9 +22,9 @@ $state = ucwords($state);
             <?php if (strtolower($state) === 'madhya pradesh'): ?>
             <div class="col-12 mb-3">
                 <h2 class="h4 fw-bold text-primary">Our Madhya Pradesh branches</h2>
-                <p>We operate branches across MP. Start with your nearest city: each page has the local branch details, nearby towns and approximate route distances.</p>
+                <p>Choose an office to see its address and telephone number. For other towns, check pickup availability using the directory below.</p>
                 <p class="mb-2">
-                <?php foreach (array('Indore','Bhopal','Jabalpur','Gwalior','Sagar','Katni','Ujjain','Dewas','Satna','Rewa','Damoh','Shahdol','Tikamgarh','Bina','Narsinghpur','Panna','Sehore','Narmadapuram','Neemuch','Chhatarpur','Khandwa') as $fc): ?>
+                <?php foreach (array('Indore','Bhopal','Jabalpur','Gwalior','Sagar','Katni','Ujjain','Dewas','Satna','Rewa','Damoh','Shahdol','Tikamgarh','Bina','Narsinghpur','Panna','Sehore','Narmadapuram','Neemuch','Khandwa') as $fc): ?>
                     <a class="btn btn-sm btn-outline-primary rounded-pill me-1 mb-1" href="<?= site_url(strtolower($fc) . '-packers-movers-madhya-pradesh') ?>"><?= $fc ?></a>
                 <?php endforeach; ?>
                 </p>
@@ -32,18 +32,21 @@ $state = ucwords($state);
             </div>
             <?php endif; ?>
             <?php
-            $st = str_replace(" ", "-", $state);
-            // These datasets contain localities within a city, not state-level cities.
-            $locality_parent_slugs = [
-                'bhopal', 'chandigarh', 'dewas', 'ghaziabad', 'gurugram', 'indore',
-                'jabalpur', 'mumbai', 'nagpur', 'pune', 'raipur', 'sagar', 'ujjain', 'wardha'
-            ];
+            $local = isset(pm_locality_parents()[$st]);
+            // Include offices even when the public town list omits them.
+            if (!$local) {
+                foreach (pm_branches() as $office) {
+                    if ($office['state'] === $st) {
+                        $cities[] = ['nm' => ucwords($office['city'])];
+                    }
+                }
+            }
+            $seen = [];
             foreach ($cities as $ct):
-                $link = urlencode(strtolower(str_replace(" ", "-", $ct['nm'])));
-                $statename = urlencode(strtolower(str_replace(" ", "-", $st)));
-                $city_url = in_array($statename, $locality_parent_slugs, true)
-                    ? "$statename/$link"
-                    : "$link-packers-movers-$statename";
+                $link = pm_slug($ct['nm']);
+                if (!$link || isset($seen[$link]) || (!$local && pm_city_alias($st, $link))) continue;
+                $seen[$link] = true;
+                $city_url = $local ? "$st/$link" : "$link-packers-movers-$st";
                 ?>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6 mb-3">
                     <a href="<?= site_url($city_url) ?>"
@@ -56,7 +59,7 @@ $state = ucwords($state);
                                 </div>
                                 <!-- Title on Right -->
                                 <div class="pm-list-city-name">
-                                    <h5>Packers and Movers <b><?= $ct['nm'] ?></b></h5>
+                                    <span class="h5"><b><?= html_escape($ct['nm']) ?></b></span>
                                 </div>
                             </div>
                         </div>
@@ -66,4 +69,3 @@ $state = ucwords($state);
         </div>
     </div>
 </div>
-</main>

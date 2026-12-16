@@ -45,7 +45,7 @@ class Home extends MX_Controller
             'packers-and-movers-in-bengaluru.php'=> 'bengaluru-packers-movers-karnataka',
             'packers-and-movers-in-bhopal.php' => 'bhopal-packers-movers-madhya-pradesh',
             'packers-and-movers-in-bhubaneswar.php' => 'bhubaneswar-packers-movers-odisha',
-            'packers-and-movers-in-chandigarh.php' => 'chandigarh-packers-movers-chandigarh',
+            'packers-and-movers-in-chandigarh.php' => 'chandigarh/chandigarh',
             'packers-and-movers-in-shahdol.php' => 'shahdol-packers-movers-madhya-pradesh',
             'packers-and-movers-in-chennai.php' => 'chennai-packers-movers-tamil-nadu',
             'packers-and-movers-in-hyderabad.php' => 'hyderabad-packers-movers-telangana',
