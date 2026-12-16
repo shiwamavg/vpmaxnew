@@ -1,56 +1,18 @@
-<?php
-$lat = '';
-$lon = '';
-$state_code = '';
-$city_found = false;
-
-if (!empty($cities)) {
-    foreach ($cities as $ct) {
-        if (@$ct['nm'] == $city) {
-            $lat = $ct['lat'];
-            $lon = $ct['lon'];
-            $state_code = $ct['sc'];
-            $city_found = true;
-            break;
-        }
-    }
-}
-
-// Fallback for modules like city_services that don't preload $cities
-if (!$city_found) {
-    $data_files = glob(__DIR__ . '/../data/*.php');
-    if ($data_files) {
-        foreach ($data_files as $file) {
-            $base = basename($file);
-            if ($base == 'cities.php' || $base == 'states.php')
-                continue;
-
-            // Isolate include to prevent variable bleeding
-            $get_cities = function ($f) {
-                include $f;
-                return isset($cities) ? $cities : [];
-            };
-
-            $temp_cities = $get_cities($file);
-            foreach ($temp_cities as $ct) {
-                if (isset($ct['nm']) && strcasecmp($ct['nm'], $city) == 0) {
-                    $lat = $ct['lat'];
-                    $lon = $ct['lon'];
-                    $state_code = $ct['sc'];
-                    $city_found = true;
-                    break 2;
-                }
-            }
-        }
-    }
-}
+<?php defined('BASEPATH') or exit('No direct script access allowed');
+// Route and vehicle pages may supply only a city, without a state.
+$city = $from_city ?? $city;
+$state = $state ?? '';
+$map_query = !empty($locality) && $locality !== $city ? $locality . ', ' : '';
+$map_query .= $city . ($state !== '' ? ', ' . $state : '') . ', India';
 ?>
-
-
 <div class="container pt-3 pb-3">
     <div class="row">
         <div class="col-lg-7">
-            <?php if (strtolower($city) == 'sagar') { ?>
+            <?php if (empty($related_branch)) { ?>
+                <iframe src="https://maps.google.com/maps?q=<?= rawurlencode($map_query) ?>&amp;output=embed"
+                    width="100%" height="400" loading="lazy" title="Area map of <?= html_escape($map_query) ?>"
+                    class="rounded shadow-sm w-100"></iframe>
+            <?php } elseif (strtolower($city) == 'sagar') { ?>
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3045.8451776481097!2d78.74248247439472!3d23.843046485215023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3978d7b5dd7698e7%3A0x66d2480c533b6327!2sVP%20Max%20Packers%20and%20Movers!5e1!3m2!1sen!2sin!4v1763619722925!5m2!1sen!2sin"
                     width="100%" title="Google map VP Max Packers and Movers Sagar" height="500" allowfullscreen=""
@@ -191,7 +153,7 @@ if (!$city_found) {
                     width="100%" height="500" title="Google map of VP Max Packers and Movers Sehore" allowfullscreen="" loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"></iframe>
             <?php } else { ?>
-                <iframe src="https://maps.google.com/maps?q=<?= $lat ?>,<?= $lon ?>&z=15&output=embed" width="100%"
+                <iframe src="https://maps.google.com/maps?q=<?= rawurlencode($map_query) ?>&amp;output=embed" width="100%"
                     height="400" allowfullscreen="" loading="lazy" frameborder="0"
                     title="Map of <?= htmlspecialchars($city . ", " . $state) ?>" aria-label="Map of <?= htmlspecialchars($city) ?>"
                     class="rounded shadow-sm w-100"></iframe>
@@ -199,16 +161,7 @@ if (!$city_found) {
         </div>
         <div class="col-lg-5">
             <?php
-            // $related_branch = null;
-            // $search_city = strtolower(trim($city));
-            // foreach ($branches as $b) {
-            //     if (strpos(strtolower($b['city']), $search_city) !== false) {
-            //         $related_branch = $b;
-            //         break;
-            //     }
-            // }
-
-            if (@$related_branch) { ?>
+            if (!empty($related_branch)) { ?>
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
                     <div class="card-body p-3 p-lg-4 d-flex flex-column">
                         <?php if ($state) {
@@ -225,7 +178,7 @@ if (!$city_found) {
                         <?php } ?>
                         <span class="h5 fw-bold text-primary mb-3 d-flex align-items-center">
                             <i class="bi bi-geo-alt-fill fs-4 me-2 text-primary"></i>
-                            <?= $related_branch['city'] ?>
+                            <?= html_escape(ucwords($related_branch['city'])) ?> office
                         </span>
 
                         <div class="mb-2 d-flex align-items-start">

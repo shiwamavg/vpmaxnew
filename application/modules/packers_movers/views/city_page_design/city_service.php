@@ -3,7 +3,7 @@
 
 $services = [
     [
-        'title' => 'International Service',
+        'title' => 'International moves',
         'url' => 'international-shifting',
         'image' => 'international-shifting-services.webp',
         'icon' => 'bi-globe'
@@ -21,7 +21,7 @@ $services = [
         'icon' => 'bi-bicycle'
     ],
     [
-        'title' => 'IBA Approved Packers',
+        'title' => 'IBA approval details',
         'url' => 'iba-approved-packers',
         'image' => 'domestic-shifting-services.webp',
         'icon' => 'bi-shield-check'
@@ -32,6 +32,8 @@ $services = [
 
 
 <div class="container py-2 mt-2 mb-2">
+    <h2 class="h4 fw-bold mb-3">Moving services and booking information</h2>
+    <p>Compare <a href="<?= site_url('household-shifting') ?>">home shifting</a> and <a href="<?= site_url('office-shifting') ?>">office relocation</a> options, or check arrangements for a separate vehicle shipment.</p>
     <div class="row g-2 g-md-3 justify-content-center">
 
         <?php foreach ($services as $service) : ?>
@@ -46,8 +48,7 @@ $services = [
                     <div class="pm-service-sm-icon-wrap mb-1">
                         <i class="bi <?= $service['icon'] ?>"></i>
                     </div>
-                    <h5 class="pm-premium-title mb-0 fw-bold"><?= $service['title'] ?></h5>
-                    <p class="pm-premium-desc mb-0">in <?= htmlspecialchars($city) ?></p>
+                    <h3 class="h5 pm-premium-title mb-0 fw-bold"><?= $service['title'] ?></h3>
                 </div>
             </a>
         </div>

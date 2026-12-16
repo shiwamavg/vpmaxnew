@@ -44,6 +44,7 @@ $state = ucwords($state);
             $seen = [];
             foreach ($cities as $ct):
                 $link = pm_slug($ct['nm']);
+                if ($link === $st && in_array($st, ['nagpur', 'uttar-pradesh'], true)) continue;
                 if (!$link || isset($seen[$link]) || (!$local && pm_city_alias($st, $link))) continue;
                 $seen[$link] = true;
                 $city_url = $local ? "$st/$link" : "$link-packers-movers-$st";

@@ -10,6 +10,7 @@ $distances = [];
 $names = [];
 foreach ($areas as $area) {
     $key = pm_slug($area['nm']);
+    if ($parent_slug === 'nagpur' && $key === $parent_slug) continue;
     if ($key === '' || $key === $locality_slug || isset($names[$key])) continue;
     $names[$key] = $area['nm'];
     $distances[$key] = INF;
@@ -49,7 +50,7 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
                     </nav>
                     <span class="local-city-kicker"><i class="bi bi-geo-alt-fill"></i> Local moving specialists</span>
                     <h1>Packers and Movers in <em><?= html_escape($place) ?></em></h1>
-                    <p class="local-city-lead">For a pickup in <?= html_escape($place) ?>, share the building name, PIN code and the gate where a vehicle can stop. Include the destination floor and lift availability so the quote covers unloading too.</p>
+                    <p class="local-city-lead"><?= html_escape($pickup_advice ?: 'Share the pickup PIN code, building entrance and delivery floor so the estimate includes loading and unloading at both addresses.') ?></p>
                     <div class="local-city-actions">
                         <a class="local-city-button local-city-button-primary" href="#local-quote"><i class="bi bi-chat-square-text"></i> Get a free quote</a>
                         <?php if ($phone_link): ?><a class="local-city-button local-city-button-light" href="<?= htmlspecialchars($phone_link) ?>"><i class="bi bi-telephone"></i> <?= htmlspecialchars($phone_number) ?></a><?php endif; ?>
@@ -65,7 +66,7 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
                     <strong><?= htmlspecialchars($locality_name) ?></strong>
                     <span class="local-city-panel-route"><i class="bi bi-arrow-right"></i> <?= htmlspecialchars($parent_city) ?> and beyond</span>
                     <div class="local-city-panel-line"></div>
-                    <p>From a single-room move to a complete home or office relocation, our crew plans packing, loading, transport, and placement around your schedule.</p>
+                    <p>Send a list of large items and the date you need the keys handed over. Ask for the collection and delivery windows in writing.</p>
                     <?php if ($parent_slug === 'chandigarh' && $locality_slug === 'chandigarh'): ?>
                     <a class="local-city-primary-link" href="<?= site_url('branch-address') ?>">Find branch contact details</a>
                     <?php else: ?>
@@ -83,7 +84,7 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
             <div class="local-city-enquiry-copy local-city-enquiry-intro">
                 <span class="local-city-section-kicker">Get a moving estimate</span>
                 <h2>Tell us about your move in <?= htmlspecialchars($locality_name) ?>.</h2>
-                <p>Share a few details and our relocation team will call you with practical guidance and a transparent quotation.</p>
+                <p>Include stairs, parking distance and any furniture that needs dismantling.</p>
                 <ul class="local-city-enquiry-points">
                     <li><i class="bi bi-check2-circle"></i> Pickup availability for <?= html_escape($locality_name) ?></li>
                     <li><i class="bi bi-check2-circle"></i> Packing and transport options for your budget</li>
@@ -101,7 +102,7 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
         <div class="container local-city-narrow-grid">
             <div>
                 <span class="local-city-section-kicker">A smoother moving day</span>
-                <h2>What to check before booking in <?= html_escape($locality_name) ?></h2>
+                <h2>What to check before booking</h2>
             </div>
             <div class="local-city-intro-copy">
                 <?php if ($parent_slug === 'indore' && $locality_slug === 'vijay-nagar'): ?>
@@ -124,7 +125,7 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
             <div class="local-city-section-heading">
                 <div>
                     <span class="local-city-section-kicker">Find our team</span>
-                    <h2><?= htmlspecialchars($parent_city) ?> service location.</h2>
+                    <h2><?= html_escape($parent_city) ?> <?= $related_branch ? 'office' : 'pickup enquiries' ?></h2>
                 </div>
                 <p>Confirm the pickup point and access hours for <?= html_escape($locality_name) ?> with <?= $related_branch ? 'our ' . html_escape($parent_city) . ' branch' : 'the booking team' ?>.</p>
             </div>
@@ -137,7 +138,7 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
             <div class="local-city-section-heading">
                 <div>
                     <span class="local-city-section-kicker">What we handle</span>
-                    <h2>Moving support built around your needs.</h2>
+                    <h2>What are you moving?</h2>
                 </div>
                 <p>Choose the service that fits your move. We can combine services for a complete relocation plan.</p>
             </div>
@@ -150,24 +151,11 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
         </div>
     </section>
 
-    <section class="local-city-process section-space">
-        <div class="container">
-            <div class="local-city-section-heading">
-                <div><span class="local-city-section-kicker">How it works</span><h2>A clear plan from door to door.</h2></div>
-            </div>
-            <div class="local-city-process-grid">
-                <div><span>01</span><h3>Understand</h3><p>We discuss your inventory, access, preferred date, and destination.</p></div>
-                <div><span>02</span><h3>Protect</h3><p>Our team packs and labels belongings according to their handling needs.</p></div>
-                <div><span>03</span><h3>Move</h3><p>We load, transport, unload, and place items with care at the new address.</p></div>
-            </div>
-        </div>
-    </section>
-
     <?php if (!empty($nearby_areas)): ?>
     <section class="local-city-areas section-space">
         <div class="container">
-            <span class="local-city-section-kicker">Nearby service areas</span>
-            <h2 class="text-white">Other pickup areas in <?= html_escape($parent_city) ?></h2>
+            <span class="local-city-section-kicker">Location directory</span>
+            <h2 class="text-white">More areas around <?= html_escape($parent_city) ?></h2>
             <div class="local-city-area-list">
                 <?php foreach ($nearby_areas as $area_slug): ?>
                     <a href="<?= site_url($parent_slug . '/' . $area_slug) ?>"><?= html_escape($names[$area_slug]) ?> <i class="bi bi-arrow-up-right"></i></a>
@@ -179,7 +167,7 @@ $nearby_areas = array_slice(array_keys($distances), 0, 8);
 
     <section class="local-city-cta" id="local-quote">
         <div class="container local-city-cta-inner">
-            <div><span class="local-city-section-kicker">Ready when you are</span><h2>Let's plan your move in <?= htmlspecialchars($locality_name) ?>.</h2><p>Tell us what you are moving and when. Our team will help you choose the right service.</p></div>
+            <div><span class="local-city-section-kicker">Booking enquiries</span><h2>Let's plan your move in <?= htmlspecialchars($locality_name) ?>.</h2><p>Send both addresses and your preferred pickup date.</p></div>
             <a class="local-city-button local-city-button-primary" href="<?= site_url('contact-us') ?>"><i class="bi bi-arrow-right"></i> Request a quotation</a>
         </div>
     </section>

@@ -18,9 +18,9 @@
 
           <div class="hero-text-box ms-0">
             <h1 class="hero-title" itemprop="name">
-              VP Max <b>Packers and Movers in <?= html_escape($city) ?><?php if (in_array(pm_slug($city), ['deori', 'chhatarpur', 'baikunthpur', 'narayangarh', 'patan', 'shahpura', 'bilaspur', 'mustafabad', 'badarpur'], true)): ?>, <?= html_escape($state) ?><?php endif; ?></b>
+              <b>Packers and Movers in <?= html_escape($place_name) ?></b>
             </h1>
-            <p class="hero-lead mt-3" itemprop="description"><?=$description?></p>
+            <p class="hero-lead mt-3" itemprop="description"><?= html_escape($description) ?></p>
           </div>
           
           <div class="row">
@@ -73,17 +73,17 @@
     <div class="row g-0 justify-content-center align-items-stretch">
       <div class="col-3 d-flex flex-column align-items-center text-center trust-mobile-item">
         <i class="bi bi-shield-check trust-icon-circle mb-2"></i>
-        <strong>100% Secure</strong>
-        <span>Safe and Secure Relocation</span>
+        <strong>Packing</strong>
+        <span>Materials and labour</span>
       </div>
       <div class="col-3 d-flex flex-column align-items-center text-center trust-mobile-item">
         <i class="bi bi-clock trust-icon-circle mb-2"></i>
-        <strong>Quick Reply</strong>
-        <span>Fast callback</span>
+        <strong>Pickup</strong>
+        <span>Confirm your date</span>
       </div>
       <div class="col-3 d-flex flex-column align-items-center text-center trust-mobile-item">
         <i class="bi bi-currency-rupee trust-icon-circle mb-2"></i>
-        <strong>Best Price</strong>
+        <strong>Estimate</strong>
         <span>Free written quote</span>
       </div>
       <div class="col-3 d-flex flex-column align-items-center text-center trust-mobile-item">

@@ -8,8 +8,7 @@
             <div class="col-12 text-center">
                 <span class="d-inline-block px-3 py-1 rounded-pill mb-2 fw-bold chart-badge-pill bg-primary text-white">Pricing &
                     Estimates</span>
-                <h3 class="fw-bold mb-3 chart-heading-dark">Packers and Movers Rate Charts
-                    <?= isset($city) ? 'in ' . ucfirst($city) : '' ?></h3>
+                <h2 class="h3 fw-bold mb-3 chart-heading-dark">Estimated moving costs<?= isset($city) ? ' in ' . html_escape($city) : '' ?></h2>
                 <p class="text-muted mx-auto chart-subtitle-text">These ranges are planning estimates. Ask for a written total based on the inventory, road distance, floors, lift access and parking at both addresses. Confirm packing materials, GST and any additional handling charges before booking.</p>
             </div>
         </div>
@@ -21,16 +20,14 @@
 
                 <!-- Table 1 -->
                 <div class="mb-4">
-                    <h4 class="fw-bold mb-3 d-flex align-items-center chart-heading-dark">
-                        Local Shifting Rate Chart <?= isset($city) ? 'in ' . ucfirst($city) . ' ' : '' ?>Based on
-                        Different Cost Heads
-                    </h4>
+                    <h3 class="h4 fw-bold mb-3 d-flex align-items-center chart-heading-dark">
+                        Local shifting costs by home size
+                    </h3>
                     <div class="table-responsive bg-white shadow-sm rounded-3 border chart-table-container">
                         <table class="table table-striped table-hover mb-0 text-center align-middle chart-table-main">
                             <thead class="text-white chart-table-header-bg">
                                 <tr>
-                                    <th class="py-3 px-2 font-weight-bold chart-table-th">Cost Heads
-                                        &rarr;<br>Size of Home &darr;</th>
+                                    <th class="py-3 px-2 font-weight-bold chart-table-th">Home size</th>
                                     <th class="py-3 px-2 font-weight-bold chart-table-th">Labour Charge</th>
                                     <th class="py-3 px-2 font-weight-bold chart-table-th">Manpower</th>
                                     <th class="py-3 px-2 font-weight-bold chart-table-th">Packing Cost</th>
@@ -87,9 +84,9 @@
 
                 <!-- Table 2 -->
                 <div class="mb-2">
-                    <h4 class="fw-bold mb-3 d-flex align-items-center chart-heading-dark">
-                        Rates, Charges for Packers and Movers <?= isset($city) ? 'in ' . ucfirst($city) : '' ?>
-                    </h4>
+                    <h3 class="h4 fw-bold mb-3 d-flex align-items-center chart-heading-dark">
+                        Moving costs by distance
+                    </h3>
                     <div class="table-responsive bg-white shadow-sm rounded-3 border chart-table-container">
                         <table class="table table-striped table-hover mb-0 text-center align-middle chart-table-main">
                             <thead class="text-white chart-table-header-bg">
@@ -174,7 +171,7 @@
                                 class="icon-wrap text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2 chart-fare-icon-wrap">
                                 <i class="bi bi-calculator fs-5"></i>
                             </div>
-                            <h5 class="fw-bold mb-1 chart-heading-dark">Moving Cost Calculator</h5>
+                            <h3 class="h5 fw-bold mb-1 chart-heading-dark">Moving cost calculator</h3>
                             <p class="text-muted small mb-0">Get an instant fare estimate</p>
                         </div>
 

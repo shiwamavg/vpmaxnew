@@ -1,9 +1,9 @@
-<?php include 'city_content.php' ?>
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <div class="container">
     <div class="row">
         
         <div class="col-lg-12 mt-2">
-            <?php echo $htmlcontent ?>
+            <?php include __DIR__ . '/city_generic.php'; ?>
         </div>
     </div>
 </div>
@@ -20,68 +20,26 @@
 </div>
 
 <?php
-include 'company_details.php';
 include 'city_map.php';
 
 include 'city_service.php';
 $this->load->view('reviews/review_widget');
 ?>
 <div class="container city-more-info">
-    <div class="row">
-        <div class="col-lg-12 mt-2">
-            <?php echo $htmlcontent1 ?>
-        </div>
-        <div class="col-lg-12 mt-2">
-            <?php echo $htmlcontent2 ?>
-        </div>
-<?php if(@$htmlcontent3): ?>
-   <div class="container mt-4">
-    <div class="row align-items-center g-4">
-        <div class="col-lg-6 col-md-6">
-            <div class="video-wrapper">
-                <iframe
-                    src="https://www.youtube.com/embed/G6D60xzSkKM?rel=0"
-                    title="Best Packers and Movers in <?=$city?>"
-                    width="1080"
-                    height="1920"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
+    <?php if (in_array($st . '/' . $ctlink, ['madhya-pradesh/gwalior', 'madhya-pradesh/bhopal', 'madhya-pradesh/jabalpur', 'chhattisgarh/raipur'], true)): ?>
+        <div class="row align-items-center g-4 my-3">
+            <div class="col-lg-5 text-center">
+                <iframe src="https://www.youtube.com/embed/G6D60xzSkKM?rel=0"
+                    title="VP Max packing and moving video" width="320" height="480"
+                    style="max-width:100%" loading="lazy" allowfullscreen></iframe>
             </div>
+            <div class="col-lg-7"><?php include __DIR__ . '/city_content.php'; ?></div>
         </div>
-        <div class="col-lg-6 col-md-6">
-            <?php echo $htmlcontent3; ?>
-        </div>
-    </div>
-</div>
+    <?php else: ?>
+        <?php include __DIR__ . '/city_content.php'; ?>
+    <?php endif; ?>
+    <?php include __DIR__ . '/city_routes.php'; ?>
 
-<style>
-.video-wrapper{position:relative;width:100%;max-width:500px;height:520px;margin:0 auto;overflow:hidden;border-radius:12px}.video-wrapper iframe{width:100%;height:100%;border:0}@media (max-width:991px){.video-wrapper{max-width:450px;height:500px}}@media (max-width:575px){.video-wrapper{max-width:100%;height:480px}}
-</style>
-
-
-
-<?php endif; ?>
-        <?php if(@$htmlcontent4): ?>
-        <div class="col-lg-12 mt-4">
-            <?php echo $htmlcontent4 ?>
-        </div>
-        <?php endif; ?>
-        <?php if(@$htmlcontent5): ?>
-        <div class="col-lg-12 mt-2">
-            <?php echo $htmlcontent5 ?>
-        </div>
-        <?php endif; ?>
-        <?php if(@$htmlcontent6): ?>
-        <div class="col-lg-12 mt-2">
-            <?php echo $htmlcontent6 ?>
-        </div>
-        <?php endif; ?>
-    </div>
-
-    
 <?php $this->load->view('template/important_link');
 
 $this->load->view('home/credentials');
